@@ -1,0 +1,61 @@
+name: Page
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: page-${{ github.ref }}
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Reprendre les composants de Movix
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm run reprendre
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run check
+      # Après le contrôle : une reprise qui casse la page n'est ni enregistrée ni mise en ligne.
+      - name: Enregistrer la reprise
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git add movix
+          git diff --cached --quiet && exit 0
+          git -c user.name='movix-style' -c user.email='movix-style@example.invalid' commit -m 'Reprendre les composants de Movix'
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  publier:
+    needs: construire
+    # Un dépôt privé n'a pas de GitHub Pages dans l'offre gratuite.
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.page.outputs.page_url }}
+    steps:
+      - id: page
+        uses: actions/deploy-pages@v5

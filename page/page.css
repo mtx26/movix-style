@@ -1,0 +1,7 @@
+/* Le document défile ; les rangées du site débordent exprès, on les coupe dans leur cadre. */
+body {
+  overflow-x: clip;
+}
+html {
+  scrollbar-gutter: auto;
+}
