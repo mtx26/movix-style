@@ -71,12 +71,12 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
           <>
             {[4, 6, 8, 12, 16, 99].map((r) => (
               <Btn key={r} c="#dc2626" r={r}>
-                Lire
+                Regarder
               </Btn>
             ))}
           </>
         ),
-        but: <Btn>Lire</Btn>,
+        but: <Btn>Regarder</Btn>,
         fichiers: 'ui/button.tsx, profile/ui.tsx, details/DetailsButton.tsx, App.tsx, CreateAccount.tsx…',
       },
       {
@@ -123,7 +123,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
             </Btn>
           </>
         ),
-        but: <Btn ring="#fff">Lire</Btn>,
+        but: <Btn ring="#fff">Regarder</Btn>,
         fichiers: 'ui/button.tsx, ui/switch.tsx, details/layout.ts, Settings/SourceCard.tsx',
       },
       {
@@ -206,13 +206,13 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         texte: 'Dans le lecteur, le bouton principal est blanc, avec des coins de 4 px.',
         aujourdhui: (
           <>
-            <span className="rounded bg-white px-4 py-2 text-sm font-medium text-black">Lire</span>
+            <span className="rounded bg-white px-4 py-2 text-sm font-medium text-black">Regarder</span>
             <span className="rounded px-4 py-2 text-sm font-medium" style={{ background: 'rgba(75,85,99,.5)' }}>
               Annuler
             </span>
           </>
         ),
-        but: <Btn>Lire</Btn>,
+        but: <Btn>Regarder</Btn>,
         fichiers: 'UpNextPanel.tsx',
       },
       {
@@ -261,7 +261,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Site, télé',
         texte: 'L’élément choisi a un contour violet.',
         aujourdhui: <Pic n="ap-webtv" alt="Aujourd’hui" />,
-        but: <Btn ring="#fff">Lire</Btn>,
+        but: <Btn ring="#fff">Regarder</Btn>,
       },
     ],
   ],
@@ -272,7 +272,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Appli mobile',
         ou: 'Téléphone',
-        texte: 'Du violet dans les réglages, la mise à jour et les erreurs.',
+        texte: 'Du violet dans les paramètres, la mise à jour et les erreurs.',
         aujourdhui: <Pic tel n="ap-mobile" alt="Aujourd’hui" />,
         but: (
           <>

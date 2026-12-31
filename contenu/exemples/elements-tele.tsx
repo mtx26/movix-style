@@ -53,7 +53,7 @@ export const TvElements = () => (
           <span className="tv-choix">VO</span>
         </div>
       </Spec>
-      <Spec t="Onglets des réglages" use="Repère rouge : page ouverte" p={`${LG} (.tab)`}>
+      <Spec t="Onglets des paramètres" use="Repère rouge : page ouverte" p={`${LG} (.tab)`}>
         <div className="tv">
           <div className="tv-onglet">Compte</div>
           <div className="tv-onglet ouvert">Lecture</div>
@@ -63,7 +63,7 @@ export const TvElements = () => (
       <Spec t="Réglage oui / non" use="Toute la ligne est le bouton" p={`${LG} (.tog)`}>
         <div className="tv tv-colonne">
           <Reglage nom="Enchaîner l’épisode suivant" detail="À la fin d’un épisode, le suivant démarre tout seul." oui vise />
-          <Reglage nom="Anti-spoiler" detail="Masque les épisodes pas encore vus." />
+          <Reglage nom="Anti-spoil" detail="Masque les épisodes pas encore vus." />
         </div>
       </Spec>
       <Spec t="Ordre des rangées" p={`${LG} (.arow, .arr)`}>
