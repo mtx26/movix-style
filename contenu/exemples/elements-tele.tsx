@@ -1,17 +1,21 @@
-import { Check, ChevronDown, ChevronUp, Play } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Clock, Hourglass, Play, Search, X } from 'lucide-react';
 import { H, Grid, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
 
 const LG = 'app-webos/src/app/ui/style.css';
-/** Nom, fond (80 %), texte, bord (30 %). */
+/** Nom, icône, fond (80 %), texte, bord (30 %). */
 const ETATS = [
-  ['En attente', '#451a03', '#fde68a', '#f59e0b'],
-  ['En recherche', '#172554', '#bfdbfe', '#3b82f6'],
-  ['Ajouté', '#052e16', '#bbf7d0', '#22c55e'],
-  ['Refusé', '#450a0a', '#fecaca', '#ef4444'],
-  ['Introuvable, trop récent', '#431407', '#fed7aa', '#f97316'],
-];
+  ['En attente', Clock, '#451a03', '#fde68a', '#f59e0b'],
+  ['En recherche', Search, '#172554', '#bfdbfe', '#3b82f6'],
+  ['Ajouté', Check, '#052e16', '#bbf7d0', '#22c55e'],
+  ['Refusé', X, '#450a0a', '#fecaca', '#ef4444'],
+  ['Trop récent', Hourglass, '#431407', '#fed7aa', '#f97316'],
+] as const;
+/** Heures regardées chaque mois, inventées. */
+const MOIS = [5, 2, 11, 1.5, 0, 3.5, 7, 9, 3, 4, 12, 15];
+const GENRES = [['Science-fiction', 41], ['Drame', 27], ['Animation', 12]] as const;
+const CHIFFRES = [['64', 'Titres'], ['121', 'Jours actifs'], ['9', 'Jours d’affilée']];
 const COULEURS = ['#dc2626', '#2563eb', '#16a34a', '#9333ea', '#ea580c', '#db2777', '#eab308'];
 
 const Crochet = () => (
@@ -180,13 +184,78 @@ export const TvElements = () => (
       </Spec>
       <Spec t="État d’une demande" use="Les couleurs du site. Télés : en préparation" p="src/components/ui/badge.tsx">
         <div className="tv tv-ligne">
-          {ETATS.map(([nom, fond, texte, bord]) => (
+          {ETATS.map(([nom, Icone, fond, texte, bord]) => (
             <span key={nom} className="tv-etat" style={{ background: `${fond}cc`, color: texte, borderColor: `${bord}4d` }}>
+              <Icone size={26} strokeWidth={2.5} aria-hidden="true" />
               {nom}
             </span>
           ))}
         </div>
-        <p className="mt-10 text-sm text-white/60">Devant le mot, l’icône de l’état : horloge, loupe, coche, croix.</p>
+        <p className="mt-10 text-sm text-white/60">« Introuvable » a les couleurs de « Trop récent ». Sous une affiche, la même en plus petit.</p>
+      </Spec>
+      <Spec t="Épisode pas sorti" use="La pastille du site, en haut à droite de l’image. En préparation" p="src/components/details/tv/TvEpisodeCard.tsx">
+        <div className="tv">
+          <div className="tv-vignette">
+            <img src={POSTERS[1]} alt="" />
+            <span className="tv-avenir">À venir</span>
+          </div>
+        </div>
+      </Spec>
+      <Spec t="Ligne sous le titre" use="Bandeau d’accueil d’Android TV et de LG. En préparation" p={`${LG} (.meta)`}>
+        <div className="tv">
+          <div className="tv-infos">
+            <span>★ 7,9</span>
+            <span>2026</span>
+            <span>1 saison</span>
+            <span>Science-fiction, action</span>
+          </div>
+        </div>
+        <p className="mt-10 text-sm text-white/60">
+          Note, année, durée ou nombre de saisons, puis deux genres au plus, le second en minuscule. Durée : « 2 h », pas « 2 h 00 ».
+        </p>
+      </Spec>
+      <Spec wide t="Chiffres de « Mon année »" use="Un seul grand chiffre rouge, le reste en blanc dans des cases. Android TV et LG, en préparation" p={`${LG} (.big, .yf)`}>
+        <div className="tv tv-ligne" style={{ gap: 28 }}>
+          <div style={{ marginRight: 40 }}>
+            <div className="tv-grand">73 h</div>
+            <div className="tv-petit">regardées en 2026</div>
+          </div>
+          {CHIFFRES.map(([nombre, nom]) => (
+            <div key={nom} className="tv-chiffre">
+              <b>{nombre}</b>
+              <span>{nom}</span>
+            </div>
+          ))}
+        </div>
+      </Spec>
+      <Spec wide t="Graphique et parts" use="Barres rouges, traits gris. Android TV et LG, en préparation" p={`${LG} (.yend, .yb, .yg)`}>
+        <div className="tv">
+          <div className="tv-annee">
+            <div>
+              <div className="tv-rangee">Mois par mois</div>
+              <div className="tv-barres" aria-hidden="true">
+                {MOIS.map((h, i) => (
+                  <div key={i}>
+                    <i style={{ height: h * 16 }} />
+                    {'JFMAMJJASOND'[i]}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="tv-rangee">Genres</div>
+              {GENRES.map(([nom, part]) => (
+                <div key={nom} className="tv-part">
+                  <div>
+                    <span>{nom}</span>
+                    <span>{part} %</span>
+                  </div>
+                  <i style={{ background: `linear-gradient(90deg, var(--red) ${part}%, var(--chip) ${part}%)` }} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </Spec>
       <Spec t="Message du lecteur" use="En haut à gauche, sans bouton" p={`${LG} (.pn)`}>
         <div className="tv" style={{ background: '#3f4a3a' }}>
@@ -201,7 +270,8 @@ export const TvElements = () => (
         </div>
         <p className="mt-10 text-sm text-white/60">
           Fond noir à 85 % sur la vidéo. « Rejoindre » reste là pendant une pause pour soi, et Lecture garde la sélection. « Ne plus attendre »
-          vise une personne à la fois ; sans prénom s’il n’y en a qu’une. Sur Apple TV, ce sont les boutons du lecteur d’Apple.
+          vise une personne à la fois ; sans prénom s’il n’y en a qu’une. Sur Apple TV, ce sont les boutons du lecteur d’Apple : le bouton dit
+          seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus.
         </p>
       </Spec>
     </Grid>
