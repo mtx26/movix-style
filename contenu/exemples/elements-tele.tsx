@@ -36,6 +36,7 @@ export const TvElements = () => (
   <>
     <H id="elements-tele" t="Éléments de télé">
       Les mêmes sur Android TV, Apple TV et LG, montrés à moitié taille. En blanc : l’élément choisi à la télécommande.
+      Sur l’Apple TV, et pour les crochets des profils sur Android TV et LG, ce dessin est encore en préparation.
     </H>
     <Grid>
       <Spec t="Boutons" p={`${LG} (.btn)`}>

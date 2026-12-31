@@ -20,6 +20,19 @@ const OPT = [
 ];
 const HEADER_SEARCH =
   'w-full py-2 pl-9 pr-3 bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-red-500/50 focus:ring-1 focus:ring-red-500/30 focus:bg-white/10 placeholder-gray-500 text-sm transition-all';
+// Copie de CodeInput (src/components/ParentalCodeModal.tsx), pas encore dans Movix : à remplacer par le vrai composant ensuite.
+const CodeParental = ({ tapes }: { tapes: number }) => (
+  <div className="flex w-fit gap-3" aria-hidden="true">
+    {[0, 1, 2, 3].map((i) => (
+      <span
+        key={i}
+        className={`flex h-14 w-12 items-center justify-center rounded-lg border border-white/10 bg-white/5 ${i === tapes ? 'ring-2 ring-white' : ''}`}
+      >
+        {i < tapes && <span className="h-3 w-3 rounded-full bg-white" />}
+      </span>
+    ))}
+  </div>
+);
 export const Fields = () => {
   const [l, sl] = useState('');
   const [l2, s2] = useState('fr');
@@ -46,6 +59,16 @@ export const Fields = () => {
             <Textarea aria-label="Message" placeholder="Zone de texte" />
           </div>
           <p className="mt-3 text-sm text-white/60">Le champ n’a pas de style d’erreur à lui : seul le message passe en rouge.</p>
+        </Spec>
+        <Spec t="Code parental" use="Pas encore dans Movix : en préparation" p="src/components/ParentalCodeModal.tsx">
+          <div className="space-y-5">
+            <CodeParental tapes={2} />
+            <div>
+              <CodeParental tapes={0} />
+              <p className="mt-3 text-sm text-red-400">Ce n’est pas le bon code.</p>
+            </div>
+          </div>
+          <p className="mt-3 text-sm text-white/60">Un rond remplace chaque chiffre tapé. Réservé au code à quatre chiffres.</p>
         </Spec>
         <Spec t="Recherche de l’en-tête" p="src/components/Header.tsx" code={HEADER_SEARCH}>
           <div className="relative">

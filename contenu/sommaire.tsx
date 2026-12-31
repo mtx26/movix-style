@@ -63,7 +63,7 @@ export const SOMMAIRE: Onglet[] = [
     id: 'incoherences',
     nom: 'Incohérences',
     titre: 'Les incohérences',
-    intro: `Ce qui ne suit pas encore les règles dans Movix : ${toutes.length - corrigees} à corriger, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}. État au 30 décembre 2026.`,
+    intro: `Ce qui ne suit pas encore les règles dans Movix : ${toutes.length - corrigees} à corriger, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}. État au 31 décembre 2026.`,
     parties: INCOHERENCES.map(([id, nom, liste]) => ({ id, nom, Contenu: () => <Groupe id={id} nom={nom} liste={liste} /> })),
   },
 ];

@@ -276,7 +276,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Entre les télés',
         ou: 'Android TV, Apple TV, LG',
-        texte: 'L’interrupteur de l’Apple TV, les couleurs de profil, l’arrondi et le fond des panneaux ne sont pas les mêmes partout.',
+        texte: 'L’interrupteur de l’Apple TV, les couleurs de profil, l’arrondi et le fond des panneaux ne sont pas les mêmes partout. Correction en préparation.',
         but: 'Les mêmes sur les trois télés.',
       },
     ],
