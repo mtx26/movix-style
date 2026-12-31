@@ -50,7 +50,7 @@ export const Fields = () => {
     <>
       <H id="champs" t="Champs" />
       <Grid>
-        <Spec t="Texte" tech="48 usages" p="src/components/ui/input.tsx, textarea.tsx" code={'<Input placeholder="Ton pseudo" />'}>
+        <Spec t="Texte" tech="143 usages" p="src/components/ui/input.tsx, textarea.tsx" code={'<Input placeholder="Ton pseudo" />'}>
           <div className="space-y-4">
             <Input aria-label="Normal" placeholder="Normal" />
             <Input aria-label="Focus" className="bg-white/10 ring-2 ring-white" defaultValue="Focus" />

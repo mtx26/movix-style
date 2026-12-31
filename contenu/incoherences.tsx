@@ -44,6 +44,11 @@ const Liste = ({ fond, bord, color = '#fff', r = 8, h = 40 }: { fond: string; bo
     Français <ChevronDown className="h-4 w-4" />
   </span>
 );
+const Champ = ({ fond, bord, r, h }: { fond: string; bord: string; r: number; h: number }) => (
+  <span className="flex w-32 items-center border px-3 text-sm text-white/60" style={{ background: fond, borderColor: bord, borderRadius: r, height: h }}>
+    Ton pseudo
+  </span>
+);
 export const INCOHERENCES: [string, string, Incoherence[]][] = [
   [
     'doublons',
@@ -154,6 +159,27 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
     'site',
     'Site',
     [
+      {
+        titre: 'Champs de texte',
+        ou: 'Site',
+        prepare: true,
+        texte: 'Environ 80 champs sont dessinés à la main, avec d’autres fonds, d’autres coins et un contour rouge, bleu ou absent.',
+        aujourdhui: (
+          <>
+            <Champ fond="#374151" bord="#4b5563" r={12} h={48} />
+            <Champ fond="rgba(0,0,0,.4)" bord="#dc2626" r={8} h={44} />
+          </>
+        ),
+        but: 'Le champ commun partout, avec un contour blanc quand on écrit dedans.',
+        fichiers: 'ui/input.tsx, ui/textarea.tsx',
+      },
+      {
+        titre: 'Bas des fenêtres',
+        ou: 'Site',
+        prepare: true,
+        texte: 'Les boutons changent de place, d’ordre et de largeur d’une fenêtre à l’autre.',
+        but: 'En bas à droite, 8 px entre eux : « Annuler », puis l’action en rouge.',
+      },
       {
         titre: 'Boutons rouges',
         ou: 'Site',
@@ -396,12 +422,14 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Direct après une pause',
         ou: 'Android TV, Apple TV, LG',
+        prepare: true,
         texte: 'Après une pause, la télé revient au direct. Le site reprend où l’on était.',
         but: 'Reprendre où l’on était, avec un bouton « Revenir au direct » quand on est en retard.',
       },
       {
         titre: 'Réglages du compte',
         ou: 'Android TV, Apple TV, LG',
+        prepare: true,
         texte: 'Un réglage changé sur le site ne change pas sur la télé, langue comprise.',
         but: 'La même valeur partout avec un compte. Ce qui dépend de la télé y reste : qualité maximale, son 5.1, DNS chiffré.',
       },
@@ -415,6 +443,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Gérer les profils',
         ou: 'Android TV, LG',
+        prepare: true,
         texte: 'Le bouton « Gérer les profils » a un crayon. Sur l’Apple TV, il n’en a pas.',
         but: 'Un bouton sans icône sur les trois télés. Le crayon sur chaque profil à modifier reste.',
         fichiers: 'app-tv/…/ui/profiles/ProfilePickerScreen.kt, app-webos/src/app/screens/profiles.tsx',
