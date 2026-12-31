@@ -17,7 +17,7 @@ export const Devices = () => (
     />
     <ul className="mt-6 max-w-3xl list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-white/70">
       <li>Polices : Bricolage Grotesque pour les titres, Instrument Sans pour le reste.</li>
-      <li>Une carte choisie se met entre les crochets rouges du logo et grandit de 6 %.</li>
+      <li>Une carte ou un profil choisi se met entre les crochets rouges du logo et grandit de 6 %.</li>
       <li>Un bouton ou un menu choisi devient blanc cassé, texte noir.</li>
       <li>Écran dessiné en 1920 × 1080. Cartes : arrondi 14 px.</li>
       <li>L’utilisateur peut choisir une autre couleur que le rouge dans les réglages.</li>

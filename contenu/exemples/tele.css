@@ -1,0 +1,50 @@
+/* Éléments de télé aux mesures de l'appli LG, dessinés en 1920 × 1080 et montrés à moitié taille. */
+@font-face { font-family: 'Bricolage télé'; font-weight: 800; src: url('../../polices/BricolageGrotesque-ExtraBold.ttf'); }
+@font-face { font-family: 'Instrument télé'; font-weight: 400; src: url('../../polices/InstrumentSans-Regular.ttf'); }
+@font-face { font-family: 'Instrument télé'; font-weight: 500; src: url('../../polices/InstrumentSans-Medium.ttf'); }
+@font-face { font-family: 'Instrument télé'; font-weight: 600; src: url('../../polices/InstrumentSans-SemiBold.ttf'); }
+
+.tv { --ink: #0a0a0a; --panel: #151515; --line: #2a2a2a; --text: #f4f4f0; --muted: #a1a1a1; --dim: #6b6b6b; --red: #dc2626; --chip: rgba(255, 255, 255, .12);
+  zoom: .5; margin: -32px; padding: 48px; border-radius: 22px; background: var(--ink); color: var(--text); font: 600 27px/34px 'Instrument télé', sans-serif; }
+/* Le cadre de la page passe de 16 à 24 px. */
+@media (min-width: 640px) { .tv { margin: -48px; } }
+.tv-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.tv-colonne { display: flex; flex-direction: column; gap: 16px; }
+.tv-petit { font-weight: 500; font-size: 25px; line-height: 32px; color: var(--muted); }
+
+.tv-bouton { display: flex; align-items: center; height: 72px; padding: 0 32px; border-radius: 40px; background: var(--chip); white-space: nowrap; }
+.tv-onglet { position: relative; width: 360px; max-width: 100%; margin-left: 20px; padding: 18px 28px; border-radius: 20px; color: var(--muted); }
+.tv-onglet.ouvert { background: var(--chip); color: var(--text); }
+.tv-onglet.ouvert::before { content: ''; position: absolute; left: -20px; top: 19px; width: 6px; height: 32px; border-radius: 4px; background: var(--red); }
+.tv-reglage { display: flex; align-items: center; gap: 24px; min-height: 86px; padding: 20px 28px; border-radius: 24px; background: var(--panel); }
+.tv-reglage > div { flex: 1; min-width: 0; }
+.tv-inter { position: relative; flex: none; width: 80px; height: 46px; border-radius: 23px; background: var(--line); }
+.tv-inter::after { content: ''; position: absolute; left: 6px; top: 6px; width: 34px; height: 34px; border-radius: 50%; background: #fff; }
+.tv-inter.oui { background: var(--red); }
+.tv-inter.oui::after { left: 40px; }
+.tv-fleche { display: flex; flex: none; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 20px; background: var(--panel); }
+.tv-fleche svg { width: 32px; height: 32px; }
+.tv-choix { padding: 12px 24px; border-radius: 60px; font-size: 26px; line-height: 32px; color: var(--muted); }
+.tv-choix.pris { background: var(--chip); color: var(--text); }
+.tv-couleur { width: 104px; height: 104px; padding: 6px; border: 6px solid transparent; border-radius: 50%; }
+.tv-couleur > div { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; }
+.tv-couleur svg { width: 40px; height: 40px; }
+
+/* Élément choisi à la télécommande. */
+.tv .vise { background: var(--text); color: var(--ink); }
+.tv .vise .tv-petit { color: rgba(10, 10, 10, .7); }
+.tv .vise .tv-inter:not(.oui) { background: var(--dim); }
+.tv .tv-couleur.vise { border-color: var(--text); background: none; transform: scale(1.12); }
+
+.tv-profil { width: 240px; text-align: center; color: var(--muted); }
+.tv-rond { position: relative; display: flex; align-items: center; justify-content: center; width: 196px; height: 196px; margin: 28px auto 34px; border-radius: 50%; color: #fff; font: 800 67px/1 'Bricolage télé', sans-serif; }
+.tv-profil.choisi { color: var(--text); }
+.tv-profil.choisi .tv-rond { transform: scale(1.06); }
+.tv-rond > svg { position: absolute; top: -20px; left: -30px; width: 22px; height: 236px; }
+.tv-rond > svg + svg { left: auto; right: -30px; transform: scaleX(-1); }
+.tv-age { position: absolute; right: -2px; bottom: -2px; padding: 4px 14px; border-radius: 40px; background: #dc2626; font: 600 22px/28px 'Instrument télé', sans-serif; }
+.tv-actuel { margin-top: 2px; color: var(--red); font-size: 22px; line-height: 30px; }
+
+.tv-question { max-width: 1040px; }
+.tv-titre { font: 800 80px/84px 'Bricolage télé', sans-serif; letter-spacing: -.02em; }
+.tv-texte { margin: 24px 0 48px; color: #d2d2ce; font-weight: 400; line-height: 42px; }

@@ -12,6 +12,7 @@ import { Windows } from './exemples/fenetres';
 import { Waiting } from './exemples/attente';
 import { Player } from './exemples/lecteur';
 import { Pages } from './exemples/pages';
+import { TvElements } from './exemples/elements-tele';
 import { DeviceShots } from './exemples/televiseurs';
 import { Logos } from './exemples/logos';
 import { Groupe, INCOHERENCES } from './incoherences';
@@ -53,6 +54,7 @@ export const SOMMAIRE: Onglet[] = [
       { id: 'attente', nom: 'Attente', Contenu: Waiting },
       { id: 'lecteur', nom: 'Lecteur', Contenu: Player },
       { id: 'pages', nom: 'Pages', Contenu: Pages },
+      { id: 'elements-tele', nom: 'Éléments de télé', Contenu: TvElements },
       { id: 'televiseurs', nom: 'Télés', Contenu: DeviceShots },
       { id: 'logos', nom: 'Logos', Contenu: Logos },
     ],

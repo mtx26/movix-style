@@ -55,4 +55,5 @@ Les règles, les nombres d'usages, les incohérences et les captures ne changent
 
 - Code et composants : adaptés de [Movix](https://github.com/movixstream/MovixOpenSource), [CC BY-NC 4.0](LICENSE). Pas d'usage commercial.
 - Logos (`logos/`) : MysticSaba, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
+- Polices des télés (`polices/`) : Bricolage Grotesque et Instrument Sans, SIL Open Font License 1.1.
 - Vidéo visible dans les captures du lecteur : Big Buck Bunny, © 2008 Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
