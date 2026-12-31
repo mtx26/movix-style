@@ -26,7 +26,7 @@ const PLACES: Section[] = [
     fichiers: 'app-webos/src/app/ui/style.css, app-tv/…/ui/home/BrowseScreen.kt, PosterGrid.kt, ui/components/HoldMenu.kt',
     lignes: [
       ['Marges', '168 px à gauche, 96 px à droite. Titres, rangées et boutons partent tous de la marge de gauche.'],
-      ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas. Ses lignes sont alors en blanc cassé ; fermé, elles sont en gris #6b6b6b, sauf la page en cours.'],
+      ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas. OK entre dans la page choisie. Ses lignes sont alors en blanc cassé ; fermé, elles sont en gris #6b6b6b, sauf la page en cours.'],
       ['Titre de page', 'À gauche, à 80 px du haut. 28 px avant ce qui suit, 44 px entre des onglets et le contenu. Trop long, il finit par « … » sans changer de taille.'],
       ['Rangées de l’accueil', 'Sous le bandeau, à partir de 504 px du haut. 36 px entre les cartes, 36 px entre le titre et ses cartes, 44 px entre deux rangées.'],
       [
@@ -48,6 +48,8 @@ const PLACES: Section[] = [
         'Compte, Mode enfant, Apparence, Sous-titres, Accueil, Menu de gauche, Lecture, Clé VIP, Clé TMDB, Langue, Mise à jour, À propos. Un onglet absent d’une télé est sauté.',
       ],
       ['Réglages avec une clé', '« OK pour modifier » dans le champ. Pour la clé TMDB : « Revenir à la clé de Movix ». « Rétablir les préférences » pose d’abord la question.'],
+      ['Mise à jour', 'La version installée, « Rechercher une mise à jour », et « Voir la nouvelle version » quand il y en a une. Une vérification par jour au plus. En préparation sur LG.'],
+      ['Pas encore sorti', '« Pas sorti · 15 déc. 2027 » à la fin des infos de la fiche. « Regarder » pose d’abord la question « Film à venir », avec la date ; « Annuler » est choisi d’office. En préparation sur Android TV et LG.'],
       ['Choix de la source', 'La qualité est écrite quand elle est connue.'],
       ['Décalage des sous-titres', 'Par pas de 0,5 s ou 3 s, avec « Réinitialiser ».'],
       ['Affiche absente', 'Le titre au centre de la carte, en demi-gras de 24 px, sur 5 lignes au plus.'],

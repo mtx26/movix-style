@@ -417,6 +417,14 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'pages/Search.tsx, AddToListMenu.tsx, Footer.tsx, EmblaCarousel.tsx, utils/sourceAutoSelect.ts',
       },
       {
+        titre: 'Rangées de l’accueil, Films, Séries et Animés',
+        ou: 'Partout',
+        prepare: true,
+        texte: 'Chaque appli a sa propre liste : d’autres rangées, d’autres noms, un autre ordre. Le même film revient dans plusieurs rangées.',
+        but: 'Une seule liste, lue par toutes les applis, dans la partie « Mots et ordre ».',
+        fichiers: 'src/data/rows.json',
+      },
+      {
         titre: 'Tu ou vous',
         ou: 'Site',
         texte: 'Environ 400 textes disent « vous ». Les autres, et les télés, disent « tu ».',
