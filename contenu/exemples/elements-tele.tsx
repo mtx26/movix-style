@@ -345,9 +345,9 @@ export const TvCartes = () => (
           ))}
         </div>
       </Spec>
-      <Spec wide t="Graphique et parts" use="Barres rouges, traits gris. Android TV et LG, en préparation" p={`${LG} (.yend, .yb, .yg)`}>
+      <Spec wide t="Graphique et parts" use="Barres rouges, traits gris. Android TV et LG, en préparation" regles={[['Panneau', 'Toujours visible, à 168 px de la gauche. Choisi, il prend un bord blanc de 4 px, comme un champ : la page peut alors défiler jusqu’à lui.']]} p={`${LG} (.yend, .yb, .yg)`}>
         <div className="tv">
-          <div className="tv-annee">
+          <div className="tv-annee vise-bord">
             <div>
               <div className="tv-rangee">Mois par mois</div>
               <div className="tv-barres" aria-hidden="true">
