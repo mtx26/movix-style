@@ -425,9 +425,33 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'src/data/rows.json',
       },
       {
+        titre: 'Langue absente et sources en panne',
+        ou: 'Site',
+        prepare: true,
+        texte:
+          'Sans VF, un écran demande quoi faire au lieu de lancer la langue suivante. Après plusieurs sources en panne, le chargement ne finit pas.',
+        but: 'La suite démarre toute seule, avec un message en haut à gauche. Les mêmes phrases que les télés.',
+      },
+      {
+        titre: 'Alertes de sortie et profils',
+        ou: 'Site',
+        prepare: true,
+        texte:
+          'Trois sorties ouvrent trois fenêtres l’une sur l’autre. Le profil en cours peut être supprimé. Des profils impossibles à charger ne donnent aucun message.',
+        but: 'Une seule alerte, un refus expliqué, et « Réessayer ».',
+      },
+      {
+        titre: 'Commandes et carte de l’épisode suivant',
+        ou: 'Android TV',
+        prepare: true,
+        texte: 'La carte disparaît quand les commandes s’ouvrent, mais le décompte continue. Pause relance la vidéo au deuxième appui.',
+        but: 'La carte reste visible. Pause arrête, Lecture lance.',
+      },
+      {
         titre: 'Tu ou vous',
         ou: 'Site',
-        texte: 'Environ 400 textes disent « vous ». Les autres, et les télés, disent « tu ».',
+        prepare: true,
+        texte: 'Environ 670 textes disent « vous ». Les autres, et les télés, disent « tu ».',
         but: '« Tu » partout. Les nouveaux textes le font déjà.',
       },
       {

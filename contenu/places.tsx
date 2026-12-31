@@ -76,6 +76,14 @@ const PLACES: Section[] = [
         'Message court',
         'En haut au centre, 8 secondes, sans bouton : il ne prend pas la télécommande.',
       ],
+      [
+        'Message du lecteur',
+        'En haut à gauche, dans la même colonne que les messages du salon, quelques secondes, sans arrêter la vidéo. Sur le site aussi, sous « Retour » et le titre.',
+      ],
+      [
+        'Épisode suivant',
+        'Sa carte reste visible quand les commandes s’ouvrent. Contour blanc quand elle est choisie.',
+      ],
       ['Panne sous un titre', 'La phrase juste sous le titre ou les onglets, puis « Réessayer », choisi d’office.'],
       ['Mon année', 'La page s’ouvre sur le choix de l’année.'],
       [
