@@ -59,7 +59,7 @@ const REGLES: { nom: string; regle: string; exemple: React.ReactNode }[] = [
 export const Rules = () => (
   <>
     <H id="principes" t="Principes">
-      À suivre pour tout écran, sur tous les appareils. Un écran différent se corrige. S’il a une bonne raison, elle est écrite dans « Écarts voulus ».
+      À suivre pour tout écran, sur tous les appareils. Les trois télés sont pareilles. Entre le site et les télés, la présentation peut changer, pas les règles, les données ni les mots. Un écran différent se corrige. S’il a une bonne raison, elle est écrite dans « Écarts voulus ».
     </H>
     <ul className="mt-6 divide-y divide-white/10">
       {REGLES.map(({ nom, regle, exemple }) => (

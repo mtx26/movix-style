@@ -428,6 +428,22 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
     'Écarts voulus',
     [
       {
+        titre: 'Présentation du site et des télés',
+        ou: 'Tous',
+        voulu: true,
+        texte:
+          'Le site se touche ou se clique, la télé se regarde de loin avec une télécommande : la place des éléments, les menus et les dessins peuvent changer. Les couleurs et les composants suivent toujours cette page.',
+        but: 'Mêmes règles, mêmes données et mêmes mots partout. Entre les trois télés, tout est pareil.',
+      },
+      {
+        titre: 'Fonctions seulement sur le site',
+        ou: 'Site',
+        voulu: true,
+        texte:
+          'Télécharger, partager, « J’aime », les alertes de sortie, les pages 4K, Suggestions et France TV, publier une liste, proposer et voter dans les demandes, le quiz de « Mon année » et les réglages avancés du lecteur.',
+        but: 'Leur absence à la télé n’est pas un oubli.',
+      },
+      {
         titre: 'Anciennes fiches',
         ou: 'Site',
         voulu: true,
@@ -497,108 +513,12 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         but: 'Ne pas l’afficher là où il n’existe pas.',
       },
       {
-        titre: 'Carte CinéGraph',
-        ou: 'Site',
-        voulu: true,
-        texte: 'Le site dessine les liens entre les films. À la télé, les mêmes films sont en rangées, une par raison, pour la télécommande.',
-        but: 'Mêmes raisons et mêmes couleurs, deux dessins.',
-        fichiers: 'src/components/cinegraph/zones.ts',
-      },
-      {
-        titre: 'Souris et télécommande',
-        ou: 'Tous',
-        voulu: true,
-        texte:
-          'Le site a un en-tête, le survol et l’étoile au coin des cartes. La télé a un menu à gauche et l’appui long, car la télécommande va d’un élément à l’autre.',
-        but: 'Mêmes mots et mêmes actions, chacun avec son geste.',
-      },
-      {
-        titre: 'Bandeau',
-        ou: 'Tous',
-        voulu: true,
-        texte:
-          'Le site fait défiler des titres avec leurs boutons. À la télé, le bandeau montre la carte choisie, et OK ouvre sa fiche : il n’a pas de bouton.',
-        but: 'Deux bandeaux, mêmes infos sous le titre.',
-      },
-      {
         titre: 'Bouton principal',
         ou: 'Tous',
         voulu: true,
         texte:
           'La télé écrit « Regarder » et lance la lecture. Le site peut dire « Commencer S1 É1 », et une saga y ouvre la fiche.',
         but: '« Reprendre » est le même partout.',
-      },
-      {
-        titre: 'Repère « Vu »',
-        ou: 'Tous',
-        voulu: true,
-        texte:
-          'La télé met une coche, le site écrit « Vu ». L’avancement d’une saga a aussi son dessin sur chaque écran.',
-        but: 'Le même sens partout.',
-      },
-      {
-        titre: 'Fiche',
-        ou: 'Site',
-        voulu: true,
-        texte:
-          'Télécharger, Partager, J’aime, les onglets, le choix entre cartes, liste et menu pour les épisodes, et les alertes de sortie existent seulement sur le site.',
-        but: 'Leur absence à la télé n’est pas un oubli.',
-      },
-      {
-        titre: 'Recherche',
-        ou: 'Tous',
-        voulu: true,
-        texte:
-          'Le site propose des titres pendant la frappe et a ses filtres. La télé montre les résultats tout de suite, car valider coûte des touches ; ses filtres sont dans Explorer, « Filtrer ».',
-        but: 'La dictée dépend de chaque télé.',
-      },
-      {
-        titre: 'Explorer',
-        ou: 'Tous',
-        voulu: true,
-        texte:
-          'Un menu sur le site, une page à la télé. Les pages 4K, Suggestions et France TV sont seulement sur le site pour l’instant.',
-        but: 'Même ordre et mêmes noms pour les pages communes.',
-      },
-      {
-        titre: 'Filtres d’Explorer',
-        ou: 'Android TV, Apple TV, LG',
-        voulu: true,
-        texte:
-          'Six filtres et cinq tris, un seul choix à la fois, Films ou Séries. Plus simple à la télécommande. Le site garde tous les siens, avec sa vue en liste.',
-        but: 'Une seule grille à la télé.',
-      },
-      {
-        titre: 'Top 10, sagas, calendrier, hasard',
-        ou: 'Tous',
-        voulu: true,
-        texte:
-          'La télé montre l’essentiel : affiches et rang, grille de sagas, quatre filtres de calendrier, tirage direct. Le site garde le tri, les chiffres, les explications, le calendrier du mois et la roue animée.',
-        but: 'Mêmes titres et même ordre.',
-      },
-      {
-        titre: 'Mon année et Demandes',
-        ou: 'Tous',
-        voulu: true,
-        texte:
-          'Le site raconte l’année avec une animation, un quiz et de la musique. La télé la montre sur une seule page. Pour les demandes, la télé a deux tris et des affiches sans titre. Proposer et voter se font sur le site.',
-        but: 'Mêmes chiffres et mêmes états.',
-      },
-      {
-        titre: 'Listes et compte',
-        ou: 'Site',
-        voulu: true,
-        texte:
-          'Partager, publier, voter, ranger une liste, filtrer « Ma liste », voir l’historique, les alertes et les appareils se font sur le site. La télé peut copier une liste.',
-        but: 'À la télé, « Ma liste » a des affiches seules.',
-      },
-      {
-        titre: 'Lecteur',
-        ou: 'Site, Android TV, LG',
-        voulu: true,
-        texte:
-          'Le site a plus de réglages : formats d’image, style détaillé des sous-titres, courbe des moments, ordre des sources. La télé a les choix courants. Sa barre grossit quand elle est choisie.',
-        but: 'La télé suit les choix du compte pour passer l’intro.',
       },
       {
         titre: 'Fin de vidéo',
