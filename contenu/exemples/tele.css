@@ -1,4 +1,5 @@
 /* Éléments de télé aux mesures de l'appli LG, dessinés en 1920 × 1080 et montrés à moitié taille. */
+@font-face { font-family: 'Bricolage télé'; font-weight: 700; src: url('../../polices/BricolageGrotesque-Bold.ttf'); }
 @font-face { font-family: 'Bricolage télé'; font-weight: 800; src: url('../../polices/BricolageGrotesque-ExtraBold.ttf'); }
 @font-face { font-family: 'Instrument télé'; font-weight: 400; src: url('../../polices/InstrumentSans-Regular.ttf'); }
 @font-face { font-family: 'Instrument télé'; font-weight: 500; src: url('../../polices/InstrumentSans-Medium.ttf'); }
@@ -37,7 +38,7 @@
 .tv .tv-couleur.vise { border-color: var(--text); background: none; transform: scale(1.12); }
 
 .tv-profil { width: 240px; text-align: center; color: var(--muted); }
-.tv-rond { position: relative; display: flex; align-items: center; justify-content: center; width: 196px; height: 196px; margin: 28px auto 34px; border-radius: 50%; color: #fff; font: 800 67px/1 'Bricolage télé', sans-serif; }
+.tv-rond { position: relative; display: flex; align-items: center; justify-content: center; width: 196px; height: 196px; margin: 28px auto 34px; border-radius: 50%; color: #fff; font: 800 82px/1 'Bricolage télé', sans-serif; }
 .tv-profil.choisi { color: var(--text); }
 .tv-profil.choisi .tv-rond { transform: scale(1.06); }
 .tv-rond > svg { position: absolute; top: -20px; left: -30px; width: 22px; height: 236px; }
@@ -52,6 +53,12 @@
 .tv-personne { width: 224px; text-align: center; }
 .tv-photo { display: flex; align-items: center; justify-content: center; width: 192px; height: 192px; margin: 0 auto; border-radius: 50%; background: var(--chip); }
 
-.tv-question { max-width: 1040px; }
-.tv-titre { font: 800 80px/84px 'Bricolage télé', sans-serif; letter-spacing: -.02em; }
-.tv-texte { margin: 24px 0 48px; color: #d2d2ce; font-weight: 400; line-height: 42px; }
+.tv-question { max-width: 1040px; margin: 0 auto; padding: 56px; border-radius: 28px; background: var(--panel); }
+.tv-titre { font: 700 44px/54px 'Bricolage télé', sans-serif; }
+.tv-texte { margin: 32px 0 36px; color: #d2d2ce; font-weight: 400; line-height: 42px; }
+
+.tv-suivant { width: 720px; max-width: 100%; padding: 20px; border-radius: 24px; background: rgba(10, 10, 10, .88); }
+.tv-suivant .tv-ligne { flex-wrap: nowrap; gap: 24px; }
+.tv-suivant img { flex: none; width: 256px; height: 144px; border-radius: 12px; object-fit: cover; }
+.tv-decompte { display: flex; align-items: center; justify-content: center; height: 80px; margin-top: 20px; border-radius: 16px; background: linear-gradient(90deg, var(--text) 20%, #2c2c2c 20%); }
+.tv-message { width: fit-content; padding: 14px 28px; border-radius: 28px; background: rgba(10, 10, 10, .85); font-weight: 500; line-height: 36px; }

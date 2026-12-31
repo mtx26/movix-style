@@ -203,7 +203,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Boutons de fin d’épisode',
         ou: 'Site',
-        texte: 'Dans le lecteur, le bouton principal est blanc, avec des coins de 4 px.',
+        texte: 'Dans le lecteur, le bouton principal est blanc, avec des coins de 4 px. Correction en préparation.',
         aujourdhui: (
           <>
             <span className="rounded bg-white px-4 py-2 text-sm font-medium text-black">Regarder</span>
@@ -213,7 +213,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
           </>
         ),
         but: <Btn>Regarder</Btn>,
-        fichiers: 'UpNextPanel.tsx',
+        fichiers: 'UpNextPanel.tsx, StillWatchingPrompt.tsx',
       },
       {
         titre: 'Titres de pages',
@@ -291,14 +291,14 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Entre les télés',
         ou: 'Android TV, Apple TV, LG',
-        texte: 'L’interrupteur de l’Apple TV, les couleurs de profil, l’arrondi et le fond des panneaux ne sont pas les mêmes partout. Correction en préparation.',
+        texte: 'L’interrupteur de l’Apple TV, les couleurs et les lettres de profil, l’arrondi et le fond des panneaux ne sont pas les mêmes partout. Correction en préparation.',
         but: 'Les mêmes sur les trois télés.',
       },
       {
         titre: 'Fenêtre de question à la télé',
         ou: 'Android TV, LG',
-        texte: 'La même question est dans une boîte au centre sur Android TV, et en page pleine sur LG.',
-        but: 'La même sur les trois télés. Le modèle reste à choisir.',
+        texte: 'La même question est dans une boîte au centre sur Android TV, et en page pleine sur LG. Correction en préparation.',
+        but: 'La boîte au centre, sur les trois télés.',
       },
     ],
   ],

@@ -20,8 +20,8 @@ export const Devices = () => (
       <li>Une carte ou un profil choisi se met entre les crochets rouges du logo et grandit de 6 %.</li>
       <li>Un bouton ou un menu choisi devient blanc cassé, texte noir.</li>
       <li>Paramètres : onglets arrondis avec un repère rouge pour la page ouverte, interrupteur pour oui ou non, boutons sans icône.</li>
-      <li>Question : la fenêtre de Movix, pas celle du système. La réponse sans risque est choisie d’office.</li>
-      <li>Un profil sans image a la même couleur sur les trois télés.</li>
+      <li>Question : une boîte au centre, celle de Movix et pas celle du système. La réponse sans risque est choisie d’office.</li>
+      <li>Un profil sans image montre une seule lettre, sur la même couleur partout.</li>
       <li>Écran dessiné en 1920 × 1080. Cartes : arrondi 14 px.</li>
       <li>L’utilisateur peut choisir une autre couleur que le rouge dans les paramètres.</li>
     </ul>

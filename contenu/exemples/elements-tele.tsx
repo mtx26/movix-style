@@ -37,7 +37,7 @@ export const TvElements = () => (
   <>
     <H id="elements-tele" t="Éléments de télé">
       Les mêmes sur Android TV, Apple TV et LG, montrés à moitié taille. En blanc : l’élément choisi à la télécommande.
-      Sur l’Apple TV, et pour les crochets des profils sur Android TV et LG, ce dessin est encore en préparation.
+      Sur l’Apple TV, pour les profils d’Android TV et de LG, et pour la question de LG, ce dessin est encore en préparation.
     </H>
     <Grid>
       <Spec t="Boutons" p={`${LG} (.btn)`}>
@@ -127,7 +127,28 @@ export const TvElements = () => (
             </div>
           </div>
         </div>
-        <p className="mt-10 text-sm text-white/60">Ici, la page pleine de LG. Android TV montre la même question dans une boîte au centre : voir les incohérences.</p>
+        <p className="mt-10 text-sm text-white/60">Au centre de l’écran, la page assombrie derrière.</p>
+      </Spec>
+      <Spec t="Épisode suivant" use="Le bouton se remplit pendant le décompte" p={`${LG} (.nx)`}>
+        <div className="tv" style={{ background: '#3f4a3a' }}>
+          <div className="tv-suivant">
+            <div className="tv-ligne">
+              <img src={POSTERS[0]} alt="" />
+              <div>
+                <div className="tv-petit">Épisode suivant · S2 É5</div>
+                La Dernière Marée
+              </div>
+            </div>
+            <div className="tv-decompte" style={{ color: 'var(--text)' }}>
+              Épisode suivant dans 7 s
+            </div>
+          </div>
+        </div>
+      </Spec>
+      <Spec t="Message du lecteur" use="En haut à gauche, sans bouton" p={`${LG} (.pn)`}>
+        <div className="tv" style={{ background: '#3f4a3a' }}>
+          <div className="tv-message">Le salon attend Paul</div>
+        </div>
       </Spec>
     </Grid>
   </>
