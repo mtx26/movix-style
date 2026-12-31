@@ -109,7 +109,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Boutons',
         ou: 'Site',
         prepare: true,
-        texte: 'La page de profil a ses propres boutons, tout ronds, et le bandeau de l’accueil recopie celui des fiches avec d’autres coins.',
+        texte: 'Beaucoup de boutons sont dessinés à la main, avec des coins de 4 à 16 px. La page de profil a ses propres boutons, tout ronds, et le bandeau de l’accueil recopie celui des fiches avec d’autres coins.',
         aujourdhui: (
           <>
             <Btn c="#dc2626" r={99}>
@@ -556,6 +556,29 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         texte: 'C’est le lecteur d’Apple : barre de lecture, menus et boutons ont son dessin. Pourquoi : il apporte les gestes de la télécommande, la vitesse et le choix du son.',
         but: 'Garder celui d’Apple. Ce que Movix ajoute par-dessus, comme la carte de l’épisode suivant ou les messages, suit nos règles.',
         fichiers: 'app-tvos/MovixTV/UI/Player/PlayerScreen.swift, PlayerMenus.swift, UI/Live/LivePlayerScreen.swift',
+      },
+      {
+        titre: 'Menu de gauche',
+        ou: 'Apple TV',
+        voulu: true,
+        texte: 'Après OK, la sélection reste dans le menu. Pourquoi : le système d’Apple gère lui-même le passage du menu à la page.',
+        but: 'Aller à droite entre dans la page.',
+        fichiers: 'app-tvos/MovixTV/App/RootView.swift',
+      },
+      {
+        titre: 'Boutons blancs du lecteur',
+        ou: 'Site',
+        voulu: true,
+        texte: '« Passer » et « Voir les détails » sont blancs. Pourquoi : ils sont posés sur la vidéo et doivent rester lisibles sur toutes les images.',
+        but: 'Seulement sur la vidéo. Partout ailleurs, le bouton principal est rouge.',
+      },
+      {
+        titre: 'Couleurs d’une marque ou d’un type',
+        ou: 'Site',
+        voulu: true,
+        texte:
+          'Le doré du VIP et des dons, les boutons Google, Discord et Telegram, les types du calendrier, les chaînes et les âges de France TV, le bilan « Mon année ». L’orange de Firefox et de VLC reste sur leur icône. Pourquoi : la couleur dit de quoi on parle.',
+        but: 'Jamais pour montrer un choix actif ou un bouton de Movix.',
       },
       {
         titre: 'Recherche et clavier',

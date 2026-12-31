@@ -23,7 +23,7 @@ export const PlacesTele = () => (
     <Groupe nom="La page">
       <Regles liste={[
         ['Marges', '168 px à gauche, 96 px à droite. Titres, rangées et boutons partent tous de la marge de gauche.'],
-        ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas. OK entre dans la page choisie. Ses lignes sont alors en blanc cassé ; fermé, elles sont en gris #6b6b6b, sauf la page en cours.'],
+        ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas. OK entre dans la page choisie, sauf sur l’Apple TV, où la sélection reste dans le menu. Ses lignes sont alors en blanc cassé ; fermé, elles sont en gris #6b6b6b, sauf la page en cours.'],
         ['WatchParty dans le menu', 'WatchParty a son icône, sous « TV en direct » (en préparation).'],
         ['Titre de page', 'À gauche, à 80 px du haut. 28 px avant ce qui suit, 44 px entre des onglets et le contenu. Trop long, il finit par « … » sans changer de taille.'],
         ['Image de fond', 'Fiche et carte CinéGraph : en haut à droite, 1280 × 800, fondue vers le noir du côté du texte. Le bandeau l’a sur toute la largeur et 780 px de haut, pour la bande-annonce. « Au hasard » la garde sur tout l’écran.'],
@@ -37,7 +37,7 @@ export const PlacesTele = () => (
     </Groupe>
     <Groupe nom="Rangées et grilles">
       <Regles liste={[
-        ['Rangées de l’accueil', 'Sous le bandeau, à partir de 504 px du haut. 36 px entre les cartes, 36 px entre le titre et ses cartes, 44 px entre deux rangées.'],
+        ['Rangées de l’accueil', 'Sous le bandeau, à partir de 504 px du haut. 36 px entre les cartes, 36 px entre le titre et ses cartes, 44 px entre le bas des images d’une rangée et le titre de la suivante.'],
         ['Grille d’affiches', '7 affiches par ligne, 44 px entre elles. 56 px entre les lignes ; 44 px quand le nom est écrit sous l’affiche.'],
       ]} />
     </Groupe>

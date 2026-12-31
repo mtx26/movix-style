@@ -7,7 +7,7 @@ export const Pages = () => (
     </H>
     <Regles
       liste={[
-        ['Barre du haut', '64 px, fixe, dégradé noir. Lien actif : bg-white/10. Menu complet dès 1 024 px, bouton menu en dessous.'],
+        ['Barre du haut', '64 px, fixe, dégradé noir. Lien actif : rouge plein. Menu complet dès 1 024 px, bouton menu en dessous.'],
         ['Bandeau', '55 % de la hauteur, entre 340 et 620 px, arrondi 24 px (16 px sur téléphone), textes à gauche, repères en bas au centre.'],
       ]}
     />

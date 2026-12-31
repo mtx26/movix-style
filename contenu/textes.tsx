@@ -23,12 +23,16 @@ export const TextS = () => (
         <p className="text-xl font-bold leading-[1.2] tracking-[-0.01em] text-white md:text-2xl 2xl:text-[28px]">Distribution</p>
         <Note>20 px sur téléphone, 24 px dès 768 px, 28 px dès 1 536 px.</Note>
       </Spec>
-      <Spec wide t="Échelle" p="Classes Tailwind, comptées dans src/**/*.tsx et *.ts">
+      <Spec
+        wide
+        t="Échelle"
+        p="Classes Tailwind, comptées dans src/**/*.tsx et *.ts"
+        regles={[['Titre de page', '30 px. 48 px seulement pour une page de présentation : VIP, extension, Greenlight, aide. Jamais plus grand.']]}
+      >
         <ul className="divide-y divide-white/10">
           {(
             [
-              ['text-6xl', '60 px', 21, 'Grand titre'],
-              ['text-5xl', '48 px', 58, 'Titre du bandeau'],
+              ['text-5xl', '48 px', 58, 'Bandeau, page de présentation'],
               ['text-3xl', '30 px', 99, 'Titre de page'],
               ['text-2xl', '24 px', 195, 'Titre de section'],
               ['text-xl', '20 px', 190, 'Titre de fenêtre'],

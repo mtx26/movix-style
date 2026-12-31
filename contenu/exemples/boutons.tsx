@@ -130,7 +130,7 @@ export const Buttons = () => {
             <LiquidButton tone="gold">Devenir VIP</LiquidButton>
             <LiquidButton tone="light">Activer les notifications</LiquidButton>
           </div>
-          <Note>Se remplit au survol. Idée d’Animate UI, licence à respecter (voir l’en-tête du fichier).</Note>
+          <Note>Se remplit au survol. Coins de 14 px, 10 px en petit. Idée d’Animate UI, licence à respecter (voir l’en-tête du fichier).</Note>
         </Spec>
         <Spec
           t="« Voir tous » d’une rangée"

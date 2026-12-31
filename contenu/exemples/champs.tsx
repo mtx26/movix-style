@@ -63,7 +63,7 @@ export const Fields = () => {
           </div>
           <Note>Le champ n’a pas de style d’erreur à lui : seul le message passe en rouge.</Note>
         </Spec>
-        <Spec t="Code parental" use="Pas encore dans Movix : en préparation" p="src/components/ParentalCodeModal.tsx">
+        <Spec t="Code parental" use="Quatre chiffres. En préparation" p="src/components/ParentalCodeModal.tsx">
           <div className="space-y-5">
             <CodeParental tapes={2} />
             <div>

@@ -49,19 +49,18 @@ export const Colors = () => (
     <Groupe nom="Rouge Movix">
       <Couleurs
         liste={[
-          { role: 'Action principale', sert: 'Les boutons principaux et les choix actifs.', classe: 'bg-red-600', valeur: NUANCES['red-600'], usages: 276 },
+          { role: 'Action principale', sert: 'Les boutons principaux, les choix actifs et les barres d’avancement.', classe: 'bg-red-600', valeur: NUANCES['red-600'], usages: 276 },
           { role: 'Survol du rouge', sert: 'Le même bouton, quand la souris est dessus.', classe: 'bg-red-700', valeur: NUANCES['red-700'], usages: 63 },
-          { role: 'Rouge vif, avancement', sert: 'Les barres d’avancement.', classe: 'bg-red-500', valeur: NUANCES['red-500'], usages: 51 },
-          { role: 'Texte rouge, erreur', sert: 'Une erreur écrite.', classe: 'text-red-400', valeur: NUANCES['red-400'], usages: 224 },
+                    { role: 'Texte rouge, erreur', sert: 'Une erreur écrite, télé comprise. La couleur au choix ne la change jamais.', classe: 'text-red-400', valeur: NUANCES['red-400'], usages: 224 },
         ]}
       />
       <figure data-fiche className="mt-8">
-        <figcaption className="mb-3 text-[15px] font-medium">Les quatre rouges, à leur place</figcaption>
+        <figcaption className="mb-3 text-[15px] font-medium">Les trois rouges, à leur place</figcaption>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-xl border border-white/10 p-4">
           <Button>Bouton</Button>
           <Button className="bg-red-700">Souris dessus</Button>
           <span className="h-1.5 w-32 overflow-hidden rounded-full bg-white/20">
-            <span className="block h-full w-1/2 bg-red-500" />
+            <span className="block h-full w-1/2 bg-red-600" />
           </span>
           <span className="text-sm text-red-400">Ce pseudo est déjà pris.</span>
         </div>
