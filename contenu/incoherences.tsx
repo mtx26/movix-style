@@ -408,6 +408,12 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
           'pages/Home.tsx, Movies.tsx, TVShows.tsx, Anime.tsx, ProviderContent.tsx, legacy/MovieDetailsLegacy.tsx, legacy/TVDetailsLegacy.tsx',
       },
       {
+        titre: 'Tu ou vous',
+        ou: 'Site',
+        texte: 'Environ 400 textes disent « vous ». Les autres, et les télés, disent « tu ».',
+        but: '« Tu » partout. Les nouveaux textes le font déjà.',
+      },
+      {
         titre: 'Éléments qui ne servent plus',
         ou: 'Site',
         prepare: true,
