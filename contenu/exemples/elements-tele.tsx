@@ -193,13 +193,17 @@ export const TvElements = () => (
         </div>
         <p className="mt-10 text-sm text-white/60">« Introuvable » a les couleurs de « Trop récent ». Sous une affiche, la même en plus petit.</p>
       </Spec>
-      <Spec t="Épisode pas sorti" use="La pastille du site, en haut à droite de l’image. En préparation" p="src/components/details/tv/TvEpisodeCard.tsx">
-        <div className="tv">
-          <div className="tv-vignette">
-            <img src={POSTERS[1]} alt="" />
-            <span className="tv-avenir">À venir</span>
+      <Spec t="Pas encore sorti" use="Du texte, sans pastille sur l’image. En préparation" p="app-webos/, app-tv/">
+        <div className="tv tv-colonne">
+          <div className="tv-ligne">
+            <span className="tv-choix pris">Saison 1</span>
+            <span className="tv-choix">Saison 2 · À venir</span>
           </div>
+          <div className="tv-petit">Diffusion prévue le 13 janv. 2027</div>
         </div>
+        <p className="mt-10 text-sm text-white/60">
+          « À venir » sur l’onglet d’une saison pas commencée. La date sous le titre d’un épisode, avant la durée ; rien si elle est inconnue.
+        </p>
       </Spec>
       <Spec t="Ligne sous le titre" use="Bandeau d’accueil d’Android TV et de LG. En préparation" p={`${LG} (.meta)`}>
         <div className="tv">
