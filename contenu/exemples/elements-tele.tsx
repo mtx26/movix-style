@@ -296,7 +296,7 @@ export const TvElements = () => (
       <Spec t="Invitation" use="Sur la vidéo, en haut à droite" p={`${LG} (.inv)`}>
         <div className="tv">
           <div className="tv-invitation">
-            <div className="tv-titre">Regarder ensemble</div>
+            <div className="tv-titre" style={{ fontSize: 34, lineHeight: '42px' }}>Regarder ensemble</div>
             <div className="tv-qr">QR</div>
             <div className="tv-code">ABC123</div>
             <div className="tv-petit">Scanne ce code, ou entre-le dans WatchParty sur le site ou l’appli.</div>
