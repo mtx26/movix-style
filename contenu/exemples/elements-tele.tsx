@@ -192,6 +192,21 @@ export const TvCartes = () => (
           ))}
         </div>
       </Spec>
+      <Spec t="Film d’une saga" use="Dans la page d’une saga. Android TV et LG, en préparation" regles={[['À suivre', 'Pastille rouge en haut à droite, à 12 px des bords. Un seul film la porte : le prochain à voir.'], ['Texte', 'Le titre, puis l’année et la durée, puis la note.']]} p={`${LG} (.next, .cs)`}>
+        <div className="tv tv-ligne" style={{ gap: 36, alignItems: 'flex-start' }}>
+          {[['La Marée', '1977 · 2 h 01', '★ 8,2'], ['La Marée 2', '1980 · 2 h 04', '★ 8,4']].map(([nom, duree, note], i) => (
+            <div key={nom} style={{ width: 184 }}>
+              <div style={{ position: 'relative' }}>
+                <img className="tv-affiche" src={POSTERS[i]} alt="" />
+                {i === 1 && <span className="tv-pastille" style={{ position: 'absolute', top: 12, right: 12, fontSize: 20, fontWeight: 700 }}>À suivre</span>}
+              </div>
+              <div className="tv-nom">{nom}</div>
+              <div className="tv-detail">{duree}</div>
+              <div className="tv-detail">{note}</div>
+            </div>
+          ))}
+        </div>
+      </Spec>
       <Spec t="Affiche absente" regles={[['Titre', 'Au centre de la carte, en demi-gras de 24 px, sur 5 lignes au plus.']]} p={`${LG} (.nt)`}>
         <div className="tv tv-ligne">
           <div className="tv-affiche tv-sans">La Dernière Marée</div>
@@ -227,7 +242,7 @@ export const TvCartes = () => (
             </span>
           ))}
         </div>
-        <Note>« Introuvable » a les couleurs de « Trop récent ». Sous une affiche, la même en plus petit.</Note>
+        <Note>« Introuvable » a les couleurs de « Trop récent ». Sous une affiche, la même en plus petit. La fenêtre d’une demande et l’historique du site suivent les mêmes couleurs.</Note>
       </Spec>
       <Spec regles={[['Carte', 'Carte de 296 × 166 px, 44 px entre les cartes. Le logo est entier, sur fond sombre.']]} t="Chaîne en direct" use="L’étoile rouge : une chaîne favorite" p={`${LG} (.tvc)`}>
         <div className="tv tv-ligne" style={{ gap: 44 }}>

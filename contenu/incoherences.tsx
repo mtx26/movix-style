@@ -606,7 +606,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Site',
         voulu: true,
         texte:
-          'Le doré du VIP et des dons, les boutons Google, Discord et Telegram, les types du calendrier, les chaînes et les âges de France TV, le bilan « Mon année ». L’orange de Firefox et de VLC reste sur leur icône. Pourquoi : la couleur dit de quoi on parle.',
+          'Le doré du VIP et des dons, les boutons Google, Discord et Telegram, les types du calendrier, les chaînes et les âges de France TV, le bilan « Mon année », avec son choix d’année en bleu clair sur le site. L’orange de Firefox et de VLC reste sur leur icône. Pourquoi : la couleur dit de quoi on parle.',
         but: 'Jamais pour montrer un choix actif ou un bouton de Movix.',
       },
       {
