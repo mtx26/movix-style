@@ -7,7 +7,7 @@ import { noop, H } from '../page/morceaux';
 const REGLES: { nom: string; regle: string; exemple: React.ReactNode }[] = [
   {
     nom: 'Actif, action principale',
-    regle: 'Rouge red-600, plus foncé au survol. Jamais bleu, violet, vert ou jaune.',
+    regle: 'Rouge red-600, plus foncé au survol. Jamais bleu, violet, vert ou jaune. Seule exception : les boutons dorés du VIP et des dons.',
     exemple: <Button>Regarder</Button>,
   },
   {

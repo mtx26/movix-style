@@ -1,0 +1,64 @@
+import { H, Path } from '../page/morceaux';
+
+// Relevé dans le code des applis, pas inventé. Télé : pour un écran de 1920 × 1080 ; sur Android TV, la moitié en dp.
+const PLACES: { id: string; nom: string; fichiers: string; lignes: [string, string][] }[] = [
+  {
+    id: 'place-site',
+    nom: 'Site et téléphone',
+    fichiers: 'src/components/details/layout.ts, ui/reusable-modal.tsx, EmblaCarousel.tsx, src/App.tsx',
+    lignes: [
+      ['Page', 'Centrée, 1920 px au plus. Tout le contenu part de la même marge de gauche.'],
+      ['Marge des fiches', '12 px au téléphone, puis 24, 48 et 80 px sur grand écran.'],
+      ['Marge des rangées de l’accueil', '20 px au téléphone, 40 px à partir de 768 px. Le titre est aligné sur la première carte.'],
+      ['Rangée au téléphone', 'Les cartes continuent jusqu’au bord droit de l’écran, pour montrer qu’il y en a d’autres.'],
+      ['Fenêtre', 'Au centre. Titre à gauche, croix en haut à droite, 24 px autour du contenu.'],
+      ['Boutons d’une question', 'En bas à droite, 8 px entre eux. L’action est la dernière, « Annuler » juste avant.'],
+      ['Notification', 'En bas à droite.'],
+      ['Paramètres', 'Menu à gauche, contenu à droite. Au téléphone, le menu passe en bas.'],
+      ['Recherche, Top 10', 'Titre et champ au centre.'],
+    ],
+  },
+  {
+    id: 'place-tele',
+    nom: 'Télé',
+    fichiers: 'app-webos/src/app/ui/style.css, app-tv/…/ui/home/BrowseScreen.kt',
+    lignes: [
+      ['Marges', '168 px à gauche, 96 px à droite. Titres, rangées et boutons partent tous de la marge de gauche.'],
+      ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas.'],
+      ['Titre de page', 'À gauche, à 80 px du haut.'],
+      ['Rangées de l’accueil', 'Sous le bandeau, à partir de 504 px du haut. 36 px entre les cartes.'],
+      ['Image de fond', 'En haut à droite, 1280 × 800, fondue vers le noir du côté du texte.'],
+      ['Paramètres', 'Onglets à gauche, contenu à partir de 432 px, sur 1000 px de large.'],
+      [
+        'Message plein écran',
+        '« Contenu restreint », erreur, réseau, page vide : toujours à gauche, jamais au centre. À 280 px de la gauche et 300 px du haut, le bouton sous le texte. À corriger sur l’Apple TV.',
+      ],
+      ['Question', 'Dans une boîte au centre, boutons sous le texte.'],
+      ['Chargement, « Qui regarde ? »', 'Au centre de l’écran.'],
+    ],
+  },
+];
+
+export const Places = () => (
+  <>
+    <H id="places" t="Places">
+      Où mettre chaque chose. Un nouvel écran suit ces places. S’il en faut une autre, elle s’ajoute ici d’abord, pour tous les écrans.
+    </H>
+    {PLACES.map(({ id, nom, fichiers, lignes }) => (
+      <section key={id} id={id} className="mt-10 scroll-mt-32 lg:scroll-mt-16">
+        <h3 className="text-lg font-semibold">{nom}</h3>
+        <dl className="mt-2 divide-y divide-white/10">
+          {lignes.map(([quoi, ou]) => (
+            <div key={quoi} className="grid gap-1 py-4 md:grid-cols-[240px_minmax(0,1fr)] md:gap-8">
+              <dt className="text-[15px] font-medium">{quoi}</dt>
+              <dd className="text-[15px] leading-relaxed text-white/70">{ou}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3">
+          <Path p={fichiers} />
+        </p>
+      </section>
+    ))}
+  </>
+);

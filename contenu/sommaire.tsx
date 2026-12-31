@@ -3,6 +3,7 @@ import { Rules } from './regles';
 import { Colors } from './couleurs';
 import { TextS } from './textes';
 import { Shapes } from './formes';
+import { Places } from './places';
 import { Devices } from './tele';
 import { Buttons } from './exemples/boutons';
 import { Fields } from './exemples/champs';
@@ -22,6 +23,7 @@ type Onglet = { id: string; nom: string; titre: string; intro: string; parties: 
 
 const toutes = INCOHERENCES.flatMap(([, , liste]) => liste);
 const preparees = toutes.filter((i) => i.prepare && !i.corrige).length;
+const voulues = toutes.filter((i) => i.voulu).length;
 const corrigees = toutes.filter((i) => i.corrige).length;
 
 // Les onglets et leurs parties, dans l'ordre de la page.
@@ -37,6 +39,7 @@ export const SOMMAIRE: Onglet[] = [
       { id: 'couleurs', nom: 'Couleurs', Contenu: Colors },
       { id: 'textes', nom: 'Textes', Contenu: TextS },
       { id: 'formes', nom: 'Formes', Contenu: Shapes },
+      { id: 'places', nom: 'Places', Contenu: Places },
       { id: 'tele', nom: 'Télé', Contenu: Devices },
     ],
   },
@@ -64,7 +67,7 @@ export const SOMMAIRE: Onglet[] = [
     id: 'incoherences',
     nom: 'Incohérences',
     titre: 'Les incohérences',
-    intro: `Ce qui ne suit pas encore les règles dans Movix : ${toutes.length - corrigees} à corriger, dont ${preparees} avec une correction en préparation, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}. État au 31 décembre 2026.`,
+    intro: `Ce qui ne suit pas encore les règles dans Movix : ${toutes.length - corrigees - voulues} à corriger, dont ${preparees} avec une correction en préparation, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}, ${voulues} voulue${voulues > 1 ? 's' : ''}. État au 31 décembre 2026.`,
     parties: INCOHERENCES.map(([id, nom, liste]) => ({ id, nom, Contenu: () => <Groupe id={id} nom={nom} liste={liste} /> })),
   },
 ];

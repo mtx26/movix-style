@@ -21,6 +21,7 @@ export const Devices = () => (
       <li>Un bouton ou un menu choisi devient blanc cassé, texte noir.</li>
       <li>Paramètres : onglets arrondis avec un repère rouge pour la page ouverte, interrupteur pour oui ou non, boutons sans icône.</li>
       <li>Question : une boîte au centre, celle de Movix et pas celle du système. La réponse sans risque est choisie d’office.</li>
+      <li>Message plein écran : à gauche, jamais au centre. Toutes les places sont dans « Places ».</li>
       <li>Menu de gauche : WatchParty a son icône, sous « TV en direct » (en préparation).</li>
       <li>
         Une page s’ouvre sur sa première carte, avec le titre de la page visible en entier, pas sur le champ de recherche ni sur le bouton du haut.

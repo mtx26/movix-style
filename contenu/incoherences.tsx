@@ -5,6 +5,7 @@ import { Switch } from '@/components/ui/switch';
 import { noop, H, Path, Pic } from '../page/morceaux';
 
 // Une ligne par défaut du vrai code. La correction est dans une PR : prepare: true. Elle est dans Movix : corrige: true.
+// L'écart est gardé exprès : voulu: true.
 // Les couleurs d'aujourd'hui sont écrites en dur : les composants de cette page sont déjà corrigés.
 type Incoherence = {
   titre: string;
@@ -15,6 +16,7 @@ type Incoherence = {
   fichiers?: string;
   prepare?: boolean;
   corrige?: boolean;
+  voulu?: boolean;
 };
 const Tog = ({ c, w = 44, h = 24 }: { c: string; w?: number; h?: number }) => (
   <span className="relative inline-block flex-none rounded-full" style={{ background: c, width: w, height: h }}>
@@ -228,19 +230,20 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'ui/reusable-modal.tsx, ui/dialog.tsx',
       },
       {
-        titre: 'Bleu et violet pour agir',
+        titre: 'Autres couleurs pour agir',
         ou: 'Site',
         prepare: true,
-        texte: 'Des boutons et des liens sont encore bleus, violets ou indigo.',
+        texte: 'Des boutons et des liens sont encore bleus, violets, indigo, verts ou jaunes, dont ceux de Greenlight. Le doré du VIP et des dons reste.',
         aujourdhui: (
           <>
             <Btn c="#2563eb">Créer</Btn>
             <Btn c="#9333ea">Créer</Btn>
             <Btn c="#4f46e5">Créer</Btn>
+            <Btn c="#16a34a">Créer</Btn>
           </>
         ),
         but: <Btn>Créer</Btn>,
-        fichiers: 'AddToListMenu.tsx et plusieurs pages, à trier une par une',
+        fichiers: 'AddToListMenu.tsx, pages/Greenlight/, SuggestionPage.tsx, CreateAccount.tsx, AppDownloadPage.tsx…',
       },
       {
         titre: 'Modes audio du lecteur',
@@ -334,6 +337,14 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         aujourdhui: <Pic n="ap-webtv" alt="Aujourd’hui" />,
         but: <Btn ring="#fff">Regarder</Btn>,
       },
+      {
+        titre: 'Anciennes fiches',
+        ou: 'Site',
+        voulu: true,
+        texte: 'L’ancien dessin des fiches, à choisir dans les Paramètres, garde ses propres boutons, onglets et couleurs.',
+        but: 'Ne pas y toucher. Un nouvel écran ne reprend rien de ce dessin.',
+        fichiers: 'legacy/MovieDetailsLegacy.tsx, legacy/TVDetailsLegacy.tsx',
+      },
     ],
   ],
   [
@@ -374,6 +385,13 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         prepare: true,
         texte: 'La même question est dans une boîte au centre sur Android TV, et en page pleine sur LG.',
         but: 'La boîte au centre, sur les trois télés.',
+      },
+      {
+        titre: 'Message plein écran à la télé',
+        ou: 'Apple TV',
+        texte: '« Contenu restreint », les erreurs et les pages vides sont au centre sur l’Apple TV, et à gauche sur Android TV et LG.',
+        but: 'À gauche, à la même place sur les trois télés.',
+        fichiers: 'app-tvos/MovixTV/UI/Browse/BrowseScreen.swift (MessageView)',
       },
     ],
   ],
@@ -419,13 +437,13 @@ export const Groupe = ({ id, nom, liste }: { id: string; nom: string; liste: Inc
             <span
               className={`ml-auto rounded-full px-3 py-1 text-xs font-medium ${g.corrige ? 'bg-green-500/15 text-green-400' : g.prepare ? 'bg-yellow-500/15 text-yellow-300' : 'bg-white/10 text-white/80'}`}
             >
-              {g.corrige ? 'Corrigé' : g.prepare ? 'En préparation' : 'À corriger'}
+              {g.voulu ? 'Voulu' : g.corrige ? 'Corrigé' : g.prepare ? 'En préparation' : 'À corriger'}
             </span>
           </div>
           <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-white/70">{g.texte}</p>
           <div className={`mt-4 grid gap-4 ${g.aujourdhui ? 'md:grid-cols-2' : ''}`}>
             {g.aujourdhui && <Side n="Aujourd’hui">{g.aujourdhui}</Side>}
-            <Side n="Le but">{g.but}</Side>
+            <Side n={g.voulu ? 'La règle' : 'Le but'}>{g.but}</Side>
           </div>
           {g.fichiers && (
             <p className="mt-3">
