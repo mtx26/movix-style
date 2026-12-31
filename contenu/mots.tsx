@@ -10,10 +10,10 @@ export const Mots = () => (
         liste={[
             ['Tu ou vous', '« Tu » partout : « Vérifie ta connexion, puis réessaie. » « Vous » reste seulement quand on parle à plusieurs personnes. Sur le site : en préparation.'],
           ['Rangée de reprise', '« Reprendre », en anglais « Continue watching ». Pour enlever un titre : « Retirer de « Reprendre » ».'],
-          ['Bouton principal', '« Regarder » tant que rien n’est commencé. Ensuite « Reprendre S2 É4 », même pour l’épisode suivant. « Reprendre » pour un film. Jamais « Commencer » ni « Continuer ».'],
+          ['Bouton principal', '« Regarder » tant que rien n’est commencé, « Regarder la série » quand il faut le préciser. Ensuite « Reprendre S2 É4 », même pour l’épisode suivant. « Reprendre » pour un film. Jamais « Commencer » ni « Continuer ».'],
           ['Épisode', '« S2 É5 ». Sans titre connu : « Épisode 5 ».'],
-          ['Durée et note', '« 2 h », pas « 2 h 00 ». Note avec une virgule en français, un point en anglais.'],
-            ['Panne', 'Une phrase claire et « Réessayer », en anglais « Try again ». Jamais « Aucun résultat » quand le serveur ne répond pas : « Le serveur Movix ne répond pas. Vérifie la connexion. »'],
+          ['Durée et note', '« 45 min », « 2 h », « 2 h 05 ». Jamais « 2 h 00 ». Note avec une virgule en français, un point en anglais.'],
+            ['Panne', 'Une phrase claire et « Réessayer », en anglais « Try again ». Jamais « Aucun résultat » quand le serveur ne répond pas : « Le serveur Movix ne répond pas », puis « Vérifie ta connexion, puis réessaie. »'],
             ['Langue absente', 'La langue suivante démarre, et un message le dit : « Pas de VF, lecture en VOSTFR. » Rien si la source ne donne pas sa langue. En préparation.'],
             ['Source en panne', '« Cette source ne marche pas, essai de la suivante… » Aucune question avant la dernière source. En préparation.'],
             ['Épisode pas encore sorti', 'Aujourd’hui ou demain, avec l’heure : « À venir · aujourd’hui à 21:00 ». En préparation sur les télés.'],

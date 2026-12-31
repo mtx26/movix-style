@@ -4,9 +4,26 @@ import { Button } from '@/components/ui/button';
 import { OuiNon } from '../ouinon';
 import { Skeleton } from '@/components/ui/Skeleton';
 import MediaCardSkeleton from '@/components/skeletons/MediaCardSkeleton';
-import { EmptyState, Spinner } from '@/components/profile/ui';
+import { Button as Bouton, EmptyState, Spinner } from '@/components/profile/ui';
 import { noop, H, Spec, Grid, Row, Phrases, Note } from '../../page/morceaux';
 
+const fermer = () => toast.dismiss('sortie');
+// Copie de src/components/NotificationToast.tsx, pas encore dans Movix.
+const sortie = () =>
+  toast.info('L’épisode S2 É5 de La Dernière Marée sort demain\u00a0! Et une autre sortie.', {
+    id: 'sortie',
+    duration: 15000,
+    description: (
+      <>
+        <p>Sort le vendredi 1 janvier</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Bouton variant="default" size="sm" onClick={fermer}>Voir la série</Bouton>
+          <Bouton size="sm" onClick={fermer}>Plus tard</Bouton>
+          <Bouton size="sm" onClick={fermer}>Ignorer</Bouton>
+        </div>
+      </>
+    ),
+  });
 export const Waiting = () => (
   <>
     <H id="attente" t="Messages et attente" />
@@ -69,8 +86,14 @@ export const Waiting = () => (
               Neutre
             </Button>
           </Row>
+          <Row label="Avec des boutons, en préparation">
+            <Button variant="outline" onClick={sortie}>
+              Sortie d’un épisode
+            </Button>
+          </Row>
+          <Note>Les boutons vont sous le texte : le principal en rouge, les autres en gris. Elle reste 15 secondes.</Note>
         </Spec>
-      <Spec t="Attente en rond" p="src/components/profile/ui.tsx (Spinner), Loader2 de lucide-react (100 usages)">
+      <Spec t="Attente en rond" regles={[['Une page ou un bloc', 'Toujours ce rond, au centre. Dans un bouton, la petite icône qui tourne.']]} p="src/components/profile/ui.tsx (Spinner), Loader2 de lucide-react dans un bouton">
         <Spinner label="Chargement…" />
       </Spec>
       <Spec t="Carte en chargement" tech="Skeleton, 24 fichiers" p="src/components/skeletons/MediaCardSkeleton.tsx, ui/Skeleton.tsx">

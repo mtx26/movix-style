@@ -1,4 +1,4 @@
-import { Check, ChevronDown, ChevronRight, ChevronUp, Clapperboard, Clock, Delete, Hourglass, Pencil, Play, Search, Star, ThumbsUp, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, ChevronUp, Clapperboard, Clock, Delete, Hourglass, List, Pause, Pencil, Play, Search, Star, ThumbsUp, Users, X } from 'lucide-react';
 import { H, Grid, Note, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
@@ -168,6 +168,28 @@ export const TvCartes = () => (
             </span>
             Voir tout
           </div>
+        </div>
+      </Spec>
+      <Spec t="Plateforme" use="Première rangée de l’accueil. En préparation" regles={[['Carte', 'Carré de 140 px, 14 px d’arrondi, 36 px entre les cartes. Le logo de la plateforme la remplit, sans nom dessous.']]} p={`${LG} (.prov)`}>
+        <div className="tv tv-ligne" style={{ gap: 36 }}>
+          {['#1d4ed8', '#7f1d1d', '#14532d'].map((fond, i) => (
+            <div key={fond} className={`tv-carte ${i ? '' : 'choisi'}`}>
+              {!i && <Crochet />}
+              {!i && <Crochet />}
+              <div className="tv-plateforme" style={{ background: fond }}>Logo</div>
+            </div>
+          ))}
+        </div>
+      </Spec>
+      <Spec t="Saga" use="Rangée « Les sagas incontournables ». En préparation" regles={[['Texte', 'Le nom sans « - Saga », puis les films déjà vus.']]} p={`${LG} (.sagp, .cs)`}>
+        <div className="tv tv-ligne" style={{ gap: 36, alignItems: 'flex-start' }}>
+          {[['Les Marées', '2 / 4 vus'], ['Le Phare', '0 / 3 vus']].map(([nom, vus], i) => (
+            <div key={nom} style={{ width: 184 }}>
+              <img className="tv-affiche" src={POSTERS[i]} alt="" />
+              <div className="tv-nom">{nom}</div>
+              <div className="tv-detail">{vus}</div>
+            </div>
+          ))}
         </div>
       </Spec>
       <Spec t="Affiche absente" regles={[['Titre', 'Au centre de la carte, en demi-gras de 24 px, sur 5 lignes au plus.']]} p={`${LG} (.nt)`}>
@@ -388,7 +410,30 @@ export const TvLecteur = () => (
           </div>
         </div>
       </Spec>
-      <Spec regles={[['Carte', 'Sa carte reste visible quand les commandes s’ouvrent. Contour blanc quand elle est choisie.']]} t="Épisode suivant" use="Le bouton se remplit pendant le décompte" p={`${LG} (.nx)`}>
+      <Spec t="Attente" use="Pour toutes les pages. En préparation" regles={[['Place', 'Une roue de 72 px au centre de l’écran, sans texte. CinéGraph écrit « Recherche des liens… » dessous : l’attente y est plus longue.']]} p={`${LG} (.spin)`}>
+        <div className="tv grid place-items-center" style={{ minHeight: 240 }}>
+          <span className="tv-roue" role="img" aria-label="Chargement" />
+        </div>
+      </Spec>
+      <Spec wide t="Commandes du direct" use="Au bas de l’écran. En préparation" regles={[['Revenir au direct', 'Seulement quand on est en retard, par exemple après une pause. À gauche, après « Direct » et la qualité.']]} p={`${LG} (.ctrl, .cb), app-webos/src/app/player/liveScreen.tsx`}>
+        <div className="tv tv-ligne" style={{ background: '#1b1f19', justifyContent: 'space-between' }}>
+          <div className="tv-ligne" style={{ gap: 12 }}>
+            <span className="tv-label" style={{ background: 'var(--red)' }}>Direct</span>
+            <span className="tv-label">1080p</span>
+            <span className="tv-bouton">Revenir au direct</span>
+          </div>
+          <div className="tv-ligne">
+            <span className="tv-commande"><ArrowDown aria-label="Chaîne précédente" /></span>
+            <span className="tv-commande grande vise"><Pause aria-label="Pause" /></span>
+            <span className="tv-commande"><ArrowUp aria-label="Chaîne suivante" /></span>
+          </div>
+          <div className="tv-ligne" style={{ gap: 12 }}>
+            <span className="tv-commande"><Star aria-label="Favori" /></span>
+            <span className="tv-commande"><List aria-label="Chaînes" /></span>
+          </div>
+        </div>
+      </Spec>
+      <Spec regles={[['Carte', 'Sa carte reste visible quand les commandes s’ouvrent. Contour blanc de 4 px quand elle est choisie.']]} t="Épisode suivant" use="Le bouton se remplit pendant le décompte" p={`${LG} (.nx)`}>
         <div className="tv" style={{ background: '#3f4a3a' }}>
           <div className="tv-suivant">
             <div className="tv-ligne">

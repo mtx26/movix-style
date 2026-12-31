@@ -13,6 +13,7 @@ export const Devices = () => (
         { role: 'Panneau', classe: 'Panel', valeur: '#151515' },
         { role: 'Texte, élément choisi', classe: 'Text', valeur: '#f4f4f0' },
         { role: 'Texte secondaire', classe: 'Muted', valeur: '#a1a1a1' },
+        { role: 'Erreur écrite, même si une autre couleur est choisie', classe: 'Err', valeur: '#f87171' },
       ]}
     />
     <figure data-fiche className="mt-8 max-w-xl">
