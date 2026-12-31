@@ -37,6 +37,7 @@ const PLACES: Section[] = [
         'Fiche',
         'Texte sur 920 px, trois lignes de résumé au plus. 52 px au-dessus d’un titre de rangée. En attendant la suite, le titre, l’image et le résumé de la carte sont déjà là.',
       ],
+      ['Infos sous le titre', 'Dans cet ordre : année, âge, note, saisons, épisodes sortis, genres, statut.'],
       ['Image de fond', 'En haut à droite, 1280 × 800, fondue vers le noir du côté du texte. Le bandeau l’a sur toute la largeur et 780 px de haut, pour la bande-annonce. « Au hasard » la garde sur tout l’écran.'],
       [
         'Paramètres',
@@ -46,6 +47,10 @@ const PLACES: Section[] = [
         'Ordre des paramètres',
         'Compte, Mode enfant, Apparence, Sous-titres, Accueil, Menu de gauche, Lecture, Clé VIP, Clé TMDB, Langue, Mise à jour, À propos. Un onglet absent d’une télé est sauté.',
       ],
+      ['Réglages avec une clé', '« OK pour modifier » dans le champ. Pour la clé TMDB : « Revenir à la clé de Movix ». « Rétablir les préférences » pose d’abord la question.'],
+      ['Choix de la source', 'La qualité est écrite quand elle est connue.'],
+      ['Décalage des sous-titres', 'Par pas de 0,5 s ou 3 s, avec « Réinitialiser ».'],
+      ['Affiche absente', 'Le titre au centre de la carte, en demi-gras de 24 px, sur 5 lignes au plus.'],
       [
         'Message plein écran',
         '« Contenu restreint », erreur, réseau, page vide : toujours à gauche, jamais au centre. À 280 px de la gauche et 300 px du haut, le bouton sous le texte. S’il y a un titre ou des filtres, la phrase se place dessous, à 168 px de la gauche. À corriger sur l’Apple TV.',

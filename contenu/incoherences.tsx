@@ -506,6 +506,20 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         but: 'Des boutons sans icône sur l’Apple TV, le crayon ailleurs.',
       },
       {
+        titre: 'Mise à jour',
+        ou: 'LG',
+        voulu: true,
+        texte: 'LG n’a pas d’onglet « Mise à jour ». L’appli ne sait pas se mettre à jour seule.',
+        but: 'Ne pas montrer un onglet qui ne sert à rien.',
+      },
+      {
+        titre: 'Image de fond d’une personne',
+        ou: 'Android TV',
+        voulu: true,
+        texte: 'Sur un appareil Android TV à peu de mémoire, la page d’une personne n’a pas d’image de fond.',
+        but: 'Seulement là où la mémoire manque.',
+      },
+      {
         titre: 'Son 5.1',
         ou: 'Android TV',
         voulu: true,
