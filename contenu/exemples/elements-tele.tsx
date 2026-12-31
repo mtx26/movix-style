@@ -378,7 +378,7 @@ export const TvElements = () => (
         <p className="mt-10 text-sm text-white/60">
           Fond noir à 85 % sur la vidéo. « Rejoindre » reste là pendant une pause pour soi, et Lecture garde la sélection. « Ne plus attendre »
           vise une personne à la fois ; sans prénom s’il n’y en a qu’une. Sur Apple TV, ce sont les boutons du lecteur d’Apple : le bouton dit
-          seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus. Le site a un bouton par personne, et l’image est en gris pendant l’attente.
+          seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus. Le site a un bouton par personne.
         </p>
       </Spec>
     </Grid>
