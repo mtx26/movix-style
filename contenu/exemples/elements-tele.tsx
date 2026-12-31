@@ -192,7 +192,7 @@ export const TvCartes = () => (
           ))}
         </div>
       </Spec>
-      <Spec t="Film d’une saga" use="Dans la page d’une saga. Android TV et LG, en préparation" regles={[['À suivre', 'Pastille rouge en haut à droite, à 12 px des bords. Un seul film la porte : le prochain à voir.'], ['Texte', 'Le titre, puis l’année et la durée, puis la note.']]} p={`${LG} (.next, .cs)`}>
+      <Spec t="Film d’une saga" use="Dans la page d’une saga. En préparation" regles={[['À suivre', 'Pastille rouge en haut à droite, à 12 px des bords. Un seul film la porte : le prochain à voir.'], ['Texte', 'Le titre, puis l’année et la durée, puis la note.']]} p={`${LG} (.next, .cs)`}>
         <div className="tv tv-ligne" style={{ gap: 36, alignItems: 'flex-start' }}>
           {[['La Marée', '1977 · 2 h 01', '★ 8,2'], ['La Marée 2', '1980 · 2 h 04', '★ 8,4']].map(([nom, duree, note], i) => (
             <div key={nom} style={{ width: 184 }}>
@@ -212,7 +212,7 @@ export const TvCartes = () => (
           <div className="tv-affiche tv-sans">La Dernière Marée</div>
         </div>
       </Spec>
-      <Spec regles={[['Film', '« Pas sorti · 15 déc. 2027 » à la fin des infos de la fiche. « Regarder » pose d’abord la question « Film à venir », avec la date ; « Annuler » est choisi d’office. En préparation sur Android TV et LG.']]} t="Pas encore sorti" use="Du texte, sans pastille sur l’image. En préparation" p="app-webos/, app-tv/">
+      <Spec regles={[['Film', '« Pas sorti · 15 déc. 2027 » à la fin des infos de la fiche. « Regarder » pose d’abord la question « Film à venir », avec la date ; « Annuler » est choisi d’office.']]} t="Pas encore sorti" use="Du texte, sans pastille sur l’image. En préparation" p="app-webos/, app-tv/, app-tvos/">
         <div className="tv tv-colonne">
           <div className="tv-ligne">
             <span className="tv-choix pris">Saison 1</span>
@@ -259,7 +259,7 @@ export const TvCartes = () => (
           ))}
         </div>
       </Spec>
-      <Spec wide t="Liste partagée" use="Trois cartes par ligne. Android TV et LG, en préparation" p={`${LG} (.shg, .by1)`}>
+      <Spec wide t="Liste partagée" use="Trois cartes par ligne. En préparation" p={`${LG} (.shg, .by1)`}>
         <div className="tv">
           <div className={'tv-carte choisi tv-liste'}>
             <Crochet />
@@ -283,7 +283,7 @@ export const TvCartes = () => (
         </div>
         <Note>Quatre affiches côte à côte, puis le nom, l’auteur, le nombre de titres et les pouces.</Note>
       </Spec>
-      <Spec wide t="Résultats de recherche" use="Android TV et LG, pas encore dans Movix : en préparation" p={`${LG} (.post, .cast)`}>
+      <Spec wide t="Résultats de recherche" use="En préparation" p={`${LG} (.post, .cast)`}>
         <div className="tv tv-ligne" style={{ alignItems: 'flex-start', gap: 96 }}>
           <div>
             <div className="tv-rangee">Sagas</div>
@@ -304,7 +304,7 @@ export const TvCartes = () => (
         </div>
         <Note>Au-dessus de « Films et séries », et seulement s’il y a un résultat.</Note>
       </Spec>
-      <Spec wide t="Rangée d’une carte CinéGraph" use="Une couleur par raison, la même que sur le site. Android TV et LG, en préparation" p={`${LG} (.cgz, .cg), src/components/cinegraph/zones.ts`}>
+      <Spec wide t="Rangée d’une carte CinéGraph" use="Une couleur par raison, la même que sur le site. En préparation" p={`${LG} (.cgz, .cg), src/components/cinegraph/zones.ts`}>
         <div className="tv">
           <div className="tv-raison" style={{ color: '#f43f5e' }}>
             <h4>
@@ -325,7 +325,7 @@ export const TvCartes = () => (
         </div>
         <Note>Trait à gauche, icône et titre de la même couleur. La phrase explique la rangée, puis le lien précis de la carte choisie.</Note>
       </Spec>
-      <Spec wide t="« Pourquoi c’est là ? »" use="Android TV et LG, en préparation" p={`${LG} (.cgw, .cgl)`}>
+      <Spec wide t="« Pourquoi c’est là ? »" use="En préparation" p={`${LG} (.cgw, .cgl)`}>
         <div className="tv">
           <div style={{ color: '#f43f5e' }}>Pourquoi c’est là ?</div>
           <div className="tv-titre">Rouge Désert</div>
@@ -346,7 +346,7 @@ export const TvCartes = () => (
         </div>
         <Note>Les deux vignettes reliées par un trait, la raison au milieu, dans la couleur de la rangée.</Note>
       </Spec>
-      <Spec wide t="Chiffres de « Mon année »" use="Un seul grand chiffre rouge, le reste en blanc dans des cases. Android TV et LG, en préparation" p={`${LG} (.big, .yf)`}>
+      <Spec wide t="Chiffres de « Mon année »" use="Un seul grand chiffre rouge, le reste en blanc dans des cases. En préparation" p={`${LG} (.big, .yf)`}>
         <div className="tv tv-ligne" style={{ gap: 28 }}>
           <div style={{ marginRight: 40 }}>
             <div className="tv-grand">73 h</div>
@@ -360,7 +360,7 @@ export const TvCartes = () => (
           ))}
         </div>
       </Spec>
-      <Spec wide t="Graphique et parts" use="Barres rouges, traits gris. Android TV et LG, en préparation" regles={[['Panneau', 'Toujours visible, à 168 px de la gauche. Choisi, il prend un bord blanc de 4 px, comme un champ : la page peut alors défiler jusqu’à lui.']]} p={`${LG} (.yend, .yb, .yg)`}>
+      <Spec wide t="Graphique et parts" use="Barres rouges, traits gris. En préparation" regles={[['Panneau', 'Toujours visible, à 168 px de la gauche. Choisi, il prend un bord blanc de 4 px, comme un champ : la page peut alors défiler jusqu’à lui.']]} p={`${LG} (.yend, .yb, .yg)`}>
         <div className="tv">
           <div className="tv-annee vise-bord">
             <div>
@@ -547,6 +547,7 @@ export const TvLecteur = () => (
           </div>
           <div className="tv-message" style={{ color: '#a1a1a1' }}>Paul a rejoint le salon</div>
         </div>
+        <Note>Un message s’efface après 8 s. « Écrire un message » montre les quatre derniers (en préparation).</Note>
       </Spec>
       <Spec t="Invitation" use="Sur la vidéo, en haut à droite" p={`${LG} (.inv)`}>
         <div className="tv">

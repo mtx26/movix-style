@@ -3,7 +3,7 @@ import { H, Pic, Regles } from '../../page/morceaux';
 export const Pages = () => (
   <>
     <H id="pages" t="Pages">
-      Captures du site actuel, avant correction, lancé en local avec un catalogue inventé. Code du 28 décembre 2026, hors thème de Noël.
+      Captures du site avec les corrections en préparation, version du 31 décembre 2026, sans compte et hors thème de Noël. Affiches et textes : TMDB (Movix n’est ni approuvé ni certifié par TMDB).
     </H>
     <Regles
       liste={[
@@ -13,9 +13,9 @@ export const Pages = () => (
     />
     <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">
       <Pic n="pc-films" alt="Films : barre du haut, bandeau, genres (Header.tsx, HeroSlider.tsx)" />
-      <Pic n="pc-survol" alt="Accueil : carte survolée et classement (EmblaCarousel.tsx)" />
+      <Pic n="pc-survol" alt="Accueil : carte survolée (EmblaCarousel.tsx)" />
       <Pic n="pc-fiche" alt="Fiche d’un film (components/details/)" />
-      <Pic n="pc-recherche" alt="Recherche (pages/Search.tsx, SearchCard.tsx)" />
+      <Pic n="pc-recherche" alt="Recherche : sagas trouvées, puis les titres (pages/Search.tsx)" />
     </div>
     <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
       <Pic tel n="tel-films" alt="Films, téléphone" />

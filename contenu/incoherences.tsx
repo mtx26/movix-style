@@ -451,6 +451,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Groupes d’avatars',
         ou: 'Apple TV',
+        prepare: true,
         texte: 'Il faut appuyer sur OK pour changer de groupe d’avatars. Sur Android TV et LG, il suffit d’aller dessus.',
         but: 'La même organisation sur les trois télés : aller sur un groupe le montre.',
         fichiers: 'app-tvos/MovixTV/UI/Account/AvatarPicker.swift',
@@ -461,6 +462,13 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         prepare: true,
         texte: 'La même question est dans une boîte au centre sur Android TV, et en page pleine sur LG.',
         but: 'La boîte au centre, sur les trois télés.',
+      },
+      {
+        titre: 'Supprimer un profil',
+        ou: 'Apple TV',
+        texte: 'La question prend une page entière, avec une poubelle. Sur Android TV et LG, c’est la boîte de Movix.',
+        but: 'La boîte de Movix, avec la sélection sur la réponse sans risque.',
+        fichiers: 'app-tvos/MovixTV/UI/Account/ProfileEditor.swift',
       },
       {
         titre: 'Message plein écran à la télé',

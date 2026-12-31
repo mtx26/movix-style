@@ -29,7 +29,7 @@ export const PlacesTele = () => (
         ['Image de fond', 'Fiche et carte CinéGraph : en haut à droite, 1280 × 800, fondue vers le noir du côté du texte. Le bandeau l’a sur toute la largeur et 780 px de haut, pour la bande-annonce. « Au hasard » la garde sur tout l’écran.'],
         ['Fiche', 'Texte sur 920 px, trois lignes de résumé au plus. 52 px au-dessus d’un titre de rangée. En attendant la suite, le titre, l’image et le résumé de la carte sont déjà là.'],
         ['Infos sous le titre', 'Dans cet ordre : année, âge, note, saisons, épisodes sortis, genres, statut. Deux genres au plus, CinéGraph compris. Chacun garde sa majuscule : « Drame, Policier ».'],
-        ['Sélection à l’ouverture', 'Une page à onglets s’ouvre sur son onglet choisi, comme Top 10 et le calendrier. Les autres, sur leur première carte, avec le titre de la page visible en entier. Pas sur le champ de recherche ni sur le bouton du haut. Sans carte en haut, le bouton principal : « Relancer » pour « Au hasard ». WatchParty s’ouvre sur le code. Une carte CinéGraph s’ouvre sur « Voir la fiche » (en préparation sur Android TV et LG).'],
+        ['Sélection à l’ouverture', 'Une page à onglets s’ouvre sur son onglet choisi, comme Top 10 et le calendrier. Les autres, sur leur première carte, avec le titre de la page visible en entier. Pas sur le champ de recherche ni sur le bouton du haut. Sans carte en haut, le bouton principal : « Relancer » pour « Au hasard ». WatchParty s’ouvre sur le code. Une carte CinéGraph s’ouvre sur « Voir la fiche » (en préparation).'],
         ['Mon année', 'La page s’ouvre sur le choix de l’année.'],
         ['Chargement, « Qui regarde ? »', 'Au centre de l’écran.'],
         ['Page de recherche', 'Une page de recherche a son champ en haut.'],
