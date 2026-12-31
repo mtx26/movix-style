@@ -67,12 +67,14 @@ const PLACES: Section[] = [
       ['Chargement, « Qui regarde ? »', 'Au centre de l’écran.'],
       [
         'Sélection à l’ouverture',
-        'La première carte. Sans carte en haut, le bouton principal : « Relancer » pour « Au hasard », le premier bouton pour « Mon année ». WatchParty s’ouvre sur le code.',
+        'Une page à onglets s’ouvre sur son onglet choisi, comme Top 10 et le calendrier. Les autres, sur leur première carte. Sans carte en haut, le bouton principal : « Relancer » pour « Au hasard ». WatchParty s’ouvre sur le code.',
       ],
       [
         'Message court',
         'En haut au centre, 8 secondes, sans bouton : il ne prend pas la télécommande.',
       ],
+      ['Panne sous un titre', 'La phrase juste sous le titre ou les onglets, puis « Réessayer », choisi d’office.'],
+      ['Mon année', 'La page s’ouvre sur le choix de l’année.'],
       [
         'Bouton pressé',
         'Il se réduit à 93 %. Sur le site, à 95 %.',

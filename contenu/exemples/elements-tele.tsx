@@ -1,4 +1,4 @@
-import { Check, ChevronDown, ChevronUp, Clapperboard, Clock, Delete, Hourglass, Play, Search, Star, ThumbsUp, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Clapperboard, Clock, Delete, Hourglass, Play, Search, Star, ThumbsUp, Users, X } from 'lucide-react';
 import { H, Grid, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
@@ -252,6 +252,56 @@ export const TvElements = () => (
         <p className="mt-10 text-sm text-white/60">
           Note, année, durée ou nombre de saisons, puis deux genres au plus, chacun avec sa majuscule. Durée : « 2 h », pas « 2 h 00 ».
         </p>
+      </Spec>
+      <Spec t="Affiche absente" use="Le titre, sur cinq lignes au plus" p={`${LG} (.nt)`}>
+        <div className="tv tv-ligne">
+          <div className="tv-affiche tv-sans">La Dernière Marée</div>
+        </div>
+      </Spec>
+      <Spec t="Chaîne en direct" use="L’étoile rouge : une chaîne favorite" p={`${LG} (.tvc)`}>
+        <div className="tv tv-ligne" style={{ gap: 44 }}>
+          {['Exemple Sport', 'Exemple Info'].map((nom, i) => (
+            <div key={nom}>
+              <div className={`tv-chaine tv-carte ${i ? '' : 'choisi'}`}>
+                {!i && <Crochet />}
+                {!i && <Crochet />}
+                {!i && <Star size={26} fill="#dc2626" color="#dc2626" aria-hidden="true" />}
+                <b>{nom}</b>
+              </div>
+              <div className="tv-nom" style={{ color: i ? undefined : '#f4f4f0' }}>{nom}</div>
+            </div>
+          ))}
+        </div>
+      </Spec>
+      <Spec t="Salon WatchParty" use="Le titre sur deux lignes au plus, puis les places prises et l’épisode. « Complet » s’il est plein" p={`${LG} (.prm)`}>
+        <div className="tv">
+          <div className="tv-salon">
+            <div>La Dernière Marée</div>
+            <div className="tv-ligne tv-petit" style={{ marginTop: 18 }}>
+              <Users size={28} color="#dc2626" aria-hidden="true" />
+              <span>3 sur 10</span>
+              <span>S1 É2</span>
+            </div>
+          </div>
+        </div>
+      </Spec>
+      <Spec t="Messages du salon" use="Sur la vidéo, en haut à gauche : 96 px et 56 px du bord" p={`${LG} (.pn)`}>
+        <div className="tv tv-colonne">
+          <div className="tv-message">
+            <b style={{ color: '#dc2626', marginRight: 16 }}>Léa</b>On commence ?
+          </div>
+          <div className="tv-message" style={{ color: '#a1a1a1' }}>Paul a rejoint le salon</div>
+        </div>
+      </Spec>
+      <Spec t="Invitation" use="Sur la vidéo, en haut à droite" p={`${LG} (.inv)`}>
+        <div className="tv">
+          <div className="tv-invitation">
+            <div className="tv-titre">Regarder ensemble</div>
+            <div className="tv-qr">QR</div>
+            <div className="tv-code">ABC123</div>
+            <div className="tv-petit">Scanne ce code, ou entre-le dans WatchParty sur le site ou l’appli.</div>
+          </div>
+        </div>
       </Spec>
       <Spec wide t="Rangée d’une carte CinéGraph" use="Une couleur par raison, la même que sur le site. Android TV et LG, en préparation" p={`${LG} (.cgz, .cg), src/components/cinegraph/zones.ts`}>
         <div className="tv">

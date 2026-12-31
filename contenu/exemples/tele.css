@@ -110,3 +110,12 @@
 .tv-liste > div { display: flex; gap: 4px; overflow: hidden; border-radius: 14px; }
 .tv-liste img { flex: 1; min-width: 0; height: 188px; object-fit: cover; }
 .tv-auteur { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 600; font-size: 16px; }
+
+.tv-sans { display: flex; align-items: center; justify-content: center; padding: 14px; background: var(--panel); text-align: center; font-size: 24px; line-height: 30px; }
+.tv-chaine { display: flex; align-items: center; justify-content: center; width: 296px; height: 166px; padding: 20px; border-radius: 14px; background: var(--panel); text-align: center; }
+.tv-chaine b { font: 800 36px/40px 'Bricolage télé', sans-serif; }
+.tv-chaine > .lucide { position: absolute; right: 12px; top: 12px; left: auto; bottom: auto; width: 26px; height: 26px; transform: none; }
+.tv-salon { width: 500px; max-width: 100%; padding: 26px 28px; border-radius: 14px; background: var(--panel); }
+.tv-invitation { width: 440px; max-width: 100%; margin: 0 auto; padding: 36px; border-radius: 36px; background: rgba(10, 10, 10, .88); text-align: center; }
+.tv-qr { display: flex; align-items: center; justify-content: center; width: 300px; height: 300px; margin: 24px auto; border-radius: 24px; background: var(--text); color: var(--ink); }
+.tv-code { margin-bottom: 14px; font: 800 60px/68px 'Bricolage télé', sans-serif; letter-spacing: .08em; }
