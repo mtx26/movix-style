@@ -233,7 +233,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Autres couleurs pour agir',
         ou: 'Site',
         prepare: true,
-        texte: 'Des boutons et des liens sont encore bleus, violets, indigo, verts ou jaunes, dont ceux de Greenlight. Dans Greenlight, le titre, les icônes et les cadres deviennent rouges aussi. Le vert reste pour un état, comme « Ajouté ». Le doré du VIP et des dons reste.',
+        texte: 'Des boutons et des liens sont encore bleus, violets, indigo, verts ou jaunes, dont ceux de Greenlight. Dans Greenlight, le titre, les icônes et les cadres deviennent rouges aussi. Le vert reste pour un état, comme « Ajouté ». Le titre du Top 10 n’est plus doré. Le doré du VIP et des dons reste.',
         aujourdhui: (
           <>
             <Btn c="#2563eb">Créer</Btn>
