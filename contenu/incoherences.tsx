@@ -247,6 +247,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Choix actif',
         ou: 'Site',
+        prepare: true,
         texte: 'Dans les Paramètres, le lecteur et le calendrier, le choix en cours a un fond rouge pâle, bleu ou vert selon l’endroit.',
         aujourdhui: (
           <>
