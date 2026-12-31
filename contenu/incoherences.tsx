@@ -408,6 +408,15 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
           'pages/Home.tsx, Movies.tsx, TVShows.tsx, Anime.tsx, ProviderContent.tsx, legacy/MovieDetailsLegacy.tsx, legacy/TVDetailsLegacy.tsx',
       },
       {
+        titre: 'Recherche, listes et sources',
+        ou: 'Site',
+        prepare: true,
+        texte:
+          'La recherche ne montre ni saga, ni personne, ni recherche récente. Une liste se choisit une seule fois, puis la fenêtre se ferme. Une affiche absente dit « MOVIX ». « Auto » lance la première source, même en 480p. Les fiches n’ont pas de bouton CinéGraph.',
+        but: 'Les mêmes règles que les télés, dans la partie « Mots et ordre ».',
+        fichiers: 'pages/Search.tsx, AddToListMenu.tsx, Footer.tsx, EmblaCarousel.tsx, utils/sourceAutoSelect.ts',
+      },
+      {
         titre: 'Tu ou vous',
         ou: 'Site',
         texte: 'Environ 400 textes disent « vous ». Les autres, et les télés, disent « tu ».',
