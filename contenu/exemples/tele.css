@@ -45,6 +45,13 @@
 .tv-age { position: absolute; right: -2px; bottom: -2px; padding: 4px 14px; border-radius: 40px; background: #dc2626; font: 600 22px/28px 'Instrument télé', sans-serif; }
 .tv-actuel { margin-top: 2px; color: var(--red); font-size: 22px; line-height: 30px; }
 
+.tv-rangee { margin-bottom: 24px; font-size: 30px; line-height: 38px; }
+.tv-affiche { width: 184px; height: 276px; border-radius: 14px; object-fit: cover; }
+.tv-nom { margin-top: 16px; font-size: 24px; line-height: 30px; }
+.tv-detail { font-weight: 400; font-size: 22px; line-height: 30px; color: var(--muted); }
+.tv-personne { width: 224px; text-align: center; }
+.tv-photo { display: flex; align-items: center; justify-content: center; width: 192px; height: 192px; margin: 0 auto; border-radius: 50%; background: var(--chip); }
+
 .tv-question { max-width: 1040px; }
 .tv-titre { font: 800 80px/84px 'Bricolage télé', sans-serif; letter-spacing: -.02em; }
 .tv-texte { margin: 24px 0 48px; color: #d2d2ce; font-weight: 400; line-height: 42px; }

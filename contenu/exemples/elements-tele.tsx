@@ -1,5 +1,6 @@
 import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { H, Grid, Spec } from '../../page/morceaux';
+import { POSTERS } from '../films';
 import './tele.css';
 
 const LG = 'app-webos/src/app/ui/style.css';
@@ -94,17 +95,39 @@ export const TvElements = () => (
           <Profil nom="Noé" couleur="#16a34a" age={7} />
         </div>
       </Spec>
+      <Spec wide t="Résultats de recherche" use="Android TV et LG, pas encore dans Movix : en préparation" p={`${LG} (.post, .cast)`}>
+        <div className="tv tv-ligne" style={{ alignItems: 'flex-start', gap: 96 }}>
+          <div>
+            <div className="tv-rangee">Sagas</div>
+            <img className="tv-affiche" src={POSTERS[0]} alt="" />
+            <div className="tv-nom">La Dernière Marée</div>
+            <div className="tv-detail">0 / 8 vus</div>
+          </div>
+          <div>
+            <div className="tv-rangee">Personnes</div>
+            <div className="tv-personne">
+              <div className="tv-photo">AM</div>
+              <div className="tv-nom" style={{ color: 'var(--muted)' }}>
+                Alix Moreau
+              </div>
+              <div className="tv-detail">Actrice</div>
+            </div>
+          </div>
+        </div>
+        <p className="mt-10 text-sm text-white/60">Au-dessus de « Films et séries », et seulement s’il y a un résultat.</p>
+      </Spec>
       <Spec wide t="Question" use="La réponse sans risque en premier, choisie d’office" p={`${LG} (.veil, .ask)`}>
         <div className="tv">
           <div className="tv-question">
             <div className="tv-titre">Se déconnecter ?</div>
-            <p className="tv-texte">La reprise et Ma liste restent sur cette télé, mais ne suivent plus le site.</p>
+            <p className="tv-texte">L’historique et les listes seront effacés de cette télé, pas de ton compte.</p>
             <div className="tv-ligne">
               <span className="tv-bouton vise">Annuler</span>
               <span className="tv-bouton">Se déconnecter</span>
             </div>
           </div>
         </div>
+        <p className="mt-10 text-sm text-white/60">Ici, la page pleine de LG. Android TV montre la même question dans une boîte au centre : voir les incohérences.</p>
       </Spec>
     </Grid>
   </>

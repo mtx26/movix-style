@@ -294,6 +294,12 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         texte: 'L’interrupteur de l’Apple TV, les couleurs de profil, l’arrondi et le fond des panneaux ne sont pas les mêmes partout. Correction en préparation.',
         but: 'Les mêmes sur les trois télés.',
       },
+      {
+        titre: 'Fenêtre de question à la télé',
+        ou: 'Android TV, LG',
+        texte: 'La même question est dans une boîte au centre sur Android TV, et en page pleine sur LG.',
+        but: 'La même sur les trois télés. Le modèle reste à choisir.',
+      },
     ],
   ],
   [
