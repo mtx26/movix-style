@@ -233,7 +233,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Autres couleurs pour agir',
         ou: 'Site',
         prepare: true,
-        texte: 'Des boutons et des liens sont encore bleus, violets, indigo, verts ou jaunes, dont ceux de Greenlight. Le doré du VIP et des dons reste.',
+        texte: 'Des boutons et des liens sont encore bleus, violets, indigo, verts ou jaunes, dont ceux de Greenlight. Dans Greenlight, le titre, les icônes et les cadres deviennent rouges aussi. Le vert reste pour un état, comme « Ajouté ». Le doré du VIP et des dons reste.',
         aujourdhui: (
           <>
             <Btn c="#2563eb">Créer</Btn>
@@ -385,6 +385,13 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         but: 'À gauche, à la même place sur les trois télés.',
         fichiers: 'app-tvos/MovixTV/UI/Browse/BrowseScreen.swift (MessageView)',
       },
+      {
+        titre: 'Espaces à la télé',
+        ou: 'Android TV, Apple TV, LG',
+        texte: 'Entre deux lignes d’affiches, l’écart va de 32 à 76 px selon la page. Derrière une question, LG assombrit à 86 % et Android TV à 80 %.',
+        but: 'Les mesures de la partie « Places », sur les trois télés.',
+        fichiers: 'app-webos/src/app/ui/style.css, app-tv/…/ui/home/PosterGrid.kt',
+      },
     ],
   ],
   [
@@ -461,6 +468,42 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         texte: 'Le menu qui s’ouvre est celui du système.',
         but: 'Garder celui d’Apple.',
         fichiers: 'app-tvos/MovixTV/UI/Components/CardMenu.swift',
+      },
+      {
+        titre: 'Icônes',
+        ou: 'Apple TV',
+        voulu: true,
+        texte: 'Les icônes sont celles du système, dessinées par Apple.',
+        but: 'Même sens et même place que sur les autres télés, avec le dessin d’Apple.',
+      },
+      {
+        titre: 'Gérer les profils',
+        ou: 'Apple TV',
+        voulu: true,
+        texte: 'Les boutons sont écrits, sans icône. Android TV et LG montrent un crayon sur chaque profil. C’est un choix du projet.',
+        but: 'Des boutons sans icône sur l’Apple TV, le crayon ailleurs.',
+      },
+      {
+        titre: 'Son 5.1',
+        ou: 'Android TV',
+        voulu: true,
+        texte: 'Le son Dolby Digital 5.1 est proposé seulement sur Android TV.',
+        but: 'Ne pas l’afficher là où il n’existe pas.',
+      },
+      {
+        titre: 'Carte CinéGraph',
+        ou: 'Site',
+        voulu: true,
+        texte: 'Le site dessine les liens entre les films. À la télé, les mêmes films sont en rangées, une par raison, pour la télécommande.',
+        but: 'Mêmes raisons et mêmes couleurs, deux dessins.',
+        fichiers: 'src/components/cinegraph/zones.ts',
+      },
+      {
+        titre: 'Seulement sur le site',
+        ou: 'Site',
+        voulu: true,
+        texte: 'Le site a des éléments que les télés n’ont pas : Télécharger, Partager et J’aime, onglets de fiche, étiquettes de recherche, tri du Top 10, calendrier du mois, priorité des sources.',
+        but: 'Leur absence à la télé n’est pas un oubli. Un nouvel écran de télé ne les reprend pas sans décision.',
       },
     ],
   ],

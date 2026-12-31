@@ -1,4 +1,4 @@
-import { Check, ChevronDown, ChevronUp, Clapperboard, Clock, Hourglass, Play, Search, ThumbsUp, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Clapperboard, Clock, Delete, Hourglass, Play, Search, Star, ThumbsUp, X } from 'lucide-react';
 import { H, Grid, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
@@ -78,6 +78,40 @@ export const TvElements = () => (
           <Reglage nom="Anti-spoil" detail="Masque les épisodes pas encore vus." />
         </div>
       </Spec>
+      <Spec t="Champ de texte" use="OK pour modifier. Sur Apple TV, le champ d’Apple seulement pour la recherche" p={`${LG} (.field)`}>
+        <div className="tv tv-colonne">
+          <div className="tv-champ vise-bord">Camille</div>
+          <div className="tv-champ" style={{ color: 'var(--muted)' }}>
+            OK pour modifier
+          </div>
+        </div>
+      </Spec>
+      <Spec t="Bouton rond" use="Une icône seule ; choisi, il s’élargit et montre son nom" p={`${LG} (.btn.round)`}>
+        <div className="tv tv-ligne">
+          <span className="tv-bouton vise" style={{ gap: 16, padding: '0 32px 0 24px' }}>
+            <Check /> Vu
+          </span>
+          <span className="tv-bouton" style={{ padding: '0 20px' }}>
+            <Star />
+          </span>
+        </div>
+      </Spec>
+      <Spec t="Code du profil" use="Page entière. La touche choisie ne grandit pas" p={`${LG} (.pin, .key)`}>
+        <div className="tv" style={{ textAlign: 'center' }}>
+          <div className="tv-points">
+            {[1, 1, 0, 0].map((plein, i) => (
+              <i key={i} className={plein ? 'plein' : ''} />
+            ))}
+          </div>
+          <div className="tv-pave">
+            {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((c, i) => (
+              <span key={i} className={c === '5' ? 'vise' : ''} style={c ? undefined : { background: 'none' }}>
+                {c === '⌫' ? <Delete aria-label="Effacer" /> : c}
+              </span>
+            ))}
+          </div>
+        </div>
+      </Spec>
       <Spec t="Ordre des rangées" p={`${LG} (.arow, .arr)`}>
         <div className="tv tv-ligne" style={{ flexWrap: 'nowrap', gap: 12 }}>
           <div style={{ flex: 1 }}>
@@ -139,7 +173,8 @@ export const TvElements = () => (
             </div>
           </div>
         </div>
-        <p className="mt-10 text-sm text-white/60">Au centre de l’écran, la page assombrie derrière.</p>
+        <p className="mt-10 text-sm text-white/60">Au centre de l’écran, la page assombrie à 80 % derrière. La même boîte prévient avant un épisode à venir : « Annuler », puis « Continuer
+          quand même ». Cette question est en préparation.</p>
       </Spec>
       <Spec t="Épisode suivant" use="Le bouton se remplit pendant le décompte" p={`${LG} (.nx)`}>
         <div className="tv" style={{ background: '#3f4a3a' }}>
@@ -211,11 +246,11 @@ export const TvElements = () => (
             <span>★ 7,9</span>
             <span>2026</span>
             <span>1 saison</span>
-            <span>Science-fiction, action</span>
+            <span>Science-fiction, Action</span>
           </div>
         </div>
         <p className="mt-10 text-sm text-white/60">
-          Note, année, durée ou nombre de saisons, puis deux genres au plus, le second en minuscule. Durée : « 2 h », pas « 2 h 00 ».
+          Note, année, durée ou nombre de saisons, puis deux genres au plus, chacun avec sa majuscule. Durée : « 2 h », pas « 2 h 00 ».
         </p>
       </Spec>
       <Spec wide t="Rangée d’une carte CinéGraph" use="Une couleur par raison, la même que sur le site. Android TV et LG, en préparation" p={`${LG} (.cgz, .cg), src/components/cinegraph/zones.ts`}>
@@ -343,7 +378,7 @@ export const TvElements = () => (
         <p className="mt-10 text-sm text-white/60">
           Fond noir à 85 % sur la vidéo. « Rejoindre » reste là pendant une pause pour soi, et Lecture garde la sélection. « Ne plus attendre »
           vise une personne à la fois ; sans prénom s’il n’y en a qu’une. Sur Apple TV, ce sont les boutons du lecteur d’Apple : le bouton dit
-          seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus.
+          seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus. Le site a un bouton par personne, et l’image est en gris pendant l’attente.
         </p>
       </Spec>
     </Grid>

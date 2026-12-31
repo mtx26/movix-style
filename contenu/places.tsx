@@ -21,19 +21,42 @@ const PLACES: { id: string; nom: string; fichiers: string; lignes: [string, stri
   {
     id: 'place-tele',
     nom: 'Télé',
-    fichiers: 'app-webos/src/app/ui/style.css, app-tv/…/ui/home/BrowseScreen.kt',
+    fichiers: 'app-webos/src/app/ui/style.css, app-tv/…/ui/home/BrowseScreen.kt, PosterGrid.kt, ui/components/HoldMenu.kt',
     lignes: [
       ['Marges', '168 px à gauche, 96 px à droite. Titres, rangées et boutons partent tous de la marge de gauche.'],
-      ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas.'],
-      ['Titre de page', 'À gauche, à 80 px du haut.'],
-      ['Rangées de l’accueil', 'Sous le bandeau, à partir de 504 px du haut. 36 px entre les cartes.'],
+      ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas. Ses lignes sont alors en blanc cassé ; fermé, elles sont en gris, sauf la page en cours.'],
+      ['Titre de page', 'À gauche, à 80 px du haut. 28 px avant ce qui suit, 44 px entre des onglets et le contenu.'],
+      ['Rangées de l’accueil', 'Sous le bandeau, à partir de 504 px du haut. 36 px entre les cartes, 36 px entre le titre et ses cartes, 44 px entre deux rangées.'],
+      [
+        'Grille d’affiches',
+        '7 affiches par ligne, 44 px entre elles. 56 px entre les lignes ; 44 px quand le nom est écrit sous l’affiche.',
+      ],
+      [
+        'Fiche',
+        'Texte sur 920 px, trois lignes de résumé au plus. 52 px au-dessus d’un titre de rangée.',
+      ],
       ['Image de fond', 'En haut à droite, 1280 × 800, fondue vers le noir du côté du texte.'],
-      ['Paramètres', 'Onglets à gauche, contenu à partir de 432 px, sur 1000 px de large.'],
+      [
+        'Paramètres',
+        'Onglets à gauche, 360 px. Contenu à partir de 432 px, sur 1000 px. Sous le titre : 8 px, une phrase, puis 24 px. Le titre est le nom de l’onglet.',
+      ],
+      [
+        'Ordre des paramètres',
+        'Compte, Mode enfant, Apparence, Sous-titres, Accueil, Menu de gauche, Lecture, Clé VIP, Clé TMDB, Langue, Mise à jour, À propos. Un onglet absent d’une télé est sauté.',
+      ],
       [
         'Message plein écran',
         '« Contenu restreint », erreur, réseau, page vide : toujours à gauche, jamais au centre. À 280 px de la gauche et 300 px du haut, le bouton sous le texte. À corriger sur l’Apple TV.',
       ],
-      ['Question', 'Dans une boîte au centre, boutons sous le texte.'],
+      ['Question', 'Dans une boîte au centre, 1040 px, boutons sous le texte. Derrière, la page est assombrie à 80 %.'],
+      [
+        'Menu d’appui long',
+        'Au centre, 800 px : l’image et le nom, puis des lignes de 80 px avec leur icône à gauche. Même fond assombri. Sur l’Apple TV, celui du système.',
+      ],
+      [
+        'Code du profil',
+        'Une page entière, tout au centre : titre, quatre points, puis le pavé. Effacer est à droite du 0. Le code part au quatrième chiffre.',
+      ],
       ['Chargement, « Qui regarde ? »', 'Au centre de l’écran.'],
     ],
   },
@@ -43,6 +66,7 @@ export const Places = () => (
   <>
     <H id="places" t="Places">
       Où mettre chaque chose. Un nouvel écran suit ces places. S’il en faut une autre, elle s’ajoute ici d’abord, pour tous les écrans.
+      Les mesures des télés viennent de changements en préparation : la version en ligne peut encore en être à côté.
     </H>
     {PLACES.map(({ id, nom, fichiers, lignes }) => (
       <section key={id} id={id} className="mt-10 scroll-mt-32 lg:scroll-mt-16">
