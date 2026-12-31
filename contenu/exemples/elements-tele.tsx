@@ -190,8 +190,19 @@ export const TvElements = () => (
       </Spec>
       <Spec t="Message du lecteur" use="En haut à gauche, sans bouton" p={`${LG} (.pn)`}>
         <div className="tv" style={{ background: '#3f4a3a' }}>
-          <div className="tv-message">Le salon attend Paul</div>
+          <div className="tv-message">Le salon attend Paul et Léa</div>
         </div>
+        <p className="mt-10 text-sm text-white/60">Trois noms : « Paul, Léa et Noé ».</p>
+      </Spec>
+      <Spec t="WatchParty dans le lecteur" use="En bas à droite. En préparation" p={`${LG} (.btn), app-tv/, app-tvos/`}>
+        <div className="tv tv-ligne" style={{ background: '#3f4a3a' }}>
+          <span className="tv-bouton sur-video">Rejoindre</span>
+          <span className="tv-bouton vise">Ne plus attendre Paul</span>
+        </div>
+        <p className="mt-10 text-sm text-white/60">
+          Fond noir à 85 % sur la vidéo. « Rejoindre » reste là pendant une pause pour soi, et Lecture garde la sélection. « Ne plus attendre »
+          vise une personne à la fois ; sans prénom s’il n’y en a qu’une. Sur Apple TV, ce sont les boutons du lecteur d’Apple.
+        </p>
       </Spec>
     </Grid>
   </>

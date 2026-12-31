@@ -14,6 +14,7 @@
 .tv-petit { font-weight: 500; font-size: 25px; line-height: 32px; color: var(--muted); }
 
 .tv-bouton { display: flex; align-items: center; height: 72px; padding: 0 32px; border-radius: 40px; background: var(--chip); white-space: nowrap; }
+.tv-bouton.sur-video { background: rgba(10, 10, 10, .85); }
 .tv-onglet { position: relative; width: 360px; max-width: 100%; margin-left: 20px; padding: 18px 28px; border-radius: 20px; color: var(--muted); }
 .tv-onglet.ouvert { background: var(--chip); color: var(--text); }
 .tv-onglet.ouvert::before { content: ''; position: absolute; left: -20px; top: 19px; width: 6px; height: 32px; border-radius: 4px; background: var(--red); }
