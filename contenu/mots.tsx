@@ -25,7 +25,7 @@ export const Mots = () => (
             ['Top 10', '« Top 10 de Movix », ouvert sur « Semaine ».'],
             ['Affiche absente', 'Le titre est écrit dans la case.'],
             ['Recherche', 'Les sagas, puis les personnes, au-dessus des titres. Une rangée vide ne se montre pas. Une saga avec un film pour adultes ne se montre jamais. Le début d’un mot suffit : « inter » trouve Interstellar. Rien de tapé : les 8 dernières recherches du profil, avec « Tout effacer ».'],
-            ['Rangées', 'Accueil, Films, Séries et Animés ont les mêmes rangées, les mêmes noms et le même ordre partout. La liste est écrite une seule fois, dans src/data/rows.json. « Reprendre » vient toujours avant. Un titre ne se montre qu’une fois par page, sauf dans un Top 10. Une rangée vide ne se montre pas. En préparation.'],
+            ['Rangées', 'Accueil, Films, Séries et Animés ont les mêmes rangées, les mêmes noms et le même ordre partout. La liste est écrite une seule fois, dans src/data/rows.json. « Reprendre » vient toujours avant. Un titre ne se montre qu’une fois par page, sauf dans un Top 10 ou s’il resterait moins de 8 titres dans la rangée. Une rangée vide ne se montre pas. En préparation.'],
             ['Listes', 'On coche et décoche ; la fenêtre reste ouverte jusqu’à « Terminé ». Pour en créer une : « Nouvelle liste ».'],
             ['Résumé d’une saga', '« 9 films, 1977 – 2019, 20 h 11 au total, ★ 7,3 en moyenne », puis les films vus. Son nom s’écrit sans « - Saga ».'],
             ['Choix de la source : Auto', 'Dans la bonne langue, 720p ou plus d’abord. À qualité égale, l’ordre habituel décide.'],

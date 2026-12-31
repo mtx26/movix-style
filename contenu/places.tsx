@@ -53,6 +53,7 @@ const PLACES: Section[] = [
       ['Pas encore sorti', '« Pas sorti · 15 déc. 2027 » à la fin des infos de la fiche. « Regarder » pose d’abord la question « Film à venir », avec la date ; « Annuler » est choisi d’office. En préparation sur Android TV et LG.'],
       ['Choix de la source', 'La qualité est écrite quand elle est connue.'],
       ['Décalage des sous-titres', 'Par pas de 0,5 s ou 3 s, avec « Réinitialiser ».'],
+      ['CinéGraph', 'Une étiquette dit le type au centre : « Film », « Série » ou « Artiste ». Sa couleur change avec le type sur le site seulement.'],
       ['Affiche absente', 'Le titre au centre de la carte, en demi-gras de 24 px, sur 5 lignes au plus.'],
       [
         'Message plein écran',
@@ -84,7 +85,7 @@ const PLACES: Section[] = [
         'Épisode suivant',
         'Sa carte reste visible quand les commandes s’ouvrent. Contour blanc quand elle est choisie.',
       ],
-      ['Panne sous un titre', 'La phrase juste sous le titre ou les onglets, puis « Réessayer », choisi d’office.'],
+      ['Panne sous un titre', 'La phrase juste sous le titre ou les onglets, puis « Réessayer », choisi d’office. Les onglets, la liste choisie et la recherche restent. Dans le direct : « Chaînes injoignables ».'],
       ['Mon année', 'La page s’ouvre sur le choix de l’année.'],
       [
         'Bouton pressé',
