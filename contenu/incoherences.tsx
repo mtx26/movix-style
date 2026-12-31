@@ -618,11 +618,11 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'app-tvos/MovixTV/UI/Search/SystemSearch.swift',
       },
       {
-        titre: 'Écrire un message',
+        titre: 'Fenêtres du menu du salon',
         ou: 'Apple TV',
         voulu: true,
-        texte: 'Dans une WatchParty, le message s’écrit dans la fenêtre d’Apple. Pourquoi : le clavier s’ouvre par-dessus la vidéo qui continue.',
-        but: 'Seulement pour écrire dans le lecteur. Toute autre question utilise la boîte de Movix.',
+        texte: 'Dans une WatchParty, écrire un message et « Retirer Paul du salon ? » s’ouvrent dans la fenêtre d’Apple. Pourquoi : elles viennent du menu du lecteur d’Apple, par-dessus la vidéo qui continue.',
+        but: 'Seulement pour ces deux fenêtres. La sélection commence sur « Annuler » avant de retirer quelqu’un. Toute autre question utilise la boîte de Movix.',
         fichiers: 'app-tvos/MovixTV/UI/Party/PartyMenu.swift',
       },
       {
