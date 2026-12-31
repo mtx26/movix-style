@@ -4,6 +4,7 @@ import { Colors } from './couleurs';
 import { TextS } from './textes';
 import { Shapes } from './formes';
 import { Places } from './places';
+import { Mots } from './mots';
 import { Devices } from './tele';
 import { Buttons } from './exemples/boutons';
 import { Fields } from './exemples/champs';
@@ -40,6 +41,7 @@ export const SOMMAIRE: Onglet[] = [
       { id: 'textes', nom: 'Textes', Contenu: TextS },
       { id: 'formes', nom: 'Formes', Contenu: Shapes },
       { id: 'places', nom: 'Places', Contenu: Places },
+      { id: 'mots', nom: 'Mots', Contenu: Mots },
       { id: 'tele', nom: 'Télé', Contenu: Devices },
     ],
   },

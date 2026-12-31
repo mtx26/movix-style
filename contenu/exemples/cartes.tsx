@@ -38,7 +38,7 @@ export const Cards = () => (
       <Spec wide t="Reprendre la lecture" p="src/components/EmblaCarousel.tsx (isHistory)">
         <div className="overflow-hidden px-3 py-3 md:px-4">
           <EmblaCarousel
-            title="Continuer"
+            title="Reprendre"
             items={
               ITEMS.slice(2, 6).map((x, i) => ({
                 ...x,
