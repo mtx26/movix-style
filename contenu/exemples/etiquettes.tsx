@@ -8,7 +8,7 @@ export const Labels = () => (
   <>
     <H id="etiquettes" t="Étiquettes" />
     <Grid>
-      <Spec t="Badge" use="64 usages" p="src/components/ui/badge.tsx" code={'<Badge variant="added">Ajouté</Badge>'}>
+      <Spec t="État" use="Pour dire où en est une demande" p="src/components/ui/badge.tsx" code={'<Badge variant="added">Ajouté</Badge>'}>
         <Row>
           {B.map((b) => (
             <Badge key={b} variant={b}>
@@ -17,7 +17,7 @@ export const Labels = () => (
           ))}
         </Row>
       </Spec>
-      <Spec t="Pastille des fiches et du bandeau" use="23 usages" p="src/components/details/DetailsPill.tsx">
+      <Spec t="Pastille" use="Fiche et bandeau : une information sur le film" p="src/components/details/DetailsPill.tsx">
         <Row>
           <DetailsPill uppercase icon={<Film />}>
             Film
@@ -32,6 +32,7 @@ export const Labels = () => (
       </Spec>
       <Spec
         t="Étiquettes d’une carte"
+        use="Posées sur une affiche"
         p="src/components/EmblaCarousel.tsx"
         code="px-2 py-1 rounded-lg bg-black/75 text-[10px] font-semibold uppercase tracking-wider text-white/80"
       >

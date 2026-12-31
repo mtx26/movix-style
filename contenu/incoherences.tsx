@@ -1,6 +1,6 @@
 import { NUANCES } from './nuances';
 import React from 'react';
-import { Star } from 'lucide-react';
+import { ChevronDown, Star } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { noop, H, Path, Pic } from '../page/morceaux';
 
@@ -33,19 +33,36 @@ const Btn = ({ c = NUANCES['red-600'], r = 14, ring, children }: { c?: string; r
     {children}
   </span>
 );
-const Choice = ({ bg, color }: { bg: string; color: string }) => (
-  <span className="block w-40 rounded-lg border border-white/10 p-1 text-sm">
-    <span className="block px-3 py-1.5 text-white/60">Français</span>
-    <span className="block rounded-md px-3 py-1.5" style={{ background: bg, color }}>
-      Anglais ✓
-    </span>
+const Liste = ({ fond, bord, color = '#fff', r = 8, h = 40 }: { fond: string; bord: string; color?: string; r?: number; h?: number }) => (
+  <span
+    className="flex w-32 items-center justify-between border px-3 text-sm"
+    style={{ background: fond, borderColor: bord, color, borderRadius: r, height: h }}
+  >
+    Français <ChevronDown className="h-4 w-4" />
   </span>
 );
 export const INCOHERENCES: [string, string, Incoherence[]][] = [
   [
-    'site',
-    'Site',
+    'doublons',
+    'Doublons',
     [
+      {
+        titre: 'Listes de choix',
+        ou: 'Site',
+        texte:
+          'Trois listes différentes pour la même chose, et parfois celle du navigateur. Une seule marche avec les flèches du clavier et le lecteur d’écran.',
+        aujourdhui: (
+          <>
+            <Liste fond="rgba(255,255,255,.05)" bord="rgba(255,255,255,.1)" />
+            <Liste fond="#374151" bord="#4b5563" />
+            <Liste fond="rgba(255,255,255,.14)" bord="rgba(255,255,255,.22)" r={14} h={48} />
+            <Liste fond="#fff" bord="#767676" color="#000" r={3} h={30} />
+          </>
+        ),
+        but: 'Une seule liste, avec la recherche quand il y a beaucoup de choix. Le choix en cours est en blanc avec une coche rouge.',
+        fichiers:
+          'ui/select.tsx (15 fichiers), CustomDropdown.tsx (7), details/DetailsSelect.tsx (3), et <select> dans AnnouncementManager.tsx, StreamingLinksManager.tsx, AlertsPage.tsx, AnimeCatalogPage.tsx, ProviderCatalogPage.tsx',
+      },
       {
         titre: 'Interrupteurs',
         ou: 'Site',
@@ -61,8 +78,72 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ),
         but: <Switch aria-label="Exemple" checked onCheckedChange={noop} />,
         fichiers:
-          'ui/switch.tsx, Settings/SettingsToggle.tsx, SourceCard.tsx, LanguageCard.tsx, OverrideModal.tsx, PerformanceSettings.tsx, HLSPlayerSettingsPanel.tsx, subtitles/SubtitleDelayControl.tsx',
+          'ui/switch.tsx, Settings/SettingsToggle.tsx, SourceCard.tsx, LanguageCard.tsx, OverrideModal.tsx, PerformanceSettings.tsx, HLSPlayerSettingsPanel.tsx, subtitles/SubtitleDelayControl.tsx, pages/SettingsPage.tsx',
       },
+      {
+        titre: 'Fenêtres',
+        ou: 'Site',
+        texte:
+          'Deux modèles communs, avec des coins de 16 et 12 px, et une vingtaine de fichiers qui dessinent leur propre fenêtre. Certaines questions utilisent celle du navigateur.',
+        aujourdhui: (
+          <>
+            <span className="grid h-16 w-24 place-items-center border border-white/20 text-xs" style={{ borderRadius: 16 }}>
+              16 px
+            </span>
+            <span className="grid h-16 w-24 place-items-center border border-white/20 text-xs" style={{ borderRadius: 12 }}>
+              12 px
+            </span>
+          </>
+        ),
+        but: 'Une seule fenêtre, et la même avec deux boutons pour une question. Le lecteur et les écrans pleins gardent la leur.',
+        fichiers:
+          'ui/reusable-modal.tsx, ui/dialog.tsx, details/DetailsConfirmDialog.tsx, AddToListMenu.tsx, NewListModal.tsx, AlertMenu.tsx, JoinPartyModal.tsx, VipModal.tsx, ShareButtons.tsx, pages/SettingsPage.tsx…',
+      },
+      {
+        titre: 'Boutons',
+        ou: 'Site',
+        texte: 'La page de profil a ses propres boutons, tout ronds, et le bandeau de l’accueil recopie celui des fiches avec d’autres coins.',
+        aujourdhui: (
+          <>
+            <Btn c="#dc2626" r={99}>
+              Créer
+            </Btn>
+            <span className="border border-white/20 bg-white/15 px-5 py-3 text-sm font-medium" style={{ borderRadius: 16 }}>
+              Plus d’infos
+            </span>
+          </>
+        ),
+        but: 'Le bouton commun partout ; celui des fiches sur les grandes images.',
+        fichiers: 'profile/ui.tsx, HeroSlider.tsx',
+      },
+      {
+        titre: 'Onglets',
+        ou: 'Site',
+        texte: 'Chaque page redessine ses onglets : trait rouge, fond plein ou pastille.',
+        but: 'Un seul modèle, avec le trait rouge.',
+        fichiers:
+          'profile/ProfileTabs.tsx, Settings/SourcePriorityPanel.tsx, HLSPlayerSettingsPanel.tsx, FranceTV/FranceTVPlayer.tsx, pages/Top10Page.tsx, legacy/MovieDetailsLegacy.tsx, legacy/TVDetailsLegacy.tsx',
+      },
+      {
+        titre: 'Curseurs',
+        ou: 'Site',
+        texte: 'Deux modèles communs, et celui du navigateur dans le lecteur.',
+        but: 'Un seul modèle, utilisable au doigt et au clavier.',
+        fichiers: 'ui/SmoothRange.tsx, CustomSlider.tsx, HLSPlayerSettingsPanel.tsx, LiveTVPlayer.tsx, FloatingPlayer.tsx, pages/SettingsPage.tsx',
+      },
+      {
+        titre: 'Cases à cocher',
+        ou: 'Site',
+        texte: 'Deux modèles communs, et celui du navigateur dans plusieurs pages.',
+        but: 'Un seul modèle.',
+        fichiers: 'ui/checkbox.tsx, CustomCheckbox.tsx, SearchApiToggle.tsx, StreamingLinksManager.tsx, AdminComments.tsx, pages/CreateAccount.tsx…',
+      },
+    ],
+  ],
+  [
+    'site',
+    'Site',
+    [
       {
         titre: 'Boutons rouges',
         ou: 'Site',
@@ -127,40 +208,11 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'ui/button.tsx, ui/switch.tsx, details/layout.ts, Settings/SourceCard.tsx',
       },
       {
-        titre: 'Choix dans une liste',
-        ou: 'Site',
-        texte: 'Le choix en cours est bleu dans la liste des filtres, blanc dans les deux autres.',
-        aujourdhui: <Choice bg="rgba(37,99,235,.2)" color="#93c5fd" />,
-        but: <Choice bg="rgb(var(--movix-red-600) / .2)" color="#fff" />,
-        fichiers: 'CustomDropdown.tsx, ui/select.tsx, details/DetailsSelect.tsx',
-      },
-      {
         titre: 'Fermer une fenêtre',
         ou: 'Site',
         texte: 'La touche Échap ferme certaines fenêtres, mais pas la plus courante.',
         aujourdhui: 'Échap ne fait rien dans la fenêtre commune.',
         but: 'Échap ferme toujours la fenêtre du dessus.',
-        fichiers: 'ui/reusable-modal.tsx, ui/dialog.tsx',
-      },
-      {
-        titre: 'Coins des fenêtres',
-        ou: 'Site',
-        texte: 'Les deux modèles de fenêtre n’ont pas le même arrondi.',
-        aujourdhui: (
-          <>
-            <span className="grid h-16 w-24 place-items-center border border-white/20 text-xs" style={{ borderRadius: 16 }}>
-              16 px
-            </span>
-            <span className="grid h-16 w-24 place-items-center border border-white/20 text-xs" style={{ borderRadius: 12 }}>
-              12 px
-            </span>
-          </>
-        ),
-        but: (
-          <span className="grid h-16 w-24 place-items-center border border-white/20 text-xs" style={{ borderRadius: 16 }}>
-            16 px
-          </span>
-        ),
         fichiers: 'ui/reusable-modal.tsx, ui/dialog.tsx',
       },
       {

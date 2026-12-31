@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { Bell, Bookmark, Check, ChevronRight, Download, Heart, Info, Loader2, Play, Share2 } from 'lucide-react';
+import { Bell, Bookmark, Check, ChevronRight, Download, Heart, Loader2, Play, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LiquidButton } from '@/components/ui/liquid-button';
 import DetailsButton from '@/components/details/DetailsButton';
 import DetailsActionButton, { DetailsActionRow, DetailsBarIconButton } from '@/components/details/DetailsActionButton';
-import { Button as ProfileButton } from '@/components/profile/ui';
 import { H, Spec, Grid, Row } from '../../page/morceaux';
 
 const V = [
@@ -21,13 +20,13 @@ export const Buttons = () => {
   return (
     <>
       <H id="boutons" t="Boutons">
-        Le bouton commun est le premier. Les autres familles servent à des endroits précis.
+        Le bouton commun sert partout. Les autres ne servent qu’à l’endroit écrit à côté de leur nom.
       </H>
       <Grid>
         <Spec
           wide
           t="Bouton commun"
-          use="235 usages dans 47 fichiers"
+          use="Partout, sauf les cas ci-dessous"
           p="src/components/ui/button.tsx"
           code={
             '<Button>Regarder</Button>\n<Button variant="secondary">Annuler</Button>\n<Button variant="outline" size="sm">Filtrer</Button>'
@@ -90,7 +89,7 @@ export const Buttons = () => {
         </Spec>
         <Spec
           t="Boutons des fiches"
-          use="34 usages"
+          use="Sur une grande image : fiche et bandeau"
           p="src/components/details/DetailsButton.tsx"
           code={'<DetailsButton variant="primary" size="hero" icon={<Play fill="currentColor" />}>Regarder</DetailsButton>'}
         >
@@ -111,7 +110,7 @@ export const Buttons = () => {
             </DetailsButton>
           </Row>
         </Spec>
-        <Spec t="Actions des fiches" p="src/components/details/DetailsActionButton.tsx">
+        <Spec t="Actions des fiches" use="Une icône et son nom, sous le titre" p="src/components/details/DetailsActionButton.tsx">
           <DetailsActionRow columns={4}>
             <DetailsActionButton icon={Bookmark} label="À voir" active={a} fillWhenActive onClick={() => s(!a)} />
             <DetailsActionButton icon={Heart} label="Favoris" active={f} fillWhenActive onClick={() => sf(!f)} />
@@ -125,22 +124,7 @@ export const Buttons = () => {
             </Row>
           </div>
         </Spec>
-        <Spec t="Boutons du profil" use="22 usages dans 8 fichiers" p="src/components/profile/ui.tsx">
-          <Row>
-            <ProfileButton variant="primary">Principal</ProfileButton>
-            <ProfileButton>Secondaire</ProfileButton>
-            <ProfileButton variant="ghost">Discret</ProfileButton>
-            <ProfileButton variant="danger">Supprimer</ProfileButton>
-            <ProfileButton variant="light">Clair</ProfileButton>
-          </Row>
-          <Row label="En cours, désactivé">
-            <ProfileButton variant="primary" loading>
-              Envoi
-            </ProfileButton>
-            <ProfileButton disabled>Désactivé</ProfileButton>
-          </Row>
-        </Spec>
-        <Spec t="Bouton liquide" use="5 usages" p="src/components/ui/liquid-button.tsx">
+        <Spec t="Bouton liquide" use="Menu du compte et notifications" p="src/components/ui/liquid-button.tsx">
           <div className="flex max-w-xs flex-col gap-3">
             <LiquidButton>Se connecter</LiquidButton>
             <LiquidButton tone="gold">Devenir VIP</LiquidButton>
@@ -151,20 +135,8 @@ export const Buttons = () => {
           </p>
         </Spec>
         <Spec
-          t="Bouton du bandeau"
-          p="src/components/HeroSlider.tsx"
-          code="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white px-5 sm:px-6 md:px-7 py-3 min-h-[48px] rounded-xl sm:rounded-2xl text-sm sm:text-base font-medium border border-white/20 transition-colors"
-        >
-          <button
-            type="button"
-            className="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white px-5 sm:px-6 md:px-7 py-3 sm:py-3 min-h-[48px] rounded-xl sm:rounded-2xl text-sm sm:text-base font-medium border border-white/20 transition-colors touch-manipulation"
-          >
-            <Info className="w-4 h-4 sm:w-5 sm:h-5" />
-            Plus d'infos
-          </button>
-        </Spec>
-        <Spec
           t="« Voir tous » d’une rangée"
+          use="À côté du titre d’une rangée"
           p="src/components/EmblaCarousel.tsx"
           code="flex items-center gap-1 px-3 py-1 text-xs font-medium text-gray-300 hover:text-white bg-gray-800/50 hover:bg-gray-700/70 rounded-full transition-all duration-200 border border-gray-700/50 hover:border-gray-600"
         >

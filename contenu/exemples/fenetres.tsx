@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import ReusableModal from '@/components/ui/reusable-modal';
 import ConfirmDialog from '@/components/ui/confirm-dialog';
 import { H, Spec, Grid, Row } from '../../page/morceaux';
@@ -14,16 +13,13 @@ export const Windows = () => {
     <>
       <H id="fenetres" t="Fenêtres et messages" />
       <Grid>
-        <Spec t="Fenêtres" p="src/components/ui/reusable-modal.tsx (32 usages), dialog.tsx (7), confirm-dialog.tsx (13)">
+        <Spec t="Fenêtre et question" use="Question : quand il faut confirmer" p="src/components/ui/reusable-modal.tsx, confirm-dialog.tsx">
           <Row>
             <Button variant="secondary" onClick={() => sd('m')}>
-              Fenêtre commune
-            </Button>
-            <Button variant="secondary" onClick={() => sd('d')}>
-              Dialog
+              Fenêtre
             </Button>
             <Button variant="destructive" onClick={() => sd('c')}>
-              Confirmation
+              Question
             </Button>
           </Row>
           <p className="text-sm text-white/60">Fond gray-900, trait white/10, arrondi 16 px. La touche Échap ferme la fenêtre.</p>
@@ -56,7 +52,7 @@ export const Windows = () => {
         </Spec>
       </Grid>
       <ReusableModal isOpen={d === 'm'} onClose={close} title="Partager la liste" className="max-w-md">
-        <p className="text-sm text-white/80">Contenu de la fenêtre commune.</p>
+        <p className="text-sm text-white/80">Contenu de la fenêtre.</p>
       </ReusableModal>
       <ConfirmDialog
         isOpen={d === 'c'}
@@ -67,17 +63,6 @@ export const Windows = () => {
         onCancel={close}
         onConfirm={close}
       />
-      <Dialog open={d === 'd'} onOpenChange={(o) => !o && close()}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Nouvelle demande</DialogTitle>
-            <DialogDescription>Contenu de la fenêtre Dialog.</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button onClick={close}>Valider</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </>
   );
 };
