@@ -1,37 +1,16 @@
 // @ts-nocheck
 // Briques visuelles de la page profil : un seul accent (rouge thémable),
-// surfaces plates en gray-900, boutons en pilule, aucune ombre ni dégradé
+// surfaces plates en white/5, boutons communs du site, aucune ombre ni dégradé
 // (sauf le voile sombre posé sur une photo pour lire le texte).
 
 import React from 'react';
 import { Loader2 } from 'lucide-react';
 import { PrefetchLink as Link } from '@/routing/PrefetchLink';
+import { Button as CommonButton, type ButtonProps } from '@/components/ui/button';
+import { buttonClass } from '@/components/ui/buttonClass';
+import { cn } from '@/lib/utils';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'light';
-
-const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-red-600 text-white hover:bg-red-700',
-  secondary: 'bg-white/10 text-white hover:bg-white/[0.16]',
-  // Icônes en couleur pleine + opacity (une couleur transparente fait foncer les croisements de traits).
-  ghost: 'text-white/70 hover:bg-white/[0.06] hover:text-white [&_svg]:text-white [&_svg]:opacity-70 hover:[&_svg]:opacity-100',
-  danger: 'bg-white/10 text-red-300 hover:bg-red-600 hover:text-white',
-  light: 'bg-white text-black hover:bg-white/85',
-};
-
-const BASE_BUTTON =
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-[14px] text-sm font-medium ' +
-  'transition-[background-color,color,transform,opacity] duration-150 ease-out active:scale-[0.97] ' +
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ' +
-  'disabled:pointer-events-none disabled:opacity-50';
-
-export function buttonClass(variant: ButtonVariant = 'secondary', size: 'sm' | 'md' = 'md', extra = '') {
-  const sizing = size === 'sm' ? 'h-9 px-3.5' : 'h-10 px-4';
-  return `${BASE_BUTTON} ${sizing} ${VARIANTS[variant]} ${extra}`.trim();
-}
-
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  size?: 'sm' | 'md';
+interface ProfileButtonProps extends ButtonProps {
   loading?: boolean;
   /**
    * Action en cours sans désactiver le bouton : sablier, aria-disabled et
@@ -41,21 +20,23 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   pending?: boolean;
 }
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ variant = 'secondary', size = 'md', loading = false, pending = false, className = '', children, disabled, type = 'button', onClick, ...rest }, ref) => (
-    <button
+/** Bouton commun, avec l'attente (sablier) en plus. */
+export const Button = React.forwardRef<HTMLButtonElement, ProfileButtonProps>(
+  ({ variant = 'secondary', loading = false, pending = false, className = '', children, disabled, type = 'button', onClick, ...rest }, ref) => (
+    <CommonButton
       ref={ref}
       type={type}
+      variant={variant}
       disabled={disabled || loading}
       aria-disabled={pending || undefined}
       aria-busy={pending || undefined}
       onClick={pending ? (event) => event.preventDefault() : onClick}
-      className={buttonClass(variant, size, `${pending ? 'cursor-progress opacity-70' : ''} ${className}`)}
+      className={cn('shrink-0 gap-2', pending && 'cursor-progress opacity-70', className)}
       {...rest}
     >
       {(loading || pending) && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
       {children}
-    </button>
+    </CommonButton>
   ),
 );
 Button.displayName = 'ProfileButton';
@@ -106,19 +87,19 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon, title, description, action, children }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-start gap-4 rounded-xl bg-gray-900 px-6 py-10 sm:flex-row sm:items-center sm:px-8">
-      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-red-600/15 text-red-400 [&>svg]:h-6 [&>svg]:w-6">
+    <div className="flex flex-col items-center gap-4 px-6 py-10 text-center">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/10 text-gray-300 [&>svg]:h-6 [&>svg]:w-6">
         {icon}
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0">
         <h3 className="text-lg font-semibold text-white">{title}</h3>
         <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-white/60">{description}</p>
         {children}
       </div>
       {action && (action.to ? (
-        <Link to={action.to} className={buttonClass('primary')}>{action.label}</Link>
+        <Link to={action.to} className={buttonClass({}, 'shrink-0')}>{action.label}</Link>
       ) : (
-        <Button variant="primary" onClick={action.onClick} pending={action.pending}>{action.label}</Button>
+        <Button variant="default" onClick={action.onClick} pending={action.pending}>{action.label}</Button>
       ))}
     </div>
   );
@@ -130,7 +111,7 @@ export type TicketTone = 'default' | 'accent' | 'light';
 export const ticketToneAt = (index: number): TicketTone => (index % 7 === 3 ? 'accent' : index % 7 === 6 ? 'light' : 'default');
 
 const STRIP_TONES: Record<TicketTone, { strip: string; meta: string }> = {
-  default: { strip: 'bg-gray-900 text-white', meta: 'text-white/55' },
+  default: { strip: 'bg-white/5 text-white', meta: 'text-white/55' },
   accent: { strip: 'bg-red-600 text-white', meta: 'text-white/80' },
   light: { strip: 'bg-white text-black', meta: 'text-black/60' },
 };

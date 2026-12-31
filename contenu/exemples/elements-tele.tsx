@@ -1,5 +1,5 @@
 import { Check, ChevronDown, ChevronRight, ChevronUp, Clapperboard, Clock, Delete, Hourglass, Pencil, Play, Search, Star, ThumbsUp, Users, X } from 'lucide-react';
-import { H, Grid, Spec } from '../../page/morceaux';
+import { H, Grid, Note, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
 
@@ -47,43 +47,14 @@ const Profil = ({ nom, couleur, age, choisi, actuel }: { nom: string; couleur: s
 
 export const TvElements = () => (
   <>
-    <H id="elements-tele" t="Éléments de télé">
-      Les mêmes sur Android TV, Apple TV et LG, montrés à moitié taille. En blanc : l’élément choisi à la télécommande.
-      Sur l’Apple TV, pour les profils d’Android TV et de LG, et pour la question de LG, ce dessin est encore en préparation.
+    <H id="elements-tele" t="Boutons et réglages">
+      Les mêmes sur Android TV, Apple TV et LG, montrés à moitié taille. En blanc : l’élément choisi à la télécommande. Sur l’Apple TV, pour les profils d’Android TV et de LG, et pour la question de LG, ce dessin est encore en préparation.
     </H>
     <Grid>
-      <Spec t="Boutons" p={`${LG} (.btn)`}>
+      <Spec regles={[['Bouton choisi', 'Un bouton ou un menu choisi devient blanc cassé, texte noir.']]} t="Boutons" p={`${LG} (.btn)`}>
         <div className="tv tv-ligne">
           <span className="tv-bouton vise">Changer de profil</span>
           <span className="tv-bouton">Gérer les profils</span>
-        </div>
-      </Spec>
-      <Spec t="Choix" use="Un seul à la fois" p={`${LG} (.chip)`}>
-        <div className="tv tv-ligne">
-          <span className="tv-choix pris">VF</span>
-          <span className="tv-choix vise">VOSTFR</span>
-          <span className="tv-choix">VO</span>
-        </div>
-      </Spec>
-      <Spec t="Onglets des paramètres" use="Repère rouge : page ouverte" p={`${LG} (.tab)`}>
-        <div className="tv">
-          <div className="tv-onglet">Compte</div>
-          <div className="tv-onglet ouvert">Lecture</div>
-          <div className="tv-onglet">Sous-titres</div>
-        </div>
-      </Spec>
-      <Spec t="Réglage oui / non" use="Toute la ligne est le bouton" p={`${LG} (.tog)`}>
-        <div className="tv tv-colonne">
-          <Reglage nom="Enchaîner l’épisode suivant" detail="À la fin d’un épisode, le suivant démarre tout seul." oui vise />
-          <Reglage nom="Anti-spoil" detail="Masque les épisodes pas encore vus." />
-        </div>
-      </Spec>
-      <Spec t="Champ de texte" use="OK pour modifier. Sur Apple TV, le champ d’Apple seulement pour la recherche" p={`${LG} (.field)`}>
-        <div className="tv tv-colonne">
-          <div className="tv-champ vise-bord">Camille</div>
-          <div className="tv-champ" style={{ color: 'var(--muted)' }}>
-            OK pour modifier
-          </div>
         </div>
       </Spec>
       <Spec t="Bouton rond" use="Une icône seule ; choisi, il s’élargit et montre son nom" p={`${LG} (.btn.round)`}>
@@ -96,19 +67,31 @@ export const TvElements = () => (
           </span>
         </div>
       </Spec>
-      <Spec t="Code du profil" use="Page entière. La touche choisie ne grandit pas" p={`${LG} (.pin, .key)`}>
-        <div className="tv" style={{ textAlign: 'center' }}>
-          <div className="tv-points">
-            {[1, 1, 0, 0].map((plein, i) => (
-              <i key={i} className={plein ? 'plein' : ''} />
-            ))}
-          </div>
-          <div className="tv-pave">
-            {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((c, i) => (
-              <span key={i} className={c === '5' ? 'vise' : ''} style={c ? undefined : { background: 'none' }}>
-                {c === '⌫' ? <Delete aria-label="Effacer" /> : c}
-              </span>
-            ))}
+      <Spec t="Choix" use="Un seul à la fois" p={`${LG} (.chip)`}>
+        <div className="tv tv-ligne">
+          <span className="tv-choix pris">VF</span>
+          <span className="tv-choix vise">VOSTFR</span>
+          <span className="tv-choix">VO</span>
+        </div>
+      </Spec>
+      <Spec regles={[['Paramètres', 'Onglets arrondis avec un repère rouge pour la page ouverte, interrupteur pour oui ou non, boutons sans icône.']]} t="Onglets des paramètres" p={`${LG} (.tab)`}>
+        <div className="tv">
+          <div className="tv-onglet">Compte</div>
+          <div className="tv-onglet ouvert">Lecture</div>
+          <div className="tv-onglet">Sous-titres</div>
+        </div>
+      </Spec>
+      <Spec t="Réglage oui / non" use="Toute la ligne est le bouton" p={`${LG} (.tog)`}>
+        <div className="tv tv-colonne">
+          <Reglage nom="Enchaîner l’épisode suivant" detail="À la fin d’un épisode, le suivant démarre tout seul." oui vise />
+          <Reglage nom="Anti-spoil" detail="Masque les épisodes pas encore vus." />
+        </div>
+      </Spec>
+      <Spec regles={[['Réglages avec une clé', '« OK pour modifier » dans le champ. Pour la clé TMDB : « Revenir à la clé de Movix ». « Rétablir les préférences » pose d’abord la question.']]} t="Champ de texte" p={`${LG} (.field)`}>
+        <div className="tv tv-colonne">
+          <div className="tv-champ vise-bord">Camille</div>
+          <div className="tv-champ" style={{ color: 'var(--muted)' }}>
+            OK pour modifier
           </div>
         </div>
       </Spec>
@@ -125,20 +108,13 @@ export const TvElements = () => (
           </span>
         </div>
       </Spec>
-      <Spec t="Couleur au choix" p={`${LG} (.sw)`}>
+      <Spec regles={[['Choix', 'L’utilisateur peut choisir une autre couleur que le rouge dans les paramètres.']]} t="Couleur au choix" p={`${LG} (.sw)`}>
         <div className="tv tv-ligne">
           {COULEURS.map((c, i) => (
             <div key={c} className={`tv-couleur ${i ? '' : 'vise'}`}>
               <div style={{ background: c }}>{!i && <Check color="#fff" />}</div>
             </div>
           ))}
-        </div>
-      </Spec>
-      <Spec wide t="Profils" use="Crochets et 6 % sur le profil choisi" p={`${LG} (.tile, .agebadge)`}>
-        <div className="tv tv-ligne" style={{ alignItems: 'flex-start', gap: 56 }}>
-          <Profil nom="Camille" couleur="#dc2626" actuel />
-          <Profil nom="Léa" couleur="#2563eb" age={12} choisi />
-          <Profil nom="Noé" couleur="#16a34a" age={7} />
         </div>
       </Spec>
       <Spec t="Avatar du profil" use="Dans « Modifier le profil », à gauche du nom. Choisie : anneau rouge, 8 % plus grande" p={`${LG} (.edit)`}>
@@ -162,6 +138,28 @@ export const TvElements = () => (
           <div className="tv-petit">Reprise, historique et « À voir » synchronisés avec le site.</div>
         </div>
       </Spec>
+      <Spec wide t="Liaison du compte" use="Logo, titre et étapes à gauche ; à droite, le QR code et les boutons" p={`${LG} (.lk, .code)`}>
+        <div className="tv tv-code">
+          {['K', '7', 'M', '2', 'X'].map((c) => (
+            <span key={c}>{c}</span>
+          ))}
+        </div>
+        <Note>Dessous : « Nouveau code dans 9 min 42 ». L’avis d’une nouvelle version a la même page, sans code.</Note>
+      </Spec>
+    </Grid>
+  </>
+);
+export const TvCartes = () => (
+  <>
+    <H id="tele-cartes" t="Cartes et profils">Les mêmes sur Android TV, Apple TV et LG, montrés à moitié taille. En blanc : l’élément choisi à la télécommande.</H>
+    <Grid>
+      <Spec regles={[['Choisi', 'Une carte ou un profil choisi se met entre les crochets rouges du logo et grandit de 6 %.']]} wide t="Profils" p={`${LG} (.tile, .agebadge)`}>
+        <div className="tv tv-ligne" style={{ alignItems: 'flex-start', gap: 56 }}>
+          <Profil nom="Camille" couleur="#dc2626" actuel />
+          <Profil nom="Léa" couleur="#2563eb" age={12} choisi />
+          <Profil nom="Noé" couleur="#16a34a" age={7} />
+        </div>
+      </Spec>
       <Spec t="Carte « Voir tout »" use="Au bout d’une rangée ; choisie, son rond devient blanc" p={`${LG} (.more)`}>
         <div className="tv">
           <div className="tv-tout">
@@ -172,102 +170,12 @@ export const TvElements = () => (
           </div>
         </div>
       </Spec>
-      <Spec wide t="Liaison du compte" use="Logo, titre et étapes à gauche ; à droite, le QR code et les boutons" p={`${LG} (.lk, .code)`}>
-        <div className="tv tv-code">
-          {['K', '7', 'M', '2', 'X'].map((c) => (
-            <span key={c}>{c}</span>
-          ))}
-        </div>
-        <p className="mt-10 text-sm text-white/60">Dessous : « Nouveau code dans 9 min 42 ». L’avis d’une nouvelle version a la même page, sans code.</p>
-      </Spec>
-      <Spec wide t="Résultats de recherche" use="Android TV et LG, pas encore dans Movix : en préparation" p={`${LG} (.post, .cast)`}>
-        <div className="tv tv-ligne" style={{ alignItems: 'flex-start', gap: 96 }}>
-          <div>
-            <div className="tv-rangee">Sagas</div>
-            <img className="tv-affiche" src={POSTERS[0]} alt="" />
-            <div className="tv-nom">La Dernière Marée</div>
-            <div className="tv-detail">0 / 8 vus</div>
-          </div>
-          <div>
-            <div className="tv-rangee">Personnes</div>
-            <div className="tv-personne">
-              <div className="tv-photo">AM</div>
-              <div className="tv-nom" style={{ color: 'var(--muted)' }}>
-                Alix Moreau
-              </div>
-              <div className="tv-detail">Actrice</div>
-            </div>
-          </div>
-        </div>
-        <p className="mt-10 text-sm text-white/60">Au-dessus de « Films et séries », et seulement s’il y a un résultat.</p>
-      </Spec>
-      <Spec wide t="Question" use="La réponse sans risque en premier, choisie d’office" p={`${LG} (.veil, .ask)`}>
-        <div className="tv">
-          <div className="tv-question">
-            <div className="tv-titre">Se déconnecter ?</div>
-            <p className="tv-texte">L’historique et les listes seront effacés de cette télé, pas de ton compte.</p>
-            <div className="tv-ligne">
-              <span className="tv-bouton vise">Annuler</span>
-              <span className="tv-bouton">Se déconnecter</span>
-            </div>
-          </div>
-        </div>
-        <p className="mt-10 text-sm text-white/60">Au centre de l’écran, la page assombrie à 80 % derrière. La même boîte prévient avant un épisode à venir : « Annuler », puis « Continuer
-          quand même ». Cette question est en préparation.</p>
-      </Spec>
-      <Spec t="Épisode suivant" use="Le bouton se remplit pendant le décompte" p={`${LG} (.nx)`}>
-        <div className="tv" style={{ background: '#3f4a3a' }}>
-          <div className="tv-suivant">
-            <div className="tv-ligne">
-              <img src={POSTERS[0]} alt="" />
-              <div>
-                <div className="tv-petit">Épisode suivant · S2 É5</div>
-                La Dernière Marée
-              </div>
-            </div>
-            <div className="tv-decompte" style={{ color: 'var(--text)' }}>
-              Épisode suivant dans 7 s
-            </div>
-          </div>
-        </div>
-        <p className="mt-10 text-sm text-white/60">Dessous, l’aide : « Retour : regarder le générique » ; « Retour : quitter » quand la vidéo est finie (en préparation).</p>
-      </Spec>
-      <Spec wide t="Vous regardez toujours ?" use="Sur tout l’écran, la vidéo assombrie derrière. Sur LG, l’image et le titre sont en préparation" p={`${LG} (.ask.page)`}>
-        <div className="tv" style={{ background: '#13160f' }}>
-          <div className="tv-titre" style={{ fontSize: 80, lineHeight: '84px', fontWeight: 800 }}>
-            Vous regardez toujours ?
-          </div>
-          <div className="tv-texte" style={{ maxWidth: 960 }}>
-            La lecture est en pause après plusieurs épisodes enchaînés sans toucher la télécommande.
-          </div>
-          <div className="tv-suite tv-ligne">
-            <img src={POSTERS[0]} alt="" />
-            <div>
-              <div className="tv-petit">Épisode suivant · S2 É5</div>
-              La Dernière Marée
-            </div>
-          </div>
-          <div className="tv-ligne">
-            <span className="tv-bouton vise">
-              <Play size={26} fill="currentColor" style={{ marginRight: 16 }} />
-              Continuer
-            </span>
-            <span className="tv-bouton">Arrêter</span>
-          </div>
-        </div>
-      </Spec>
-      <Spec t="État d’une demande" use="Les couleurs du site. Télés : en préparation" p="src/components/ui/badge.tsx">
+      <Spec t="Affiche absente" regles={[['Titre', 'Au centre de la carte, en demi-gras de 24 px, sur 5 lignes au plus.']]} p={`${LG} (.nt)`}>
         <div className="tv tv-ligne">
-          {ETATS.map(([nom, Icone, fond, texte, bord]) => (
-            <span key={nom} className="tv-etat" style={{ background: `${fond}cc`, color: texte, borderColor: `${bord}4d` }}>
-              <Icone size={26} strokeWidth={2.5} aria-hidden="true" />
-              {nom}
-            </span>
-          ))}
+          <div className="tv-affiche tv-sans">La Dernière Marée</div>
         </div>
-        <p className="mt-10 text-sm text-white/60">« Introuvable » a les couleurs de « Trop récent ». Sous une affiche, la même en plus petit.</p>
       </Spec>
-      <Spec t="Pas encore sorti" use="Du texte, sans pastille sur l’image. En préparation" p="app-webos/, app-tv/">
+      <Spec regles={[['Film', '« Pas sorti · 15 déc. 2027 » à la fin des infos de la fiche. « Regarder » pose d’abord la question « Film à venir », avec la date ; « Annuler » est choisi d’office. En préparation sur Android TV et LG.']]} t="Pas encore sorti" use="Du texte, sans pastille sur l’image. En préparation" p="app-webos/, app-tv/">
         <div className="tv tv-colonne">
           <div className="tv-ligne">
             <span className="tv-choix pris">Saison 1</span>
@@ -275,9 +183,7 @@ export const TvElements = () => (
           </div>
           <div className="tv-petit">Diffusion prévue le 13 janv. 2027</div>
         </div>
-        <p className="mt-10 text-sm text-white/60">
-          « À venir » sur l’onglet d’une saison pas commencée. La date sous le titre d’un épisode, avant la durée ; rien si elle est inconnue.
-        </p>
+        <Note>« À venir » sur l’onglet d’une saison pas commencée. La date sous le titre d’un épisode, avant la durée ; rien si elle est inconnue.</Note>
       </Spec>
       <Spec t="Ligne sous le titre" use="Bandeau d’accueil d’Android TV et de LG. En préparation" p={`${LG} (.meta)`}>
         <div className="tv">
@@ -288,16 +194,20 @@ export const TvElements = () => (
             <span>Science-fiction, Action</span>
           </div>
         </div>
-        <p className="mt-10 text-sm text-white/60">
-          Note, année, durée ou nombre de saisons, puis deux genres au plus, chacun avec sa majuscule. Durée : « 2 h », pas « 2 h 00 ».
-        </p>
+        <Note>Note, année, durée ou nombre de saisons, puis deux genres au plus, chacun avec sa majuscule.</Note>
       </Spec>
-      <Spec t="Affiche absente" use="Le titre, sur cinq lignes au plus" p={`${LG} (.nt)`}>
+      <Spec t="État d’une demande" use="Les couleurs du site. Télés : en préparation" p="src/components/ui/badge.tsx">
         <div className="tv tv-ligne">
-          <div className="tv-affiche tv-sans">La Dernière Marée</div>
+          {ETATS.map(([nom, Icone, fond, texte, bord]) => (
+            <span key={nom} className="tv-etat" style={{ background: `${fond}cc`, color: texte, borderColor: `${bord}4d` }}>
+              <Icone size={26} strokeWidth={2.5} aria-hidden="true" />
+              {nom}
+            </span>
+          ))}
         </div>
+        <Note>« Introuvable » a les couleurs de « Trop récent ». Sous une affiche, la même en plus petit.</Note>
       </Spec>
-      <Spec t="Chaîne en direct" use="L’étoile rouge : une chaîne favorite" p={`${LG} (.tvc)`}>
+      <Spec regles={[['Carte', 'Carte de 296 × 166 px, 44 px entre les cartes. Le logo est entier, sur fond sombre.']]} t="Chaîne en direct" use="L’étoile rouge : une chaîne favorite" p={`${LG} (.tvc)`}>
         <div className="tv tv-ligne" style={{ gap: 44 }}>
           {['Exemple Sport', 'Exemple Info'].map((nom, i) => (
             <div key={nom}>
@@ -311,80 +221,6 @@ export const TvElements = () => (
             </div>
           ))}
         </div>
-      </Spec>
-      <Spec t="Salon WatchParty" use="Le titre sur deux lignes au plus, puis les places prises et l’épisode. « Complet » s’il est plein" p={`${LG} (.prm)`}>
-        <div className="tv">
-          <div className="tv-salon">
-            <div>La Dernière Marée</div>
-            <div className="tv-ligne tv-petit" style={{ marginTop: 18 }}>
-              <Users size={28} color="#dc2626" aria-hidden="true" />
-              <span>3 sur 10</span>
-              <span>S1 É2</span>
-            </div>
-          </div>
-        </div>
-      </Spec>
-      <Spec t="Messages du salon" use="Sur la vidéo, en haut à gauche : 96 px et 56 px du bord" p={`${LG} (.pn)`}>
-        <div className="tv tv-colonne">
-          <div className="tv-message">
-            <b style={{ color: '#dc2626', marginRight: 16 }}>Léa</b>On commence ?
-          </div>
-          <div className="tv-message" style={{ color: '#a1a1a1' }}>Paul a rejoint le salon</div>
-        </div>
-      </Spec>
-      <Spec t="Invitation" use="Sur la vidéo, en haut à droite" p={`${LG} (.inv)`}>
-        <div className="tv">
-          <div className="tv-invitation">
-            <div className="tv-titre" style={{ fontSize: 34, lineHeight: '42px' }}>Regarder ensemble</div>
-            <div className="tv-qr">QR</div>
-            <div className="tv-code">ABC123</div>
-            <div className="tv-petit">Scanne ce code, ou entre-le dans WatchParty sur le site ou l’appli.</div>
-          </div>
-        </div>
-      </Spec>
-      <Spec wide t="Rangée d’une carte CinéGraph" use="Une couleur par raison, la même que sur le site. Android TV et LG, en préparation" p={`${LG} (.cgz, .cg), src/components/cinegraph/zones.ts`}>
-        <div className="tv">
-          <div className="tv-raison" style={{ color: '#f43f5e' }}>
-            <h4>
-              <Clapperboard aria-hidden="true" />
-              Même réalisateur
-            </h4>
-            <p>Même réalisateur que « La Dernière Marée » : Alix Moreau</p>
-            <div className="tv-ligne" style={{ gap: 36 }}>
-              {POSTERS.slice(1, 5).map((src, i) => (
-                <div key={src} className={`tv-carte ${i ? '' : 'choisi'}`}>
-                  {!i && <Crochet />}
-                  {!i && <Crochet />}
-                  <img className="tv-affiche" src={src} alt="" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <p className="mt-10 text-sm text-white/60">
-          Trait à gauche, icône et titre de la même couleur. La phrase explique la rangée, puis le lien précis de la carte choisie.
-        </p>
-      </Spec>
-      <Spec wide t="« Pourquoi c’est là ? »" use="Android TV et LG, en préparation" p={`${LG} (.cgw, .cgl)`}>
-        <div className="tv">
-          <div style={{ color: '#f43f5e' }}>Pourquoi c’est là ?</div>
-          <div className="tv-titre">Rouge Désert</div>
-          <div className="tv-lien" style={{ color: '#f43f5e' }}>
-            <img src={POSTERS[0]} alt="" />
-            <i />
-            <div>
-              <div className="tv-photo">AM</div>
-              Alix Moreau
-            </div>
-            <i />
-            <img src={POSTERS[1]} alt="" />
-          </div>
-          <div className="tv-ligne">
-            <span className="tv-bouton vise">Explorer d’ici</span>
-            <span className="tv-bouton">Voir la fiche</span>
-          </div>
-        </div>
-        <p className="mt-10 text-sm text-white/60">Les deux vignettes reliées par un trait, la raison au milieu, dans la couleur de la rangée.</p>
       </Spec>
       <Spec wide t="Liste partagée" use="Trois cartes par ligne. Android TV et LG, en préparation" p={`${LG} (.shg, .by1)`}>
         <div className="tv">
@@ -408,7 +244,70 @@ export const TvElements = () => (
             18
           </div>
         </div>
-        <p className="mt-10 text-sm text-white/60">Quatre affiches côte à côte, puis le nom, l’auteur, le nombre de titres et les pouces.</p>
+        <Note>Quatre affiches côte à côte, puis le nom, l’auteur, le nombre de titres et les pouces.</Note>
+      </Spec>
+      <Spec wide t="Résultats de recherche" use="Android TV et LG, pas encore dans Movix : en préparation" p={`${LG} (.post, .cast)`}>
+        <div className="tv tv-ligne" style={{ alignItems: 'flex-start', gap: 96 }}>
+          <div>
+            <div className="tv-rangee">Sagas</div>
+            <img className="tv-affiche" src={POSTERS[0]} alt="" />
+            <div className="tv-nom">La Dernière Marée</div>
+            <div className="tv-detail">0 / 8 vus</div>
+          </div>
+          <div>
+            <div className="tv-rangee">Personnes</div>
+            <div className="tv-personne">
+              <div className="tv-photo">AM</div>
+              <div className="tv-nom" style={{ color: 'var(--muted)' }}>
+                Alix Moreau
+              </div>
+              <div className="tv-detail">Actrice</div>
+            </div>
+          </div>
+        </div>
+        <Note>Au-dessus de « Films et séries », et seulement s’il y a un résultat.</Note>
+      </Spec>
+      <Spec wide t="Rangée d’une carte CinéGraph" use="Une couleur par raison, la même que sur le site. Android TV et LG, en préparation" p={`${LG} (.cgz, .cg), src/components/cinegraph/zones.ts`}>
+        <div className="tv">
+          <div className="tv-raison" style={{ color: '#f43f5e' }}>
+            <h4>
+              <Clapperboard aria-hidden="true" />
+              Même réalisateur
+            </h4>
+            <p>Même réalisateur que « La Dernière Marée » : Alix Moreau</p>
+            <div className="tv-ligne" style={{ gap: 36 }}>
+              {POSTERS.slice(1, 5).map((src, i) => (
+                <div key={src} className={`tv-carte ${i ? '' : 'choisi'}`}>
+                  {!i && <Crochet />}
+                  {!i && <Crochet />}
+                  <img className="tv-affiche" src={src} alt="" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <Note>Trait à gauche, icône et titre de la même couleur. La phrase explique la rangée, puis le lien précis de la carte choisie.</Note>
+      </Spec>
+      <Spec wide t="« Pourquoi c’est là ? »" use="Android TV et LG, en préparation" p={`${LG} (.cgw, .cgl)`}>
+        <div className="tv">
+          <div style={{ color: '#f43f5e' }}>Pourquoi c’est là ?</div>
+          <div className="tv-titre">Rouge Désert</div>
+          <div className="tv-lien" style={{ color: '#f43f5e' }}>
+            <img src={POSTERS[0]} alt="" />
+            <i />
+            <div>
+              <div className="tv-photo">AM</div>
+              Alix Moreau
+            </div>
+            <i />
+            <img src={POSTERS[1]} alt="" />
+          </div>
+          <div className="tv-ligne">
+            <span className="tv-bouton vise">Explorer d’ici</span>
+            <span className="tv-bouton">Voir la fiche</span>
+          </div>
+        </div>
+        <Note>Les deux vignettes reliées par un trait, la raison au milieu, dans la couleur de la rangée.</Note>
       </Spec>
       <Spec wide t="Chiffres de « Mon année »" use="Un seul grand chiffre rouge, le reste en blanc dans des cases. Android TV et LG, en préparation" p={`${LG} (.big, .yf)`}>
         <div className="tv tv-ligne" style={{ gap: 28 }}>
@@ -453,22 +352,125 @@ export const TvElements = () => (
           </div>
         </div>
       </Spec>
-      <Spec t="Message du lecteur" use="En haut à gauche, sans bouton" p={`${LG} (.pn)`}>
+    </Grid>
+  </>
+);
+export const TvLecteur = () => (
+  <>
+    <H id="tele-lecteur" t="Questions, lecteur et salon">Les mêmes sur Android TV, Apple TV et LG, montrés à moitié taille. En blanc : l’élément choisi à la télécommande.</H>
+    <Grid>
+      <Spec regles={[['Place', 'Dans la boîte de Movix, pas celle du système : au centre, 1040 px, boutons sous le texte. La réponse sans risque est en premier et choisie d’office. Derrière, la page est assombrie à 80 %.']]} wide t="Question" p={`${LG} (.veil, .ask)`}>
+        <div className="tv">
+          <div className="tv-question">
+            <div className="tv-titre">Se déconnecter ?</div>
+            <p className="tv-texte">L’historique et les listes seront effacés de cette télé, pas de ton compte.</p>
+            <div className="tv-ligne">
+              <span className="tv-bouton vise">Annuler</span>
+              <span className="tv-bouton">Se déconnecter</span>
+            </div>
+          </div>
+        </div>
+        <Note>La même boîte prévient avant un épisode à venir : « Annuler », puis « Continuer quand même ». Cette question est en préparation.</Note>
+      </Spec>
+      <Spec regles={[['Place', 'Une page entière, tout au centre : titre, quatre points, puis le pavé. Effacer est à droite du 0. Le code part au quatrième chiffre. La touche choisie ne grandit pas.']]} t="Code du profil" p={`${LG} (.pin, .key)`}>
+        <div className="tv" style={{ textAlign: 'center' }}>
+          <div className="tv-points">
+            {[1, 1, 0, 0].map((plein, i) => (
+              <i key={i} className={plein ? 'plein' : ''} />
+            ))}
+          </div>
+          <div className="tv-pave">
+            {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((c, i) => (
+              <span key={i} className={c === '5' ? 'vise' : ''} style={c ? undefined : { background: 'none' }}>
+                {c === '⌫' ? <Delete aria-label="Effacer" /> : c}
+              </span>
+            ))}
+          </div>
+        </div>
+      </Spec>
+      <Spec regles={[['Carte', 'Sa carte reste visible quand les commandes s’ouvrent. Contour blanc quand elle est choisie.']]} t="Épisode suivant" use="Le bouton se remplit pendant le décompte" p={`${LG} (.nx)`}>
+        <div className="tv" style={{ background: '#3f4a3a' }}>
+          <div className="tv-suivant">
+            <div className="tv-ligne">
+              <img src={POSTERS[0]} alt="" />
+              <div>
+                <div className="tv-petit">Épisode suivant · S2 É5</div>
+                La Dernière Marée
+              </div>
+            </div>
+            <div className="tv-decompte" style={{ color: 'var(--text)' }}>
+              Épisode suivant dans 7 s
+            </div>
+          </div>
+        </div>
+        <Note>Dessous, l’aide : « Retour : regarder le générique » ; « Retour : quitter » quand la vidéo est finie (en préparation).</Note>
+      </Spec>
+      <Spec wide t="Tu regardes toujours ?" use="Sur tout l’écran, la vidéo assombrie derrière. Sur LG, l’image et le titre sont en préparation" p={`${LG} (.ask.page)`}>
+        <div className="tv" style={{ background: '#13160f' }}>
+          <div className="tv-titre" style={{ fontSize: 80, lineHeight: '84px', fontWeight: 800 }}>
+            Tu regardes toujours ?
+          </div>
+          <div className="tv-texte" style={{ maxWidth: 960 }}>
+            La lecture est en pause après plusieurs épisodes enchaînés sans toucher la télécommande.
+          </div>
+          <div className="tv-suite tv-ligne">
+            <img src={POSTERS[0]} alt="" />
+            <div>
+              <div className="tv-petit">Épisode suivant · S2 É5</div>
+              La Dernière Marée
+            </div>
+          </div>
+          <div className="tv-ligne">
+            <span className="tv-bouton vise">
+              <Play size={26} fill="currentColor" style={{ marginRight: 16 }} />
+              Continuer
+            </span>
+            <span className="tv-bouton">Arrêter</span>
+          </div>
+        </div>
+      </Spec>
+      <Spec regles={[['Place', 'En haut à gauche, dans la même colonne que les messages du salon, quelques secondes, sans arrêter la vidéo. Sur le site aussi, sous « Retour » et le titre.']]} t="Message du lecteur" use="En haut à gauche, sans bouton" p={`${LG} (.pn)`}>
         <div className="tv" style={{ background: '#3f4a3a' }}>
           <div className="tv-message">Le salon attend Paul et Léa</div>
         </div>
-        <p className="mt-10 text-sm text-white/60">Trois noms : « Paul, Léa et Noé ».</p>
+        <Note>Trois noms : « Paul, Léa et Noé ».</Note>
       </Spec>
       <Spec t="WatchParty dans le lecteur" use="En bas à droite. En préparation" p={`${LG} (.btn), app-tv/, app-tvos/`}>
         <div className="tv tv-ligne" style={{ background: '#3f4a3a' }}>
           <span className="tv-bouton sur-video">Rejoindre</span>
           <span className="tv-bouton vise">Ne plus attendre Paul</span>
         </div>
-        <p className="mt-10 text-sm text-white/60">
-          Fond noir à 85 % sur la vidéo. « Rejoindre » reste là pendant une pause pour soi, et Lecture garde la sélection. « Ne plus attendre »
-          vise une personne à la fois ; sans prénom s’il n’y en a qu’une. Sur Apple TV, ce sont les boutons du lecteur d’Apple : le bouton dit
-          seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus. Le site a un bouton par personne.
-        </p>
+        <Note>Fond noir à 85 % sur la vidéo. « Rejoindre » reste là pendant une pause pour soi, et Lecture garde la sélection. « Ne plus attendre » vise une personne à la fois ; sans prénom s’il n’y en a qu’une. Sur Apple TV, ce sont les boutons du lecteur d’Apple : le bouton dit seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus. Le site a un bouton par personne.</Note>
+      </Spec>
+      <Spec t="Salon WatchParty" use="Le titre sur deux lignes au plus, puis les places prises et l’épisode. « Complet » s’il est plein" p={`${LG} (.prm)`}>
+        <div className="tv">
+          <div className="tv-salon">
+            <div>La Dernière Marée</div>
+            <div className="tv-ligne tv-petit" style={{ marginTop: 18 }}>
+              <Users size={28} color="#dc2626" aria-hidden="true" />
+              <span>3 sur 10</span>
+              <span>S1 É2</span>
+            </div>
+          </div>
+        </div>
+      </Spec>
+      <Spec t="Messages du salon" use="Sur la vidéo, en haut à gauche : 96 px et 56 px du bord" p={`${LG} (.pn)`}>
+        <div className="tv tv-colonne">
+          <div className="tv-message">
+            <b style={{ color: '#dc2626', marginRight: 16 }}>Léa</b>On commence ?
+          </div>
+          <div className="tv-message" style={{ color: '#a1a1a1' }}>Paul a rejoint le salon</div>
+        </div>
+      </Spec>
+      <Spec t="Invitation" use="Sur la vidéo, en haut à droite" p={`${LG} (.inv)`}>
+        <div className="tv">
+          <div className="tv-invitation">
+            <div className="tv-titre" style={{ fontSize: 34, lineHeight: '42px' }}>Regarder ensemble</div>
+            <div className="tv-qr">QR</div>
+            <div className="tv-code-salon">ABC123</div>
+            <div className="tv-petit">Scanne ce code, ou entre-le dans WatchParty sur le site ou l’appli.</div>
+          </div>
+        </div>
       </Spec>
     </Grid>
   </>

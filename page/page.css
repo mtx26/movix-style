@@ -5,3 +5,8 @@ body {
 html {
   scrollbar-gutter: auto;
 }
+
+/* La recherche cache ce qui ne correspond pas, même un élément en flex ou en grille. */
+[hidden] {
+  display: none !important;
+}

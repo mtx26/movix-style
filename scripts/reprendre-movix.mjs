@@ -6,19 +6,12 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join, normalize } from 'node:path';
 
-const DEPOT = 'movixstream/MovixOpenSource';
-// Les corrections de style attendent dans cette PR. Une fois fusionnée, on suit main.
-const PR = 82;
+// D'où viennent les composants : le seul réglage à changer.
+// Cette branche réunit les corrections de style proposées. Une fois fusionnées dans Movix :
+// { depot: 'movixstream/MovixOpenSource', branche: 'main' }.
+const SOURCE = { depot: 'mtx26/MovixOpenSource', branche: 'style/regarder-reprendre' };
 // Parties des textes français dont les composants repris ont besoin.
-const TEXTES = ['common', 'profile', 'lists', 'details', 'search', 'home'];
-
-const entetes = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
-const reponse = await fetch(`https://api.github.com/repos/${DEPOT}/pulls/${PR}`, { headers: entetes });
-if (!reponse.ok) throw new Error(`GitHub a répondu ${reponse.status} pour la PR ${PR}`);
-const { merged: fusionnee, mergeable: propre } = await reponse.json();
-// GitHub ne met plus « merge » à jour en cas de conflit : mieux vaut s'arrêter que reprendre du vieux code.
-if (!fusionnee && propre === false) throw new Error(`La PR ${PR} est en conflit avec main`);
-const ref = fusionnee ? 'refs/heads/main' : `refs/pull/${PR}/merge`;
+const TEXTES = ['common', 'profile', 'lists', 'details', 'search', 'home', 'collections', 'watch'];
 
 const temp = mkdtempSync(join(tmpdir(), 'movix-'));
 const git = (...args) => execFileSync('git', ['-C', temp, ...args], { encoding: 'utf8' }).trim();
@@ -26,7 +19,7 @@ const fichiers = (dossier) => readdirSync(dossier, { recursive: true, encoding: 
 try {
   git('init', '-q');
   git('sparse-checkout', 'set', '--no-cone', '/src/**/*.ts', '/src/**/*.tsx', '/src/**/*.css', '/src/i18n/locales/fr.json');
-  git('fetch', '-q', '--depth', '1', '--filter=blob:none', `https://github.com/${DEPOT}.git`, ref);
+  git('fetch', '-q', '--depth', '1', '--filter=blob:none', `https://github.com/${SOURCE.depot}.git`, `refs/heads/${SOURCE.branche}`);
   git('checkout', '-q', 'FETCH_HEAD');
 
   const doublures = new Set(fichiers('page/doublures'));
@@ -68,10 +61,9 @@ try {
   }
   cpSync('page/doublures', 'movix', { recursive: true });
   writeFileSync('movix/fr.json', JSON.stringify(Object.fromEntries(TEXTES.map((t) => [t, textes[t]])), null, 2) + '\n');
-  // Le commit « merge » de la PR est recréé par GitHub : ses parents, eux, sont stables.
-  const commit = fusionnee ? git('rev-parse', '--short=7', 'HEAD') : git('cat-file', '-p', 'HEAD').match(/^parent (\w{7})/m)[1];
-  writeFileSync('movix/origine.json', JSON.stringify({ depot: DEPOT, commit, pr: fusionnee ? null : PR }, null, 2) + '\n');
-  console.log(`${repris.size} fichiers repris de ${DEPOT} (${commit}${fusionnee ? '' : ` + PR ${PR}`})`);
+  const commit = git('rev-parse', '--short=7', 'HEAD');
+  writeFileSync('movix/origine.json', JSON.stringify({ ...SOURCE, commit }, null, 2) + '\n');
+  console.log(`${repris.size} fichiers repris de ${SOURCE.depot}, ${SOURCE.branche} (${commit})`);
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }

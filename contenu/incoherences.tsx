@@ -2,7 +2,7 @@ import { NUANCES } from './nuances';
 import React from 'react';
 import { ChevronDown, Star } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
-import { noop, H, Path, Pic } from '../page/morceaux';
+import { noop, H, Code, Phrases, Pic } from '../page/morceaux';
 
 // Une ligne par défaut du vrai code. La correction est dans une PR : prepare: true. Elle est dans Movix : corrige: true.
 // L'écart est gardé exprès : voulu: true.
@@ -181,13 +181,12 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
             <Box c="#1f2937" n="#1f2937" />
             <Box c="#111827" n="#111827" />
             <Box c="#141414" n="#141414" />
-            <Box c="#1a1a1a" n="#1a1a1a" />
+            <Box c="#141416" n="#141416" />
             <Box c="#262626" n="#262626" />
           </>
         ),
         but: (
           <>
-            <Box c={NUANCES['gray-900']} n={NUANCES['gray-900']} />
             <Box c={NUANCES['gray-800']} n={NUANCES['gray-800']} />
           </>
         ),
@@ -244,6 +243,27 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ),
         but: <Btn>Créer</Btn>,
         fichiers: 'AddToListMenu.tsx, pages/Greenlight/, SuggestionPage.tsx, CreateAccount.tsx, AppDownloadPage.tsx…',
+      },
+      {
+        titre: 'Choix actif',
+        ou: 'Site',
+        texte: 'Dans les Paramètres, le lecteur et le calendrier, le choix en cours a un fond rouge pâle, bleu ou vert selon l’endroit.',
+        aujourdhui: (
+          <>
+            <Btn c="rgba(220,38,38,.15)">Auto</Btn>
+            <Btn c="rgba(2,132,199,.15)">Français</Btn>
+          </>
+        ),
+        but: <Btn>Auto</Btn>,
+        fichiers: 'pages/SettingsPage.tsx, pages/CalendarPage.tsx, HLSPlayerSettingsPanel.tsx, LiveTVPlayer.tsx…',
+      },
+      {
+        titre: 'Messages de panne',
+        ou: 'Site',
+        prepare: true,
+        texte: 'Une page vide ou en panne montre une carte grise, avec une icône rouge.',
+        but: 'Le message sans carte, avec une icône grise et « Réessayer ».',
+        fichiers: 'EmptyState.tsx, pages/Movies.tsx, TVShows.tsx, Anime.tsx',
       },
       {
         titre: 'Modes audio du lecteur',
@@ -357,6 +377,14 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ),
       },
       {
+        titre: 'Barre de l’appli mobile',
+        ou: 'Téléphone',
+        prepare: true,
+        texte: 'La barre du navigateur a deux fonds en trop : #111111 et #1a1a1a.',
+        but: 'Deux fonds seulement : #0a0a0a et #151515.',
+        fichiers: 'app/src/components/BrowserToolbar.tsx, screens/BrowserScreen.tsx',
+      },
+      {
         titre: 'Extension',
         ou: 'Navigateur',
         prepare: true,
@@ -365,11 +393,37 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         but: 'Les mêmes rouges et les mêmes noirs que le site.',
       },
       {
+        titre: 'Direct après une pause',
+        ou: 'Android TV, Apple TV, LG',
+        texte: 'Après une pause, la télé revient au direct. Le site reprend où l’on était.',
+        but: 'Reprendre où l’on était, avec un bouton « Revenir au direct » quand on est en retard.',
+      },
+      {
+        titre: 'Réglages du compte',
+        ou: 'Android TV, Apple TV, LG',
+        texte: 'Un réglage changé sur le site ne change pas sur la télé, langue comprise.',
+        but: 'La même valeur partout avec un compte. Ce qui dépend de la télé y reste : qualité maximale, son 5.1, DNS chiffré.',
+      },
+      {
         titre: 'Entre les télés',
         ou: 'Android TV, Apple TV, LG',
         prepare: true,
         texte: 'L’interrupteur de l’Apple TV, les couleurs et les lettres de profil, l’arrondi et le fond des panneaux ne sont pas les mêmes partout.',
         but: 'Les mêmes sur les trois télés.',
+      },
+      {
+        titre: 'Gérer les profils',
+        ou: 'Android TV, LG',
+        texte: 'Le bouton « Gérer les profils » a un crayon. Sur l’Apple TV, il n’en a pas.',
+        but: 'Un bouton sans icône sur les trois télés. Le crayon sur chaque profil à modifier reste.',
+        fichiers: 'app-tv/…/ui/profiles/ProfilePickerScreen.kt, app-webos/src/app/screens/profiles.tsx',
+      },
+      {
+        titre: 'Groupes d’avatars',
+        ou: 'Apple TV',
+        texte: 'Il faut appuyer sur OK pour changer de groupe d’avatars. Sur Android TV et LG, il suffit d’aller dessus.',
+        but: 'La même organisation sur les trois télés : aller sur un groupe le montre.',
+        fichiers: 'app-tvos/MovixTV/UI/Account/AvatarPicker.swift',
       },
       {
         titre: 'Fenêtre de question à la télé',
@@ -381,6 +435,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Message plein écran à la télé',
         ou: 'Apple TV',
+        prepare: true,
         texte: '« Contenu restreint », les erreurs et les pages vides sont au centre sur l’Apple TV, et à gauche sur Android TV et LG.',
         but: 'À gauche, à la même place sur les trois télés.',
         fichiers: 'app-tvos/MovixTV/UI/Browse/BrowseScreen.swift (MessageView)',
@@ -388,6 +443,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Espaces à la télé',
         ou: 'Android TV, Apple TV, LG',
+        prepare: true,
         texte: 'Entre deux lignes d’affiches, l’écart va de 32 à 76 px selon la page. Derrière une question, LG assombrit à 86 % et Android TV à 80 %.',
         but: 'Les mesures de la partie « Places », sur les trois télés.',
         fichiers: 'app-webos/src/app/ui/style.css, app-tv/…/ui/home/PosterGrid.kt',
@@ -433,6 +489,14 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         but: 'La suite démarre toute seule, avec un message en haut à gauche. Les mêmes phrases que les télés.',
       },
       {
+        titre: 'Bouton principal',
+        ou: 'Site',
+        prepare: true,
+        texte: 'Le site écrit « Commencer S1 É1 » ou « Continuer S2 É4 ». Une saga dit « Commencer par le premier film », puis « Continuer avec le film 2 ». Les télés écrivent « Regarder », puis « Reprendre ».',
+        but: '« Regarder », puis « Reprendre », partout.',
+        fichiers: 'pages/TVDetails.tsx, pages/CollectionDetails.tsx',
+      },
+      {
         titre: 'Alertes de sortie et profils',
         ou: 'Site',
         prepare: true,
@@ -451,7 +515,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Tu ou vous',
         ou: 'Site',
         prepare: true,
-        texte: 'Environ 670 textes disent « vous ». Les autres, et les télés, disent « tu ».',
+        texte: 'Environ 670 textes disent « vous ». Les autres disent « tu ». Les télés aussi, sauf « Vous regardez toujours ? ».',
         but: '« Tu » partout. Les nouveaux textes le font déjà.',
       },
       {
@@ -460,7 +524,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         prepare: true,
         texte: 'Aucun autre fichier ne les utilise.',
         but: 'Les retirer, après vérification.',
-        fichiers: 'WatchButton.tsx, ContentRow.tsx, GenreFilter.tsx, ui/Tabs.tsx',
+        fichiers: 'WatchButton.tsx, ContentRow.tsx, GenreFilter.tsx',
       },
     ],
   ],
@@ -469,42 +533,26 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
     'Écarts voulus',
     [
       {
-        titre: 'Présentation du site et des télés',
-        ou: 'Tous',
-        voulu: true,
-        texte:
-          'Le site se touche ou se clique, la télé se regarde de loin avec une télécommande : la place des éléments, les menus et les dessins peuvent changer. Les couleurs et les composants suivent toujours cette page.',
-        but: 'Mêmes règles, mêmes données et mêmes mots partout. Entre les trois télés, tout est pareil.',
-      },
-      {
         titre: 'Fonctions seulement sur le site',
         ou: 'Site',
         voulu: true,
         texte:
-          'Télécharger, partager, « J’aime », les alertes de sortie, les pages 4K, Suggestions et France TV, publier une liste, proposer et voter dans les demandes, le quiz de « Mon année » et les réglages avancés du lecteur.',
+          'Télécharger, partager, « J’aime », la liste des alertes de sortie, les pages 4K, Suggestions et France TV, publier une liste, proposer et voter dans les demandes, le quiz de « Mon année » et les réglages avancés du lecteur. Pourquoi : le projet les garde au site pour l’instant.',
         but: 'Leur absence à la télé n’est pas un oubli.',
       },
       {
         titre: 'Anciennes fiches',
         ou: 'Site',
         voulu: true,
-        texte: 'L’ancien dessin des fiches, à choisir dans les Paramètres, garde ses propres boutons, onglets et couleurs. C’est un choix du projet.',
+        texte: 'L’ancien dessin des fiches, à choisir dans les Paramètres, garde ses propres boutons, onglets et couleurs. Pourquoi : chacun peut garder l’ancien dessin, c’est un choix du projet.',
         but: 'Ne pas y toucher. Un nouvel écran ne reprend rien de ce dessin.',
         fichiers: 'legacy/MovieDetailsLegacy.tsx, legacy/TVDetailsLegacy.tsx',
-      },
-      {
-        titre: 'Boutons dorés',
-        ou: 'Site',
-        voulu: true,
-        texte: 'Les boutons du VIP et des dons sont dorés, pas rouges. C’est un choix du projet.',
-        but: 'Le doré seulement pour le VIP et les dons.',
-        fichiers: 'pages/VipPage.tsx, pages/VipDonatePage.tsx…',
       },
       {
         titre: 'Lecteur d’Apple',
         ou: 'Apple TV',
         voulu: true,
-        texte: 'C’est le lecteur d’Apple : barre de lecture, menus et boutons ont son dessin. Il apporte les gestes de la télécommande, la vitesse et le choix du son.',
+        texte: 'C’est le lecteur d’Apple : barre de lecture, menus et boutons ont son dessin. Pourquoi : il apporte les gestes de la télécommande, la vitesse et le choix du son.',
         but: 'Garder celui d’Apple. Ce que Movix ajoute par-dessus, comme la carte de l’épisode suivant ou les messages, suit nos règles.',
         fichiers: 'app-tvos/MovixTV/UI/Player/PlayerScreen.swift, PlayerMenus.swift, UI/Live/LivePlayerScreen.swift',
       },
@@ -512,15 +560,15 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Recherche et clavier',
         ou: 'Apple TV',
         voulu: true,
-        texte: 'Le clavier et le champ de recherche sont ceux d’Apple, pour la dictée et la saisie depuis un iPhone.',
-        but: 'Garder ceux d’Apple. Les résultats et le reste de la page suivent nos règles.',
+        texte: 'Le clavier et le champ de recherche sont ceux d’Apple. Pourquoi : on peut dicter, ou écrire depuis un iPhone.',
+        but: 'Garder ceux d’Apple, seulement pour la recherche. Les résultats et le reste de la page suivent nos règles.',
         fichiers: 'app-tvos/MovixTV/UI/Search/SystemSearch.swift',
       },
       {
         titre: 'Écrire un message',
         ou: 'Apple TV',
         voulu: true,
-        texte: 'Dans une WatchParty, le message s’écrit dans la fenêtre d’Apple, car le clavier s’ouvre par-dessus la vidéo qui continue.',
+        texte: 'Dans une WatchParty, le message s’écrit dans la fenêtre d’Apple. Pourquoi : le clavier s’ouvre par-dessus la vidéo qui continue.',
         but: 'Seulement pour écrire dans le lecteur. Toute autre question utilise la boîte de Movix.',
         fichiers: 'app-tvos/MovixTV/UI/Party/PartyMenu.swift',
       },
@@ -528,7 +576,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Appui long sur une carte',
         ou: 'Apple TV',
         voulu: true,
-        texte: 'Le menu qui s’ouvre est celui du système.',
+        texte: 'Le menu qui s’ouvre est celui du système. Pourquoi : c’est le menu habituel de toutes les applis de l’Apple TV.',
         but: 'Garder celui d’Apple.',
         fichiers: 'app-tvos/MovixTV/UI/Components/CardMenu.swift',
       },
@@ -536,51 +584,29 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Icônes',
         ou: 'Apple TV',
         voulu: true,
-        texte: 'Les icônes sont celles du système, dessinées par Apple.',
+        texte: 'Les icônes sont celles du système, dessinées par Apple. Pourquoi : ce sont celles que l’on voit partout sur l’Apple TV.',
         but: 'Même sens et même place que sur les autres télés, avec le dessin d’Apple.',
-      },
-      {
-        titre: 'Gérer les profils',
-        ou: 'Apple TV',
-        voulu: true,
-        texte: 'Les boutons sont écrits, sans icône. Android TV et LG montrent un crayon sur chaque profil. C’est un choix du projet.',
-        but: 'Des boutons sans icône sur l’Apple TV, le crayon ailleurs.',
-      },
-      {
-        titre: 'Mise à jour',
-        ou: 'LG',
-        voulu: true,
-        texte: 'LG n’a pas d’onglet « Mise à jour ». L’appli ne sait pas se mettre à jour seule.',
-        but: 'Ne pas montrer un onglet qui ne sert à rien.',
       },
       {
         titre: 'Image de fond d’une personne',
         ou: 'Android TV',
         voulu: true,
-        texte: 'Sur un appareil Android TV à peu de mémoire, la page d’une personne n’a pas d’image de fond.',
+        texte: 'Sur un appareil Android TV à peu de mémoire, la page d’une personne n’a pas d’image de fond. Pourquoi : une grande image de plus pourrait ralentir l’appareil.',
         but: 'Seulement là où la mémoire manque.',
       },
       {
         titre: 'Son 5.1',
         ou: 'Android TV',
         voulu: true,
-        texte: 'Le son Dolby Digital 5.1 est proposé seulement sur Android TV.',
+        texte: 'Le son Dolby Digital 5.1 est proposé seulement sur Android TV. Pourquoi : certaines télés Android ne donnent que de la stéréo à une barre de son sans ce réglage.',
         but: 'Ne pas l’afficher là où il n’existe pas.',
-      },
-      {
-        titre: 'Bouton principal',
-        ou: 'Tous',
-        voulu: true,
-        texte:
-          'La télé écrit « Regarder » et lance la lecture. Le site peut dire « Commencer S1 É1 », et une saga y ouvre la fiche.',
-        but: '« Reprendre » est le même partout.',
       },
       {
         titre: 'Fin de vidéo',
         ou: 'Tous',
         voulu: true,
         texte:
-          'Sans suite, la télé ferme le lecteur. Le site propose un film. L’écran « Vous regardez toujours ? » garde l’image de l’épisode, sans boîte. C’est un choix du projet.',
+          'Sans suite, la télé ferme le lecteur. Le site propose un film. L’écran « Tu regardes toujours ? » garde l’image de l’épisode, sans boîte. Pourquoi : c’est un choix du projet.',
         but: '« Continuer » est choisi d’office sur cet écran.',
       },
       {
@@ -588,7 +614,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Tous',
         voulu: true,
         texte:
-          'La télé montre seulement les chaînes qu’elle peut lire : certaines s’ouvrent dans une page web. Reprendre y ramène au direct ; sur le site, un bouton le propose. L’avertissement et l’encart VIP restent sur le site.',
+          'La télé montre seulement les chaînes qu’elle peut lire : certaines s’ouvrent dans une page web. Pourquoi : l’appli de la télé ne sait pas lire ces pages. L’avertissement et l’encart VIP restent sur le site.',
         but: 'Ne pas montrer une chaîne qui ne marchera pas.',
       },
       {
@@ -596,15 +622,15 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Tous',
         voulu: true,
         texte:
-          'La télé a une seule page, un code QR pour inviter et cherche sa propre source du même titre, car beaucoup de vidéos sont liées à un appareil. Le site garde l’étape du pseudo, l’aide et le partage du lien.',
-        but: 'Mêmes règles de lecture. « Rejoindre » apparaît à partir d’une seconde d’écart.',
+          'La télé a une seule page pour entrer dans un salon et un code QR pour inviter. Elle cherche sa propre source du même titre. Pourquoi : beaucoup de vidéos ne marchent que sur l’appareil qui les a demandées, et un lien se partage mal à la télécommande. Le site garde l’étape du pseudo, l’aide et le partage du lien.',
+        but: 'Mêmes règles de lecture. « Rejoindre » apparaît à partir d’une seconde d’écart après un saut ou une pause pour soi. Si la vidéo prend du retard seule, en mode Fluide, à partir de 5 secondes.',
       },
       {
         titre: 'Code parental',
         ou: 'Tous',
         voulu: true,
         texte:
-          'Quatre cases sur le site, un pavé à la télé. Sans compte, la limite existe seulement sur les télés, car elles servent à toute la famille.',
+          'Quatre cases sur le site, un pavé à la télé. Pourquoi : la télécommande n’a pas toujours de chiffres. Sans compte, la limite existe seulement sur les télés. Pourquoi : elles servent à toute la famille.',
         but: 'Même limite et mêmes mots.',
       },
       {
@@ -612,7 +638,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Tous',
         voulu: true,
         texte:
-          'Le site a bien plus de réglages, avec une recherche. Ils suivent le profil sur le site, et restent sur la télé à la télé, car elle est partagée. La langue aussi. La télé peut demander « Qui regarde ? » à chaque lancement ; le site garde le dernier profil.',
+          'Le site a bien plus de réglages, avec une recherche. Pourquoi : une télécommande se prête mal aux longues listes. La télé peut demander « Qui regarde ? » à chaque lancement ; le site garde le dernier profil.',
         but: 'La télé garde les réglages utiles, plus ceux de son menu de gauche.',
       },
       {
@@ -620,23 +646,23 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Apple TV',
         voulu: true,
         texte:
-          'La rangée de l’écran d’accueil, la veille, l’avatar par appui long, l’interrupteur du DNS chiffré et la mise à jour par code QR viennent du système d’Apple ou de ses limites.',
-        but: 'Les autres télés font sans, ou le font seules.',
+          'La rangée Movix sur l’écran d’accueil et l’écran de veille. Pourquoi : le système d’Apple s’en occupe. Le DNS chiffré peut aussi être coupé. Pourquoi : c’est un réglage propre à l’Apple TV.',
+        but: 'Les autres télés font sans, ou le font seules. La mise à jour par code QR est la même sur LG.',
       },
       {
         titre: 'Appli mobile',
         ou: 'Téléphone',
         voulu: true,
         texte:
-          'L’appli montre le site. Elle ajoute ses propres réglages de navigateur et sa mise à jour.',
-        but: 'Deux fonds seulement : #0a0a0a et #151515.',
+          'L’appli montre le site. Elle ajoute ses propres réglages de navigateur et sa mise à jour. Pourquoi : une page web ne peut pas régler ni mettre à jour l’appli.',
+        but: 'Tout le reste est le site.',
       },
       {
         titre: 'Décor de saison',
         ou: 'Site',
         voulu: true,
         texte:
-          'Noël et Halloween changent le décor du site seulement.',
+          'Noël et Halloween changent le décor du site seulement. Pourquoi : c’est un décor, il ne change aucune règle.',
         but: 'Les règles valent hors décor.',
       },
     ],
@@ -653,7 +679,7 @@ export const Groupe = ({ id, nom, liste }: { id: string; nom: string; liste: Inc
     <H id={id} t={nom} />
     <ul className="mt-2 divide-y divide-white/10">
       {liste.map((g) => (
-        <li key={g.titre} className="py-8">
+        <li key={g.titre} data-fiche className="py-8">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h3 className="text-lg font-semibold">{g.titre}</h3>
             <span className="text-sm text-white/55">{g.ou}</span>
@@ -663,15 +689,15 @@ export const Groupe = ({ id, nom, liste }: { id: string; nom: string; liste: Inc
               {g.voulu ? 'Voulu' : g.corrige ? 'Corrigé' : g.prepare ? 'En préparation' : 'À corriger'}
             </span>
           </div>
-          <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-white/70">{g.texte}</p>
+          <div className="mt-2 max-w-2xl">
+            <Phrases>{g.texte}</Phrases>
+          </div>
           <div className={`mt-4 grid gap-4 ${g.aujourdhui ? 'md:grid-cols-2' : ''}`}>
             {g.aujourdhui && <Side n="Aujourd’hui">{g.aujourdhui}</Side>}
             <Side n={g.voulu ? 'La règle' : 'Le but'}>{g.but}</Side>
           </div>
           {g.fichiers && (
-            <p className="mt-3">
-              <Path p={g.fichiers} />
-            </p>
+            <Code p={g.fichiers} />
           )}
         </li>
       ))}

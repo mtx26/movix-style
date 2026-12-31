@@ -1,4 +1,6 @@
 // @ts-nocheck
+import { formatRating } from '@/components/sagas/sagaFormat';
+import i18n from '@/i18n';
 import { useLightMode } from '@/context/LightModeContext';
 import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import useEmblaCarousel, {
@@ -20,9 +22,8 @@ import { useImageQuality } from '@/hooks/useImageQuality';
 import { getTmdbImageProps } from '@/utils/tmdbImages';
 import { useEmblaScrollSuppress } from '../hooks/useEmblaScrollSuppress';
 import { useAgeRestrictedContent } from '../hooks/useAgeRestrictedContent';
+import { posterFallback } from '../utils/posterFallback';
 import './EmblaCarousel.css';
-
-const POSTER_FALLBACK = `data:image/svg+xml,${encodeURIComponent('<svg width="500" height="750" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#111"/><text x="50%" y="50%" fill="#444" font-size="36" font-family="sans-serif" text-anchor="middle" dy=".3em">MOVIX</text></svg>')}`;
 
 // Stable frozen constant for non-history carousel items — prevents fresh object
 // identity inside limitedItems.map() from defeating CarouselCard memo. — perf
@@ -71,9 +72,13 @@ interface ContinueWatching {
 
 interface EmblaCarouselProps {
   title: string | React.ReactNode;
+  /** Style du titre : celui des rangées, sauf dans une fiche (`DETAILS_CAROUSEL_TITLE`). */
+  titleClassName?: string;
   items: Media[] | ContinueWatching[];
   mediaType: string;
   isHistory?: boolean;
+  /** Titres déjà filtrés par la limite d'âge. */
+  ageChecked?: boolean;
   onRemoveItem?: (itemId: number, mediaType: string) => void;
   onRemoveAll?: () => void;
   showRanking?: boolean;
@@ -252,7 +257,7 @@ export const CarouselCard = React.memo<{
   // était en `language=fr-FR`).
   const posterSrc = preview?.posterSrc ?? posterUrl ?? (item.poster_path
     ? `https://image.tmdb.org/t/p/w342${item.poster_path}`
-    : POSTER_FALLBACK);
+    : posterFallback(title));
   const { loadedSource, onSourceLoad } = useMediaImageSource(posterSrc);
   const cataloguePalette = useMediaColor('cards', preview ? null : posterSrc, !preview && renderContent, isInViewport || hasFocus, loadedSource);
   const palette = preview ? preview.palette : cataloguePalette;
@@ -337,14 +342,14 @@ export const CarouselCard = React.memo<{
       >
         {renderContent && <>
         {/* Type badge */}
-        {!preview?.customImage && <span data-card-type-badge className="absolute top-2 left-2 z-10 px-2 py-1 rounded-lg bg-black/75 text-[10px] font-semibold uppercase tracking-wider text-white/80">
+        {!preview?.customImage && <span data-card-type-badge className="absolute top-2 left-2 z-10 px-2 py-1 rounded-full bg-black/75 text-[10px] font-semibold uppercase tracking-wider text-white/80">
           {typeLabel}
         </span>}
 
         {/* Episode badge for history TV items */}
         {isHistory && 'currentEpisode' in item && item.currentEpisode && item.media_type === 'tv' && (
-          <span data-card-episode-badge className="absolute top-9 left-2 z-10 px-2 py-1 rounded-lg bg-red-600 text-[10px] font-semibold tracking-wider text-white">
-            S{item.currentEpisode.season}:E{item.currentEpisode.episode}
+          <span data-card-episode-badge className="absolute top-9 left-2 z-10 px-2 py-1 rounded-full bg-red-600 text-[10px] font-semibold tracking-wider text-white">
+            {t('watch.seasonEpisodeShort', { season: item.currentEpisode.season, episode: item.currentEpisode.episode })}
           </span>
         )}
 
@@ -359,9 +364,9 @@ export const CarouselCard = React.memo<{
               e.stopPropagation();
               onRemoveItem(item.id, item.media_type);
             }}
-            title={t('common.deleteAll')}
-            aria-label={t('common.deleteAll')}
-            className="absolute top-2 right-2 z-20 p-2 rounded-full bg-red-600/95 hover:bg-red-600 active:scale-[0.85] text-white transition-[colors,transform] duration-150"
+            title={t('home.removeFromHistory')}
+            aria-label={t('home.removeFromHistory')}
+            className="absolute top-2 right-2 z-20 p-2 rounded-full bg-red-600 hover:bg-red-600 active:scale-[0.85] text-white transition-[colors,transform] duration-150"
           >
             <Trash className="w-3.5 h-3.5" />
           </button>
@@ -404,7 +409,7 @@ export const CarouselCard = React.memo<{
             {...posterImage}
             alt={title || t('common.poster')}
             className="rounded-xl w-full h-full"
-            placeholder={POSTER_FALLBACK}
+            placeholder={posterFallback(title)}
             priority={priority}
             customImage={preview?.customImage}
             requireImageCors={preview?.requireImageCors}
@@ -451,7 +456,7 @@ export const CarouselCard = React.memo<{
               <div data-card-rating className="flex items-center gap-1">
                 <Star className="w-3 h-3 text-yellow-400" />
                 <span className="text-xs text-white/80">
-                  {item.vote_average.toFixed(1)}
+                  {formatRating(item.vote_average, i18n.language)}
                 </span>
               </div>
             ) : null}
@@ -509,9 +514,11 @@ CarouselCard.displayName = 'CarouselCard';
 
 const EmblaCarousel: React.FC<EmblaCarouselProps> = ({
   title,
+  titleClassName = 'section-title',
   items,
   mediaType: _mediaType,
   isHistory = false,
+  ageChecked = false,
   onRemoveItem,
   onRemoveAll,
   showRanking = false,
@@ -544,7 +551,8 @@ const EmblaCarousel: React.FC<EmblaCarouselProps> = ({
   });
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
-  const { items: allowedItems } = useAgeRestrictedContent<Media | ContinueWatching>(items);
+  const checked = useAgeRestrictedContent<Media | ContinueWatching>(ageChecked ? null : items);
+  const allowedItems: Array<Media | ContinueWatching> = ageChecked ? items : checked.items;
 
   // Retain only membership IDs, not a full copy of every watchlist per row.
   const starredItems = useMemo(() => {
@@ -778,7 +786,7 @@ const EmblaCarousel: React.FC<EmblaCarouselProps> = ({
     <div className="mb-4 content-row-container -mx-3 md:-mx-4 group/carousel" style={{ position: 'relative' }}>
         <div className="flex justify-between items-center mb-2 px-4 md:px-6 relative">
           <div className={`flex items-center gap-3 ${headerExtra ? 'flex-wrap gap-y-2' : ''}`}>
-            <h2 className="section-title">{title}</h2>
+            <h2 className={titleClassName}>{title}</h2>
             {onViewAll && (
               <button
                 onClick={onViewAll}
@@ -793,7 +801,7 @@ const EmblaCarousel: React.FC<EmblaCarouselProps> = ({
           {isHistory && onRemoveAll && limitedItems.length > 0 && (
             <button
               onClick={onRemoveAll}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-red-700/80 hover:bg-red-700 text-white text-xs font-medium rounded-full transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded-full transition-colors"
               aria-label="Supprimer tout"
             >
               <Trash2 className="w-3.5 h-3.5" />

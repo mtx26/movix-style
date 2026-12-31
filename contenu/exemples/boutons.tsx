@@ -4,14 +4,14 @@ import { Button } from '@/components/ui/button';
 import { LiquidButton } from '@/components/ui/liquid-button';
 import DetailsButton from '@/components/details/DetailsButton';
 import DetailsActionButton, { DetailsActionRow, DetailsBarIconButton } from '@/components/details/DetailsActionButton';
-import { H, Spec, Grid, Row } from '../../page/morceaux';
+import { H, Spec, Grid, Row, Note } from '../../page/morceaux';
 
 const V = [
   ['default', 'Principal', 'bg-red-700'],
   ['secondary', 'Secondaire', 'bg-white/20'],
   ['outline', 'Contour', 'bg-white/10'],
   ['ghost', 'Discret', 'bg-white/10 text-white'],
-  ['destructive', 'Danger', 'bg-red-600/30'],
+  ['destructive', 'Supprimer', 'bg-red-700'],
   ['link', 'Lien', 'underline'],
 ] as const;
 export const Buttons = () => {
@@ -20,7 +20,7 @@ export const Buttons = () => {
   return (
     <>
       <H id="boutons" t="Boutons">
-        Le bouton commun sert partout. Les autres ne servent qu’à l’endroit écrit à côté de leur nom.
+        Le bouton commun sert partout. Les autres ne servent qu’à l’endroit écrit sous leur nom.
       </H>
       <Grid>
         <Spec
@@ -130,9 +130,7 @@ export const Buttons = () => {
             <LiquidButton tone="gold">Devenir VIP</LiquidButton>
             <LiquidButton tone="light">Activer les notifications</LiquidButton>
           </div>
-          <p className="mt-4 text-sm text-white/60">
-            Se remplit au survol. Idée d’Animate UI, licence à respecter (voir l’en-tête du fichier).
-          </p>
+          <Note>Se remplit au survol. Idée d’Animate UI, licence à respecter (voir l’en-tête du fichier).</Note>
         </Spec>
         <Spec
           t="« Voir tous » d’une rangée"

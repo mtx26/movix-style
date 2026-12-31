@@ -2,7 +2,7 @@ import { Flame, Film } from 'lucide-react';
 import EmblaCarousel from '@/components/EmblaCarousel';
 import CarouselTitle from '@/components/CarouselTitle';
 import { SearchGridCard, SearchListCard } from '@/components/SearchCard';
-import { noop, H, Spec, Grid, ITEMS } from '../../page/morceaux';
+import { noop, H, Spec, Grid, ITEMS, Note } from '../../page/morceaux';
 
 export const Cards = () => (
   <>
@@ -13,7 +13,11 @@ export const Cards = () => (
       <Spec
         wide
         t="Rangée d’affiches"
-        use="24 usages dans 14 fichiers"
+        tech="24 usages dans 14 fichiers"
+        regles={[
+          ['Marge', '20 px au téléphone, 40 px à partir de 768 px. Le titre est aligné sur la première carte.'],
+          ['Au téléphone', 'Les cartes continuent jusqu’au bord droit de l’écran, pour montrer qu’il y en a d’autres.'],
+        ]}
         p="src/components/EmblaCarousel.tsx"
         code={'<EmblaCarousel title="Tendances" items={films} mediaType="movie" onViewAll={ouvrir} />'}
       >
@@ -25,17 +29,14 @@ export const Cards = () => (
             onViewAll={noop}
           />
         </div>
-        <p className="text-sm text-white/60">
-          Affiche 2:3, 192 px de large (144 px sur téléphone), 16 px entre deux cartes, arrondi 12 px. Au survol : 105 %, voile noir, titre,
-          note, année et résumé. Flèches de 48 × 128 px au survol, dès 768 px.
-        </p>
+        <Note>Affiche 2:3, 192 px de large (144 px sur téléphone), 16 px entre deux cartes. Au survol : voile noir, titre, note, année et résumé. Flèches de 48 × 128 px au survol, dès 768 px.</Note>
       </Spec>
       <Spec wide t="Classement" p="src/components/EmblaCarousel.tsx (showRanking), EmblaCarousel.css">
         <div className="overflow-hidden px-3 py-3 md:px-4">
           <EmblaCarousel title="Top 10" items={[...ITEMS].reverse()} mediaType="movie" showRanking />
         </div>
       </Spec>
-      <Spec wide t="Reprendre la lecture" p="src/components/EmblaCarousel.tsx (isHistory)">
+      <Spec wide t="Reprendre" p="src/components/EmblaCarousel.tsx (isHistory)">
         <div className="overflow-hidden px-3 py-3 md:px-4">
           <EmblaCarousel
             title="Reprendre"

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import ReusableModal from '@/components/ui/reusable-modal';
@@ -11,34 +10,21 @@ export const Windows = () => {
   const close = () => sd('');
   return (
     <>
-      <H id="fenetres" t="Fenêtres et messages" />
+      <H id="fenetres" t="Fenêtres et bulles" />
       <Grid>
-        <Spec t="Fenêtre et question" use="Question : quand il faut confirmer" p="src/components/ui/reusable-modal.tsx, confirm-dialog.tsx">
+        <Spec
+          regles={[
+            ['Fermer une fenêtre', 'Croix, clic à côté et touche Échap. Échap ferme seulement celle du dessus.'],
+            ['Place', 'Au centre. Titre à gauche, croix en haut à droite, 24 px autour du contenu. Trait white/10.'],
+            ['Boutons d’une question', 'En bas à droite, 8 px entre eux. L’action est la dernière, « Annuler » juste avant.'],
+          ]}
+          t="Fenêtre et question" use="Question : quand il faut confirmer" p="src/components/ui/reusable-modal.tsx, confirm-dialog.tsx">
           <Row>
             <Button variant="secondary" onClick={() => sd('m')}>
               Fenêtre
             </Button>
             <Button variant="destructive" onClick={() => sd('c')}>
               Question
-            </Button>
-          </Row>
-          <p className="text-sm text-white/60">Fond gray-900, trait white/10, arrondi 16 px. La touche Échap ferme la fenêtre.</p>
-        </Spec>
-        <Spec
-          t="Message bref"
-          use="sonner, 52 fichiers"
-          p="src/components/ui/sonner.tsx, src/App.tsx (en bas à droite)"
-          code="toast.success('Ajouté à la liste')"
-        >
-          <Row>
-            <Button variant="outline" onClick={() => toast.success('Ajouté à la liste')}>
-              Réussi
-            </Button>
-            <Button variant="outline" onClick={() => toast.error('La liste n’a pas pu être enregistrée')}>
-              Erreur
-            </Button>
-            <Button variant="outline" onClick={() => toast('Lien copié')}>
-              Neutre
             </Button>
           </Row>
         </Spec>

@@ -5,6 +5,7 @@
 @font-face { font-family: 'Instrument télé'; font-weight: 500; src: url('../../polices/InstrumentSans-Medium.ttf'); }
 @font-face { font-family: 'Instrument télé'; font-weight: 600; src: url('../../polices/InstrumentSans-SemiBold.ttf'); }
 
+.tv + div { margin-top: 56px; }
 .tv { --ink: #0a0a0a; --panel: #151515; --line: #2a2a2a; --text: #f4f4f0; --muted: #a1a1a1; --dim: #6b6b6b; --red: #dc2626; --chip: rgba(255, 255, 255, .12);
   zoom: .5; margin: -32px; padding: 48px; border-radius: 22px; background: var(--ink); color: var(--text); font: 600 27px/34px 'Instrument télé', sans-serif; }
 /* Le cadre de la page passe de 16 à 24 px. */
@@ -118,7 +119,7 @@
 .tv-salon { width: 500px; max-width: 100%; padding: 26px 28px; border-radius: 14px; background: var(--panel); }
 .tv-invitation { width: 440px; max-width: 100%; margin: 0 auto; padding: 36px; border-radius: 36px; background: rgba(10, 10, 10, .88); text-align: center; }
 .tv-qr { display: flex; align-items: center; justify-content: center; width: 300px; height: 300px; margin: 24px auto; border-radius: 24px; background: var(--text); color: var(--ink); }
-.tv-code { margin-bottom: 14px; font: 800 60px/68px 'Bricolage télé', sans-serif; letter-spacing: .08em; }
+.tv-code-salon { margin-bottom: 14px; font: 800 60px/68px 'Bricolage télé', sans-serif; letter-spacing: .08em; }
 
 .tv-pastille { padding: 4px 14px; border-radius: 40px; background: #dc2626; color: #fff; font-size: 22px; line-height: 28px; }
 .tv-tout { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 184px; height: 276px; border: 2px solid var(--line); border-radius: 14px; background: var(--panel); font-size: 24px; }

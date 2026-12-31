@@ -47,7 +47,9 @@ npm run reprendre  # reprend tout de suite les composants de Movix
 
 ## Lien avec le code de Movix
 
-`npm run reprendre` cherche les composants utilisés par la page et les copie depuis Movix, avec les corrections de style de la [PR 82](https://github.com/movixstream/MovixOpenSource/pull/82) tant qu'elle n'est pas fusionnée. Si le résultat ne se construit plus, l'ancienne page reste en ligne.
+La page montre Movix tel qu'il doit être, avec les corrections de style déjà proposées, même si elles ne sont pas encore dans Movix. L'onglet « Écarts » dit où en est chaque correction.
+
+`npm run reprendre` cherche les composants utilisés par la page et les copie depuis la branche écrite dans `SOURCE`, en haut de `scripts/reprendre-movix.mjs`. C'est le seul réglage à changer. Quand les corrections seront dans Movix : `movixstream/MovixOpenSource`, branche `main`. Si le résultat ne se construit plus, l'ancienne page reste en ligne.
 
 Les règles, les nombres d'usages, les incohérences et les captures ne changent pas tout seuls.
 

@@ -1,6 +1,6 @@
 import { Flame } from 'lucide-react';
 import CarouselTitle from '@/components/CarouselTitle';
-import { H, Spec, Grid } from '../page/morceaux';
+import { H, Spec, Grid, Note } from '../page/morceaux';
 
 const TITLE_CSS = '<h2 className="section-title">Tendances du jour</h2>';
 export const TextS = () => (
@@ -13,7 +13,7 @@ export const TextS = () => (
         <h2 className="section-title">
           <CarouselTitle icon={Flame} iconClass="text-red-500" label="Tendances du jour" />
         </h2>
-        <p className="mt-4 text-sm text-white/60">24 px gras, capitales, dégradé blanc, trait rouge de 40 px qui s’étire au survol.</p>
+        <Note>24 px gras, capitales, dégradé blanc, trait rouge de 40 px qui s’étire au survol.</Note>
       </Spec>
       <Spec
         t="Titre de fiche"
@@ -21,7 +21,7 @@ export const TextS = () => (
         code="text-xl font-bold leading-[1.2] tracking-[-0.01em] text-white md:text-2xl 2xl:text-[28px]"
       >
         <p className="text-xl font-bold leading-[1.2] tracking-[-0.01em] text-white md:text-2xl 2xl:text-[28px]">Distribution</p>
-        <p className="mt-4 text-sm text-white/60">20 px sur téléphone, 24 px dès 768 px, 28 px dès 1 536 px.</p>
+        <Note>20 px sur téléphone, 24 px dès 768 px, 28 px dès 1 536 px.</Note>
       </Spec>
       <Spec wide t="Échelle" p="Classes Tailwind, comptées dans src/**/*.tsx et *.ts">
         <ul className="divide-y divide-white/10">

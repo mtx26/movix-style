@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Tv } from 'lucide-react';
 import HLSSeekBar from '@/components/HLSSeekBar';
 import PlayPauseIcon from '@/components/PlayPauseIcon';
-import { noop, H, Spec, Grid, Row, Pic } from '../../page/morceaux';
+import { noop, H, Spec, Grid, Row, Pic, Note } from '../../page/morceaux';
 
 export const Player = () => {
   const [p, sp] = useState(false);
@@ -28,9 +28,7 @@ export const Player = () => {
               onScrubCancel={noop}
             />
           </div>
-          <p className="mt-2 text-sm text-white/60">
-            Rouge : lu. Gris : chargé. La courbe des moments les plus vus sort au survol. 12 px de haut, 6 px sur téléphone.
-          </p>
+          <Note>Rouge : lu. Gris : chargé. La courbe des moments les plus vus sort au survol. 12 px de haut, 6 px sur téléphone.</Note>
         </Spec>
         <Spec t="Boutons du lecteur" p="src/components/PlayPauseIcon.tsx, src/index.css (.player-touch-tiles)">
           <Row label="Ordinateur : icônes blanches de 24 px">

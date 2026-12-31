@@ -3,8 +3,9 @@
 export const NUANCES = {
   black: '#000000',
   'gray-700': '#3f3f43',
-  'gray-800': '#1f1f22',
-  'gray-900': '#141416',
+  'gray-800': '#1f1f1f',
+  // fond d'une affiche pas encore chargée
+  'gray-900': '#1a1a1a',
   'gray-950': '#0a0a0a',
   'red-50': '#fef2f2',
   'red-100': '#fee2e2',

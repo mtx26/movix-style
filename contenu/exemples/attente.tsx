@@ -1,14 +1,79 @@
-import { Loader2, SearchX } from 'lucide-react';
+import { SearchX, WifiOff } from 'lucide-react';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { OuiNon } from '../ouinon';
 import { Skeleton } from '@/components/ui/Skeleton';
 import MediaCardSkeleton from '@/components/skeletons/MediaCardSkeleton';
 import { EmptyState, Spinner } from '@/components/profile/ui';
-import { noop, H, Spec, Grid } from '../../page/morceaux';
+import { noop, H, Spec, Grid, Row, Phrases, Note } from '../../page/morceaux';
 
 export const Waiting = () => (
   <>
-    <H id="attente" t="Attente, vide, erreur" />
+    <H id="attente" t="Messages et attente" />
+    <div data-fiche className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_260px]">
+      <div>
+        <h3 className="mb-2 text-base font-semibold">Message</h3>
+        <Phrases>
+          Panne, page vide ou question : icône grise dans un rond gris, jamais rouge. Dans une page, il est posé sur le fond, sans carte. Dans une notification, seule l’icône a une couleur : vert pour réussi, rouge pour une erreur.
+        </Phrases>
+      </div>
+      <OuiNon
+        oui={
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-gray-300">
+            <WifiOff className="h-6 w-6" />
+          </span>
+        }
+        non={
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-red-600/15 text-red-400">
+            <WifiOff className="h-6 w-6" />
+          </span>
+        }
+      />
+    </div>
     <Grid>
-      <Spec t="Carte en chargement" use="Skeleton, 24 fichiers" p="src/components/skeletons/MediaCardSkeleton.tsx, ui/Skeleton.tsx">
+      <Spec wide regles={[['Message plein écran', 'Au centre, avec une icône : un cadenas pour « Contenu restreint ».']]} t="Erreur" p="src/components/profile/ui.tsx (EmptyState)">
+        <div>
+          <EmptyState
+            icon={<WifiOff />}
+            title="Chaînes injoignables"
+            description="Vérifie ta connexion, puis réessaie."
+            action={{ label: 'Réessayer', onClick: noop }}
+          />
+        </div>
+      </Spec>
+      <Spec wide t="Rien à montrer" p="src/components/profile/ui.tsx (EmptyState)">
+        <div>
+          <EmptyState
+            icon={<SearchX />}
+            title="Aucun titre ici"
+            description="Les films ajoutés à la liste apparaîtront ici."
+            action={{ label: 'Parcourir les films', onClick: noop }}
+          />
+        </div>
+      </Spec>
+        <Spec
+          t="Message bref"
+          tech="sonner, 52 fichiers"
+          regles={[['Place', 'En bas à droite.']]}
+          p="src/components/ui/sonner.tsx, src/App.tsx (en bas à droite)"
+          code="toast.success('Lien copié')"
+        >
+          <Row>
+            <Button variant="outline" onClick={() => toast.success('Lien copié')}>
+              Réussi
+            </Button>
+            <Button variant="outline" onClick={() => toast.error('La liste n’a pas pu être enregistrée')}>
+              Erreur
+            </Button>
+            <Button variant="outline" onClick={() => toast.info('Nouvelle version disponible')}>
+              Neutre
+            </Button>
+          </Row>
+        </Spec>
+      <Spec t="Attente en rond" p="src/components/profile/ui.tsx (Spinner), Loader2 de lucide-react (100 usages)">
+        <Spinner label="Chargement…" />
+      </Spec>
+      <Spec t="Carte en chargement" tech="Skeleton, 24 fichiers" p="src/components/skeletons/MediaCardSkeleton.tsx, ui/Skeleton.tsx">
         <div className="grid grid-cols-3 gap-4">
           <MediaCardSkeleton />
           <MediaCardSkeleton />
@@ -18,21 +83,7 @@ export const Waiting = () => (
           <Skeleton variant="text" height={16} width="70%" />
           <Skeleton variant="text" height={16} width="45%" />
         </div>
-        <p className="mt-3 text-sm text-white/60">Base #1a1a1a, reflet #2a2a2a.</p>
-      </Spec>
-      <Spec t="Attente en rond" p="src/components/profile/ui.tsx (Spinner), Loader2 de lucide-react (100 usages)">
-        <Spinner label="Chargement…" />
-      </Spec>
-      <Spec wide t="Rien à montrer" p="src/components/profile/ui.tsx (EmptyState)">
-        <EmptyState
-          icon={<SearchX />}
-          title="Aucun titre ici"
-          description="Les films ajoutés à la liste apparaîtront ici."
-          action={{ label: 'Parcourir les films', onClick: noop }}
-        />
-      </Spec>
-      <Spec t="Erreur" p="src/components/Settings/SkipSegmentsPanel.tsx" code="text-red-400 bg-red-500/10">
-        <p className="rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-400">Le chargement a échoué.</p>
+        <Note>Base #1a1a1a, reflet #2a2a2a. Une affiche pas encore chargée prend la base.</Note>
       </Spec>
     </Grid>
   </>
