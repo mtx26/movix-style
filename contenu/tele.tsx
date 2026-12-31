@@ -22,6 +22,11 @@ export const Devices = () => (
       <li>Paramètres : onglets arrondis avec un repère rouge pour la page ouverte, interrupteur pour oui ou non, boutons sans icône.</li>
       <li>Question : une boîte au centre, celle de Movix et pas celle du système. La réponse sans risque est choisie d’office.</li>
       <li>Menu de gauche : WatchParty a son icône, sous « TV en direct » (en préparation).</li>
+      <li>
+        Une page s’ouvre sur sa première carte, avec le titre de la page visible en entier, pas sur le champ de recherche ni sur le bouton du haut.
+        Une carte CinéGraph s’ouvre sur « Voir la fiche » (en préparation sur Android TV et LG).
+      </li>
+      <li>Une page de recherche a son champ en haut. Une fiche ou une carte CinéGraph a son image de fond dans le coin droit.</li>
       <li>Un profil sans image montre une seule lettre, sur la même couleur partout.</li>
       <li>Écran dessiné en 1920 × 1080. Cartes : arrondi 14 px.</li>
       <li>L’utilisateur peut choisir une autre couleur que le rouge dans les paramètres.</li>

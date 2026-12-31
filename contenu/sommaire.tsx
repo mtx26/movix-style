@@ -21,6 +21,7 @@ type Partie = { id: string; nom: string; Contenu: ComponentType };
 type Onglet = { id: string; nom: string; titre: string; intro: string; parties: Partie[] };
 
 const toutes = INCOHERENCES.flatMap(([, , liste]) => liste);
+const preparees = toutes.filter((i) => i.prepare && !i.corrige).length;
 const corrigees = toutes.filter((i) => i.corrige).length;
 
 // Les onglets et leurs parties, dans l'ordre de la page.
@@ -63,7 +64,7 @@ export const SOMMAIRE: Onglet[] = [
     id: 'incoherences',
     nom: 'Incohérences',
     titre: 'Les incohérences',
-    intro: `Ce qui ne suit pas encore les règles dans Movix : ${toutes.length - corrigees} à corriger, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}. État au 31 décembre 2026.`,
+    intro: `Ce qui ne suit pas encore les règles dans Movix : ${toutes.length - corrigees} à corriger, dont ${preparees} avec une correction en préparation, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}. État au 31 décembre 2026.`,
     parties: INCOHERENCES.map(([id, nom, liste]) => ({ id, nom, Contenu: () => <Groupe id={id} nom={nom} liste={liste} /> })),
   },
 ];

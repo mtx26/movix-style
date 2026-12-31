@@ -14,7 +14,7 @@ Ce dépôt ne contient pas Movix. Le projet est ici : [movixstream/MovixOpenSour
 | une règle | `contenu/regles.tsx` |
 | les textes, les formes, la télé | `contenu/textes.tsx`, `contenu/formes.tsx`, `contenu/tele.tsx` |
 | un exemple | `contenu/exemples/`, un fichier par partie |
-| une incohérence | `contenu/incoherences.tsx` ; une fois corrigée dans Movix, ajouter `corrige: true` |
+| une incohérence | `contenu/incoherences.tsx` ; ajouter `prepare: true` quand la correction est dans une PR, puis `corrige: true` quand elle est dans Movix |
 | l'ordre des onglets et des parties | `contenu/sommaire.tsx` |
 | une capture d'écran | `images/` |
 

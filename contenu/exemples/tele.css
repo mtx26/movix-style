@@ -81,3 +81,22 @@
 .tv-part { margin-bottom: 20px; font-weight: 500; font-size: 26px; line-height: 34px; }
 .tv-part div { display: flex; justify-content: space-between; }
 .tv-part i { display: block; height: 6px; margin-top: 8px; border-radius: 3px; }
+
+.tv-raison { position: relative; padding-left: 40px; }
+.tv-raison::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 0; width: 6px; border-radius: 3px; background: currentColor; }
+.tv-raison h4 { display: flex; align-items: center; gap: 16px; font: 700 34px/42px 'Bricolage télé', sans-serif; }
+.tv-raison h4 svg { width: 34px; height: 34px; }
+.tv-raison p { margin: 6px 0 28px; font-weight: 500; color: var(--text); }
+.tv-carte { position: relative; }
+.tv-carte.choisi { transform: scale(1.06); }
+.tv-carte > svg { position: absolute; top: -10px; bottom: -10px; left: -18px; width: 22px; height: calc(100% + 20px); }
+.tv-carte > svg + svg { left: auto; right: -18px; transform: scaleX(-1); }
+.tv-raison .tv-carte.choisi { margin: 12px 0 12px 12px; }
+.tv-lien { display: flex; align-items: center; margin: 40px 0; text-align: center; }
+.tv-lien > img { width: 150px; height: 225px; border-radius: 14px; object-fit: cover; }
+.tv-lien > i { flex: 0 1 110px; height: 6px; margin: 0 28px; border-radius: 3px; background: currentColor; opacity: .6; }
+.tv-lien .tv-photo { width: 110px; height: 110px; margin-bottom: 14px; color: var(--text); }
+.tv-liste { width: 516px; max-width: 100%; margin: 16px 0 28px 16px; }
+.tv-liste > div { display: flex; gap: 4px; overflow: hidden; border-radius: 14px; }
+.tv-liste img { flex: 1; min-width: 0; height: 188px; object-fit: cover; }
+.tv-auteur { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 600; font-size: 16px; }

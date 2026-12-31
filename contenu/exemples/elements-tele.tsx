@@ -1,4 +1,4 @@
-import { Check, ChevronDown, ChevronUp, Clock, Hourglass, Play, Search, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Clapperboard, Clock, Hourglass, Play, Search, ThumbsUp, X } from 'lucide-react';
 import { H, Grid, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
@@ -217,6 +217,74 @@ export const TvElements = () => (
         <p className="mt-10 text-sm text-white/60">
           Note, année, durée ou nombre de saisons, puis deux genres au plus, le second en minuscule. Durée : « 2 h », pas « 2 h 00 ».
         </p>
+      </Spec>
+      <Spec wide t="Rangée d’une carte CinéGraph" use="Une couleur par raison, la même que sur le site. Android TV et LG, en préparation" p={`${LG} (.cgz, .cg), src/components/cinegraph/zones.ts`}>
+        <div className="tv">
+          <div className="tv-raison" style={{ color: '#f43f5e' }}>
+            <h4>
+              <Clapperboard aria-hidden="true" />
+              Même réalisateur
+            </h4>
+            <p>Même réalisateur que « La Dernière Marée » : Alix Moreau</p>
+            <div className="tv-ligne" style={{ gap: 36 }}>
+              {POSTERS.slice(1, 5).map((src, i) => (
+                <div key={src} className={`tv-carte ${i ? '' : 'choisi'}`}>
+                  {!i && <Crochet />}
+                  {!i && <Crochet />}
+                  <img className="tv-affiche" src={src} alt="" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="mt-10 text-sm text-white/60">
+          Trait à gauche, icône et titre de la même couleur. La phrase explique la rangée, puis le lien précis de la carte choisie.
+        </p>
+      </Spec>
+      <Spec wide t="« Pourquoi c’est là ? »" use="Android TV et LG, en préparation" p={`${LG} (.cgw, .cgl)`}>
+        <div className="tv">
+          <div style={{ color: '#f43f5e' }}>Pourquoi c’est là ?</div>
+          <div className="tv-titre">Rouge Désert</div>
+          <div className="tv-lien" style={{ color: '#f43f5e' }}>
+            <img src={POSTERS[0]} alt="" />
+            <i />
+            <div>
+              <div className="tv-photo">AM</div>
+              Alix Moreau
+            </div>
+            <i />
+            <img src={POSTERS[1]} alt="" />
+          </div>
+          <div className="tv-ligne">
+            <span className="tv-bouton vise">Explorer d’ici</span>
+            <span className="tv-bouton">Voir la fiche</span>
+          </div>
+        </div>
+        <p className="mt-10 text-sm text-white/60">Les deux vignettes reliées par un trait, la raison au milieu, dans la couleur de la rangée.</p>
+      </Spec>
+      <Spec wide t="Liste partagée" use="Trois cartes par ligne. Android TV et LG, en préparation" p={`${LG} (.shg, .by1)`}>
+        <div className="tv">
+          <div className={'tv-carte choisi tv-liste'}>
+            <Crochet />
+            <Crochet />
+            <div>
+              {POSTERS.slice(0, 4).map((src) => (
+                <img key={src} src={src} alt="" />
+              ))}
+            </div>
+          </div>
+          <div className="tv-nom" style={{ fontSize: 28, lineHeight: '34px' }}>
+            Soirée science-fiction
+          </div>
+          <div className="tv-ligne tv-detail" style={{ gap: 16, marginTop: 10 }}>
+            <span className="tv-auteur">P</span>
+            Paul
+            <span>12 titres</span>
+            <ThumbsUp size={24} aria-hidden="true" />
+            18
+          </div>
+        </div>
+        <p className="mt-10 text-sm text-white/60">Quatre affiches côte à côte, puis le nom, l’auteur, le nombre de titres et les pouces.</p>
       </Spec>
       <Spec wide t="Chiffres de « Mon année »" use="Un seul grand chiffre rouge, le reste en blanc dans des cases. Android TV et LG, en préparation" p={`${LG} (.big, .yf)`}>
         <div className="tv tv-ligne" style={{ gap: 28 }}>

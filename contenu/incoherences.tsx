@@ -4,7 +4,7 @@ import { ChevronDown, Star } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { noop, H, Path, Pic } from '../page/morceaux';
 
-// Une ligne par défaut du vrai code. Quand il est corrigé dans Movix : corrige: true.
+// Une ligne par défaut du vrai code. La correction est dans une PR : prepare: true. Elle est dans Movix : corrige: true.
 // Les couleurs d'aujourd'hui sont écrites en dur : les composants de cette page sont déjà corrigés.
 type Incoherence = {
   titre: string;
@@ -13,6 +13,7 @@ type Incoherence = {
   aujourdhui?: React.ReactNode;
   but: React.ReactNode;
   fichiers?: string;
+  prepare?: boolean;
   corrige?: boolean;
 };
 const Tog = ({ c, w = 44, h = 24 }: { c: string; w?: number; h?: number }) => (
@@ -49,6 +50,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Listes de choix',
         ou: 'Site',
+        prepare: true,
         texte:
           'Trois listes différentes pour la même chose, et parfois celle du navigateur. Une seule marche avec les flèches du clavier et le lecteur d’écran.',
         aujourdhui: (
@@ -66,6 +68,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Interrupteurs',
         ou: 'Site',
+        prepare: true,
         texte: 'Cinq modèles différents, de quatre couleurs et cinq tailles.',
         aujourdhui: (
           <>
@@ -83,6 +86,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Fenêtres',
         ou: 'Site',
+        prepare: true,
         texte:
           'Deux modèles communs, avec des coins de 16 et 12 px, et une vingtaine de fichiers qui dessinent leur propre fenêtre. Certaines questions utilisent celle du navigateur.',
         aujourdhui: (
@@ -102,6 +106,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Boutons',
         ou: 'Site',
+        prepare: true,
         texte: 'La page de profil a ses propres boutons, tout ronds, et le bandeau de l’accueil recopie celui des fiches avec d’autres coins.',
         aujourdhui: (
           <>
@@ -119,6 +124,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Onglets',
         ou: 'Site',
+        prepare: true,
         texte: 'Chaque page redessine ses onglets : trait rouge, fond plein ou pastille.',
         but: 'Un seul modèle, avec le trait rouge.',
         fichiers:
@@ -127,6 +133,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Curseurs',
         ou: 'Site',
+        prepare: true,
         texte: 'Deux modèles communs, et celui du navigateur dans le lecteur.',
         but: 'Un seul modèle, utilisable au doigt et au clavier.',
         fichiers: 'ui/SmoothRange.tsx, CustomSlider.tsx, HLSPlayerSettingsPanel.tsx, LiveTVPlayer.tsx, FloatingPlayer.tsx, pages/SettingsPage.tsx',
@@ -134,6 +141,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Cases à cocher',
         ou: 'Site',
+        prepare: true,
         texte: 'Deux modèles communs, et celui du navigateur dans plusieurs pages.',
         but: 'Un seul modèle.',
         fichiers: 'ui/checkbox.tsx, CustomCheckbox.tsx, SearchApiToggle.tsx, StreamingLinksManager.tsx, AdminComments.tsx, pages/CreateAccount.tsx…',
@@ -147,6 +155,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Boutons rouges',
         ou: 'Site',
+        prepare: true,
         texte: 'Les coins changent d’un écran à l’autre, et le survol aussi.',
         aujourdhui: (
           <>
@@ -163,6 +172,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Fonds',
         ou: 'Site',
+        prepare: true,
         texte: 'Des gris bleutés se mélangent à des noirs presque pareils.',
         aujourdhui: (
           <>
@@ -184,6 +194,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Contour au clavier',
         ou: 'Site',
+        prepare: true,
         texte: 'La couleur qui montre l’élément choisi change selon l’endroit.',
         aujourdhui: (
           <>
@@ -210,6 +221,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Fermer une fenêtre',
         ou: 'Site',
+        prepare: true,
         texte: 'La touche Échap ferme certaines fenêtres, mais pas la plus courante.',
         aujourdhui: 'Échap ne fait rien dans la fenêtre commune.',
         but: 'Échap ferme toujours la fenêtre du dessus.',
@@ -218,6 +230,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Bleu et violet pour agir',
         ou: 'Site',
+        prepare: true,
         texte: 'Des boutons et des liens sont encore bleus, violets ou indigo.',
         aujourdhui: (
           <>
@@ -232,6 +245,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Modes audio du lecteur',
         ou: 'Site',
+        prepare: true,
         texte: 'Le mode choisi change de couleur selon le mode.',
         aujourdhui: (
           <>
@@ -255,7 +269,8 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Boutons de fin d’épisode',
         ou: 'Site',
-        texte: 'Dans le lecteur, le bouton principal est blanc, avec des coins de 4 px. Correction en préparation.',
+        prepare: true,
+        texte: 'Dans le lecteur, le bouton principal est blanc, avec des coins de 4 px.',
         aujourdhui: (
           <>
             <span className="rounded bg-white px-4 py-2 text-sm font-medium text-black">Regarder</span>
@@ -270,6 +285,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Titres de pages',
         ou: 'Site',
+        prepare: true,
         texte: 'Plusieurs pages ont un titre bleu ou violet, avec des cadres de la même couleur.',
         aujourdhui: (
           <>
@@ -287,6 +303,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Étoile « À voir »',
         ou: 'Site',
+        prepare: true,
         texte: 'Son fond jaune est plus clair dans les rangées que dans la recherche.',
         aujourdhui: (
           <>
@@ -303,6 +320,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Nombre de cartes par ligne',
         ou: 'Site, téléphone',
+        prepare: true,
         texte: 'Dans la recherche, la liste n’affiche pas le choix en cours.',
         aujourdhui: <span className="rounded-lg border border-white/10 px-3 py-2 text-sm">Sélectionner…</span>,
         but: 'Le nombre choisi est affiché.',
@@ -311,6 +329,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Site ouvert sur une télé',
         ou: 'Site, télé',
+        prepare: true,
         texte: 'L’élément choisi a un contour violet.',
         aujourdhui: <Pic n="ap-webtv" alt="Aujourd’hui" />,
         but: <Btn ring="#fff">Regarder</Btn>,
@@ -324,6 +343,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Appli mobile',
         ou: 'Téléphone',
+        prepare: true,
         texte: 'Du violet dans les paramètres, la mise à jour et les erreurs.',
         aujourdhui: <Pic tel n="ap-mobile" alt="Aujourd’hui" />,
         but: (
@@ -336,6 +356,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Extension',
         ou: 'Navigateur',
+        prepare: true,
         texte: 'De l’indigo sur toute la fenêtre.',
         aujourdhui: <Pic tel n="ap-ext" alt="Aujourd’hui" />,
         but: 'Les mêmes rouges et les mêmes noirs que le site.',
@@ -343,13 +364,15 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Entre les télés',
         ou: 'Android TV, Apple TV, LG',
-        texte: 'L’interrupteur de l’Apple TV, les couleurs et les lettres de profil, l’arrondi et le fond des panneaux ne sont pas les mêmes partout. Correction en préparation.',
+        prepare: true,
+        texte: 'L’interrupteur de l’Apple TV, les couleurs et les lettres de profil, l’arrondi et le fond des panneaux ne sont pas les mêmes partout.',
         but: 'Les mêmes sur les trois télés.',
       },
       {
         titre: 'Fenêtre de question à la télé',
         ou: 'Android TV, LG',
-        texte: 'La même question est dans une boîte au centre sur Android TV, et en page pleine sur LG. Correction en préparation.',
+        prepare: true,
+        texte: 'La même question est dans une boîte au centre sur Android TV, et en page pleine sur LG.',
         but: 'La boîte au centre, sur les trois télés.',
       },
     ],
@@ -361,6 +384,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Titre de rangée',
         ou: 'Site',
+        prepare: true,
         texte: 'Son style est recopié dans sept pages. Une nouvelle page qui l’oublie a un titre sans style.',
         but: 'Un seul style, dans la feuille commune.',
         fichiers:
@@ -369,6 +393,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Éléments qui ne servent plus',
         ou: 'Site',
+        prepare: true,
         texte: 'Aucun autre fichier ne les utilise.',
         but: 'Les retirer, après vérification.',
         fichiers: 'WatchButton.tsx, ContentRow.tsx, GenreFilter.tsx, ui/Tabs.tsx',
@@ -392,9 +417,9 @@ export const Groupe = ({ id, nom, liste }: { id: string; nom: string; liste: Inc
             <h3 className="text-lg font-semibold">{g.titre}</h3>
             <span className="text-sm text-white/55">{g.ou}</span>
             <span
-              className={`ml-auto rounded-full px-3 py-1 text-xs font-medium ${g.corrige ? 'bg-green-500/15 text-green-400' : 'bg-white/10 text-white/80'}`}
+              className={`ml-auto rounded-full px-3 py-1 text-xs font-medium ${g.corrige ? 'bg-green-500/15 text-green-400' : g.prepare ? 'bg-yellow-500/15 text-yellow-300' : 'bg-white/10 text-white/80'}`}
             >
-              {g.corrige ? 'Corrigé' : 'À corriger'}
+              {g.corrige ? 'Corrigé' : g.prepare ? 'En préparation' : 'À corriger'}
             </span>
           </div>
           <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-white/70">{g.texte}</p>
