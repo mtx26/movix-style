@@ -144,3 +144,9 @@
 .tv-commande { display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 50%; }
 .tv-commande.grande { width: 96px; height: 96px; }
 .tv-commande svg { width: 40px; height: 40px; }
+
+.tv-cote { width: 640px; padding: 56px 44px; background: #151515; }
+.tv-cote .tv-titre { margin-bottom: 32px; font-size: 34px; line-height: 42px; }
+.tv-cote .tv-petit { padding: 12px 24px; }
+.tv-choix { margin-bottom: 8px; padding: 18px 24px; border-radius: 20px; }
+.tv-choix.mal { color: #f87171; }

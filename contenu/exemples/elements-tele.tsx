@@ -495,12 +495,38 @@ export const TvLecteur = () => (
         </div>
         <Note>Trois noms : « Paul, Léa et Noé ».</Note>
       </Spec>
-      <Spec t="WatchParty dans le lecteur" use="En bas à droite. En préparation" p={`${LG} (.btn), app-tv/, app-tvos/`}>
-        <div className="tv tv-ligne" style={{ background: '#3f4a3a' }}>
-          <span className="tv-bouton sur-video">Rejoindre</span>
+      <Spec wide t="WatchParty dans le lecteur" use="En bas à droite. En préparation" regles={[['Sélection', 'Elle reste sur la lecture : il faut monter pour choisir un bouton. Sur Apple TV, le système choisit le premier bouton d’office.'], ['Boutons', '« Oui » et « Non » pour un vote, pendant 20 s. « Annuler la pause » pour l’hôte et les co-hôtes. « Réessayer » quand la connexion au salon est perdue. La raison est écrite en haut à gauche, avec les messages du salon.']]} p={`${LG} (.corner), app-tv/, app-tvos/`}>
+        <div className="tv tv-ligne" style={{ gap: 16, background: '#3f4a3a' }}>
+          {['Oui', 'Non', 'Annuler la pause', 'Rejoindre', 'Réessayer'].map((nom) => (
+            <span key={nom} className="tv-bouton sur-video">{nom}</span>
+          ))}
           <span className="tv-bouton vise">Ne plus attendre Paul</span>
         </div>
-        <Note>Fond noir à 85 % sur la vidéo. « Rejoindre » reste là pendant une pause pour soi, et Lecture garde la sélection. « Ne plus attendre » vise une personne à la fois ; sans prénom s’il n’y en a qu’une. Sur Apple TV, ce sont les boutons du lecteur d’Apple : le bouton dit seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus. Le site a un bouton par personne.</Note>
+        <Note>Fond noir à 85 % sur la vidéo. « Rejoindre » reste là pendant une pause pour soi. « Ne plus attendre » vise une personne à la fois ; sans prénom s’il n’y en a qu’une. Sur Apple TV, ce sont les boutons du lecteur d’Apple, où un texte long défile : le bouton dit seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus. Le site a un bouton par personne.</Note>
+      </Spec>
+      <Spec wide t="Personnes du salon" use="Dans le menu du salon, pour l’hôte. En préparation" regles={[['Retirer', 'En rouge. Une question s’ouvre à la même place, avec la sélection sur « Annuler ».'], ['Apple TV', 'Le menu et la fenêtre du système. « Retirer du salon » n’est en rouge que dans la question.']]} p={`${LG} (.side, .opt, .bad)`}>
+        <div className="tv tv-ligne" style={{ gap: 44, alignItems: 'flex-start' }}>
+          <div className="tv-cote">
+            <div className="tv-titre">Personnes</div>
+            <div className="tv-petit">Paul · a les commandes</div>
+            <div className="tv-choix vise">Reprendre les commandes</div>
+            <div className="tv-choix mal">Retirer du salon</div>
+            <div className="tv-petit">Léa</div>
+            <div className="tv-choix mal">Retirer du salon</div>
+          </div>
+          <div className="tv-cote">
+            <div className="tv-titre">Retirer Paul du salon ?</div>
+            <div className="tv-choix vise">Annuler</div>
+            <div className="tv-choix mal">Retirer du salon</div>
+          </div>
+        </div>
+      </Spec>
+      <Spec t="Salons injoignables" use="Sous « Salons publics ». En préparation" regles={[['Texte', 'Ce qui ne va pas, quoi faire, puis « Réessayer ». Jamais toute la phrase dans le bouton.']]} p={`${LG} (.party .down)`}>
+        <div className="tv">
+          <div className="tv-titre" style={{ fontSize: 34, lineHeight: '42px' }}>Salons injoignables</div>
+          <p className="tv-texte" style={{ margin: '24px 0' }}>Vérifie la connexion de la télé, puis réessaie.</p>
+          <div className="tv-ligne"><span className="tv-bouton">Réessayer</span></div>
+        </div>
       </Spec>
       <Spec t="Salon WatchParty" use="Le titre sur deux lignes au plus, puis les places prises et l’épisode. « Complet » s’il est plein" p={`${LG} (.prm)`}>
         <div className="tv">
