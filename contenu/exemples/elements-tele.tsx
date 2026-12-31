@@ -1,4 +1,4 @@
-import { Check, ChevronDown, ChevronUp, Clapperboard, Clock, Delete, Hourglass, Play, Search, Star, ThumbsUp, Users, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, ChevronUp, Clapperboard, Clock, Delete, Hourglass, Play, Search, Star, ThumbsUp, Users, X } from 'lucide-react';
 import { H, Grid, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
@@ -140,6 +140,34 @@ export const TvElements = () => (
           <Profil nom="Léa" couleur="#2563eb" age={12} choisi />
           <Profil nom="Noé" couleur="#16a34a" age={7} />
         </div>
+      </Spec>
+      <Spec t="Carte du compte" use="Première section des paramètres. Sans limite d’âge, la ligne de l’âge disparaît" p={`${LG} (.agebadge)`}>
+        <div className="tv tv-colonne">
+          <div>Profil Léa</div>
+          <div className="tv-ligne" style={{ flexWrap: 'nowrap' }}>
+            <span className="tv-pastille">12+</span>
+            <span className="tv-petit">Restriction d’âge : 12+. Seuls les titres classés pour cet âge sont proposés.</span>
+          </div>
+          <div className="tv-petit">Reprise, historique et « À voir » synchronisés avec le site.</div>
+        </div>
+      </Spec>
+      <Spec t="Carte « Voir tout »" use="Au bout d’une rangée ; choisie, son rond devient blanc" p={`${LG} (.more)`}>
+        <div className="tv">
+          <div className="tv-tout">
+            <span>
+              <ChevronRight />
+            </span>
+            Voir tout
+          </div>
+        </div>
+      </Spec>
+      <Spec wide t="Liaison du compte" use="Logo, titre et étapes à gauche ; à droite, le QR code et les boutons" p={`${LG} (.lk, .code)`}>
+        <div className="tv tv-code">
+          {['K', '7', 'M', '2', 'X'].map((c) => (
+            <span key={c}>{c}</span>
+          ))}
+        </div>
+        <p className="mt-10 text-sm text-white/60">Dessous : « Nouveau code dans 9 min 42 ». L’avis d’une nouvelle version a la même page, sans code.</p>
       </Spec>
       <Spec wide t="Résultats de recherche" use="Android TV et LG, pas encore dans Movix : en préparation" p={`${LG} (.post, .cast)`}>
         <div className="tv tv-ligne" style={{ alignItems: 'flex-start', gap: 96 }}>
