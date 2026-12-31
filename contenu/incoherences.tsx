@@ -201,6 +201,21 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'HLSPlayerSettingsPanel.tsx',
       },
       {
+        titre: 'Boutons de fin d’épisode',
+        ou: 'Site',
+        texte: 'Dans le lecteur, le bouton principal est blanc, avec des coins de 4 px.',
+        aujourdhui: (
+          <>
+            <span className="rounded bg-white px-4 py-2 text-sm font-medium text-black">Lire</span>
+            <span className="rounded px-4 py-2 text-sm font-medium" style={{ background: 'rgba(75,85,99,.5)' }}>
+              Annuler
+            </span>
+          </>
+        ),
+        but: <Btn>Lire</Btn>,
+        fichiers: 'UpNextPanel.tsx',
+      },
+      {
         titre: 'Titres de pages',
         ou: 'Site',
         texte: 'Plusieurs pages ont un titre bleu ou violet, avec des cadres de la même couleur.',
