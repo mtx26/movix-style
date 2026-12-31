@@ -557,7 +557,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Tous',
         voulu: true,
         texte:
-          'Le site a bien plus de réglages, avec une recherche. Ils suivent le profil sur le site, et restent sur la télé à la télé, car elle est partagée. La langue aussi.',
+          'Le site a bien plus de réglages, avec une recherche. Ils suivent le profil sur le site, et restent sur la télé à la télé, car elle est partagée. La langue aussi. La télé peut demander « Qui regarde ? » à chaque lancement ; le site garde le dernier profil.',
         but: 'La télé garde les réglages utiles, plus ceux de son menu de gauche.',
       },
       {
