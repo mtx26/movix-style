@@ -16,6 +16,10 @@ const OPT = [
   { value: 'ja', label: 'Japonais' },
 ];
 const LANGUES = ['Français', 'Anglais', 'Japonais', 'Coréen', 'Espagnol', 'Italien', 'Allemand', 'Portugais'].map((l) => ({ value: l, label: l }));
+const SAISONS = [
+  { value: '1', label: 'Saison 1', count: 10, countLabel: '10 épisodes' },
+  { value: '2', label: 'Saison 2', count: 10, countLabel: 'À venir · 10 épisodes' },
+];
 const HEADER_SEARCH =
   'w-full py-2 pl-9 pr-3 bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-red-500/50 focus:ring-1 focus:ring-red-500/30 focus:bg-white/10 placeholder-gray-500 text-sm transition-all';
 // Copie de CodeInput (src/components/ParentalCodeModal.tsx), pas encore dans Movix : à remplacer par le vrai composant ensuite.
@@ -34,6 +38,7 @@ const CodeParental = ({ tapes }: { tapes: number }) => (
 export const Fields = () => {
   const [l, sl] = useState('fr');
   const [l2, s2] = useState('Français');
+  const [s, ss] = useState('1');
   const [w, sw] = useState([true, false]);
   const [c, sc] = useState([true, false]);
   const [v, sv] = useState(60);
@@ -92,7 +97,12 @@ export const Fields = () => {
               emptyLabel="Rien"
             />
           </Row>
-          <p className="text-sm text-white/60">Flèches, Entrée et Échap marchent au clavier.</p>
+          <Row label="Saisons, dans une fiche">
+            <DetailsSelect fit value={s} onChange={ss} options={SAISONS} placeholder="Saison" searchLabel="Chercher" emptyLabel="Rien" />
+          </Row>
+          <p className="text-sm text-white/60">
+            Flèches, Entrée et Échap marchent au clavier. « À venir » devant le nombre d’épisodes d’une saison pas commencée : en préparation.
+          </p>
         </Spec>
         <Spec t="Curseur" use="Pour régler une valeur en glissant" p="src/components/ui/SmoothRange.tsx">
           <SmoothRange label="Volume" min={0} max={100} step={1} keyboardStep={5} value={v} onPreview={sv} />
