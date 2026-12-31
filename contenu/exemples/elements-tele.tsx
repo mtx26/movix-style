@@ -1,9 +1,17 @@
-import { Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Play } from 'lucide-react';
 import { H, Grid, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
 
 const LG = 'app-webos/src/app/ui/style.css';
+/** Nom, fond (80 %), texte, bord (30 %). */
+const ETATS = [
+  ['En attente', '#451a03', '#fde68a', '#f59e0b'],
+  ['En recherche', '#172554', '#bfdbfe', '#3b82f6'],
+  ['Ajouté', '#052e16', '#bbf7d0', '#22c55e'],
+  ['Refusé', '#450a0a', '#fecaca', '#ef4444'],
+  ['Introuvable, trop récent', '#431407', '#fed7aa', '#f97316'],
+];
 const COULEURS = ['#dc2626', '#2563eb', '#16a34a', '#9333ea', '#ea580c', '#db2777', '#eab308'];
 
 const Crochet = () => (
@@ -144,6 +152,41 @@ export const TvElements = () => (
             </div>
           </div>
         </div>
+        <p className="mt-10 text-sm text-white/60">Dessous, l’aide : « Retour : regarder le générique » ; « Retour : quitter » quand la vidéo est finie (en préparation).</p>
+      </Spec>
+      <Spec wide t="Vous regardez toujours ?" use="Sur tout l’écran, la vidéo assombrie derrière. Sur LG, l’image et le titre sont en préparation" p={`${LG} (.ask.page)`}>
+        <div className="tv" style={{ background: '#13160f' }}>
+          <div className="tv-titre" style={{ fontSize: 80, lineHeight: '84px', fontWeight: 800 }}>
+            Vous regardez toujours ?
+          </div>
+          <div className="tv-texte" style={{ maxWidth: 960 }}>
+            La lecture est en pause après plusieurs épisodes enchaînés sans toucher la télécommande.
+          </div>
+          <div className="tv-suite tv-ligne">
+            <img src={POSTERS[0]} alt="" />
+            <div>
+              <div className="tv-petit">Épisode suivant · S2 É5</div>
+              La Dernière Marée
+            </div>
+          </div>
+          <div className="tv-ligne">
+            <span className="tv-bouton vise">
+              <Play size={26} fill="currentColor" style={{ marginRight: 16 }} />
+              Continuer
+            </span>
+            <span className="tv-bouton">Arrêter</span>
+          </div>
+        </div>
+      </Spec>
+      <Spec t="État d’une demande" use="Les couleurs du site. Télés : en préparation" p="src/components/ui/badge.tsx">
+        <div className="tv tv-ligne">
+          {ETATS.map(([nom, fond, texte, bord]) => (
+            <span key={nom} className="tv-etat" style={{ background: `${fond}cc`, color: texte, borderColor: `${bord}4d` }}>
+              {nom}
+            </span>
+          ))}
+        </div>
+        <p className="mt-10 text-sm text-white/60">Devant le mot, l’icône de l’état : horloge, loupe, coche, croix.</p>
       </Spec>
       <Spec t="Message du lecteur" use="En haut à gauche, sans bouton" p={`${LG} (.pn)`}>
         <div className="tv" style={{ background: '#3f4a3a' }}>

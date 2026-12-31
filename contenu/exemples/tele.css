@@ -59,6 +59,8 @@
 
 .tv-suivant { width: 720px; max-width: 100%; padding: 20px; border-radius: 24px; background: rgba(10, 10, 10, .88); }
 .tv-suivant .tv-ligne { flex-wrap: nowrap; gap: 24px; }
-.tv-suivant img { flex: none; width: 256px; height: 144px; border-radius: 12px; object-fit: cover; }
+.tv-suite { flex-wrap: nowrap; gap: 24px; margin-bottom: 44px; }
+.tv-suivant img, .tv-suite img { flex: none; width: 256px; height: 144px; border-radius: 12px; object-fit: cover; }
 .tv-decompte { display: flex; align-items: center; justify-content: center; height: 80px; margin-top: 20px; border-radius: 16px; background: linear-gradient(90deg, var(--text) 20%, #2c2c2c 20%); }
 .tv-message { width: fit-content; padding: 14px 28px; border-radius: 28px; background: rgba(10, 10, 10, .85); font-weight: 500; line-height: 36px; }
+.tv-etat { padding: 5px 17px; border: 2px solid; border-radius: 40px; font-size: 24px; line-height: 30px; }
