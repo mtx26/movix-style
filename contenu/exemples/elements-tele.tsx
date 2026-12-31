@@ -1,4 +1,4 @@
-import { Check, ChevronDown, ChevronRight, ChevronUp, Clapperboard, Clock, Delete, Hourglass, Play, Search, Star, ThumbsUp, Users, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, ChevronUp, Clapperboard, Clock, Delete, Hourglass, Pencil, Play, Search, Star, ThumbsUp, Users, X } from 'lucide-react';
 import { H, Grid, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
@@ -139,6 +139,17 @@ export const TvElements = () => (
           <Profil nom="Camille" couleur="#dc2626" actuel />
           <Profil nom="Léa" couleur="#2563eb" age={12} choisi />
           <Profil nom="Noé" couleur="#16a34a" age={7} />
+        </div>
+      </Spec>
+      <Spec t="Avatar du profil" use="Dans « Modifier le profil », à gauche du nom. Choisie : anneau rouge, 8 % plus grande" p={`${LG} (.edit)`}>
+        <div className="tv tv-ligne">
+          <div className="tv-edit choisi">
+            <div className="tv-anneau">
+              <div className="tv-rond" style={{ background: COULEURS[0] }}>C</div>
+              <span className="tv-crayon"><Pencil size={30} /></span>
+            </div>
+            Changer l’avatar
+          </div>
         </div>
       </Spec>
       <Spec t="Carte du compte" use="Première section des paramètres. Sans limite d’âge, la ligne de l’âge disparaît" p={`${LG} (.agebadge)`}>
