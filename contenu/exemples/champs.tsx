@@ -101,7 +101,7 @@ export const Fields = () => {
             <DetailsSelect fit value={s} onChange={ss} options={SAISONS} placeholder="Saison" searchLabel="Chercher" emptyLabel="Rien" />
           </Row>
           <p className="text-sm text-white/60">
-            Flèches, Entrée et Échap marchent au clavier. « À venir » devant le nombre d’épisodes d’une saison pas commencée : en préparation.
+            Flèches, Entrée et Échap marchent au clavier. « À venir » devant le nombre d’épisodes d’une saison pas commencée : en préparation. Une seule liste dans tout le site, à la taille des champs (40 px, coins de 8 px) : en préparation aussi.
           </p>
         </Spec>
         <Spec t="Curseur" use="Pour régler une valeur en glissant" p="src/components/ui/SmoothRange.tsx">
