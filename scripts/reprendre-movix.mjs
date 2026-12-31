@@ -9,7 +9,7 @@ import { dirname, join, normalize } from 'node:path';
 // D'où viennent les composants : le seul réglage à changer.
 // Cette branche réunit les corrections de style proposées. Une fois fusionnées dans Movix :
 // { depot: 'movixstream/MovixOpenSource', branche: 'main' }.
-const SOURCE = { depot: 'mtx26/MovixOpenSource', branche: 'style/choix-actifs' };
+const SOURCE = { depot: 'mtx26/MovixOpenSource', branche: 'wip/assemblage-31-12' };
 // Parties des textes français dont les composants repris ont besoin.
 const TEXTES = ['common', 'profile', 'lists', 'details', 'search', 'home', 'collections', 'watch'];
 
