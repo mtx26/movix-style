@@ -244,14 +244,14 @@ export const TvCartes = () => (
         </div>
         <Note>« Introuvable » a les couleurs de « Trop récent ». Sous une affiche, la même en plus petit. La fenêtre d’une demande et l’historique du site suivent les mêmes couleurs.</Note>
       </Spec>
-      <Spec regles={[['Carte', 'Carte de 296 × 166 px, 44 px entre les cartes. Le logo est entier, sur fond sombre.']]} t="Chaîne en direct" use="L’étoile rouge : une chaîne favorite" p={`${LG} (.tvc)`}>
+      <Spec regles={[['Carte', 'Carte de 296 × 166 px, 44 px entre les cartes. Le logo est entier, sur fond sombre.'], ['Étoile', 'Jaune #facc15 et pleine pour une chaîne favorite, comme sur le site : sur la carte, dans la liste des chaînes et sur le bouton du lecteur.']]} t="Chaîne en direct" use="L’étoile jaune : une chaîne favorite. Télés : en préparation" p={`${LG} (.tvc)`}>
         <div className="tv tv-ligne" style={{ gap: 44 }}>
           {['Exemple Sport', 'Exemple Info'].map((nom, i) => (
             <div key={nom}>
               <div className={`tv-chaine tv-carte ${i ? '' : 'choisi'}`}>
                 {!i && <Crochet />}
                 {!i && <Crochet />}
-                {!i && <Star size={26} fill="#dc2626" color="#dc2626" aria-hidden="true" />}
+                {!i && <Star size={26} fill="#facc15" color="#facc15" aria-hidden="true" />}
                 <b>{nom}</b>
               </div>
               <div className="tv-nom" style={{ color: i ? undefined : '#f4f4f0' }}>{nom}</div>

@@ -464,6 +464,22 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         but: 'La boîte au centre, sur les trois télés.',
       },
       {
+        titre: 'Étoile d’une chaîne favorite',
+        ou: 'Android TV, Apple TV, LG',
+        prepare: true,
+        texte: 'L’étoile est rouge sur les télés, et jaune sur le site.',
+        but: 'Jaune #facc15 partout. Le rouge montre ce qui est choisi.',
+        fichiers: 'app-webos/src/app/ui/style.css (.tvc .st), app-tv/…/ui/live/LiveTvScreen.kt, app-tvos/MovixTV/UI/Live/LiveScreen.swift',
+      },
+      {
+        titre: 'Largeur du résumé, bandeau de l’accueil',
+        ou: 'Apple TV',
+        prepare: true,
+        texte: 'Le résumé fait 860 px de large sur l’Apple TV, et 760 px sur Android TV et LG.',
+        but: '760 px sur les trois télés.',
+        fichiers: 'app-tvos/MovixTV/UI/Browse/BrowseScreen.swift',
+      },
+      {
         titre: 'Supprimer un profil',
         ou: 'Apple TV',
         texte: 'La question prend une page entière, avec une poubelle. Sur Android TV et LG, c’est la boîte de Movix.',

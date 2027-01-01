@@ -133,7 +133,7 @@ export const Colors = () => (
     <Groupe nom="Autres couleurs">
       <Regles
         liste={[
-          ['Quand les prendre', 'Seulement pour dire quelque chose : jaune pour une note, vert pour réussi, comme « Ajouté », mais pas pour un compteur, ambre pour attention ou VIP.'],
+          ['Quand les prendre', 'Seulement pour dire quelque chose : jaune pour une note ou l’étoile d’une chaîne favorite, vert pour réussi, comme « Ajouté », mais pas pour un compteur, ambre pour attention ou VIP.'],
         ]}
       />
       <Couleurs
