@@ -15,7 +15,7 @@ export const Cards = () => (
         t="Rangée d’affiches"
         tech="24 usages dans 14 fichiers"
         regles={[
-          ['Marge', '20 px au téléphone, 40 px à partir de 768 px. Le titre est aligné sur la première carte.'],
+          ['Marge', 'Celle de la page : 12 px au téléphone, 80 px sur un grand écran. Le titre est aligné sur la première carte.'],
           ['Au téléphone', 'Les cartes continuent jusqu’au bord droit de l’écran, pour montrer qu’il y en a d’autres.'],
         ]}
         p="src/components/EmblaCarousel.tsx"

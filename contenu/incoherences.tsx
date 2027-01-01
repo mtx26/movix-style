@@ -355,7 +355,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Site',
         prepare: true,
         texte: 'Le titre d’une page va de 24 à 60 px, et la marge de gauche change d’une page à l’autre.',
-        but: '30 px, ou 48 px pour une page de présentation. 20 px de marge au téléphone, 40 px à partir de 768 px.',
+        but: '30 px, ou 48 px pour une page de présentation. 12 px de marge au téléphone, 80 px sur un grand écran, comme l’en-tête.',
       },
       {
         titre: 'Coins des cartes',
