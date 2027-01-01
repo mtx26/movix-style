@@ -288,7 +288,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Messages de panne',
         ou: 'Site',
         prepare: true,
-        texte: 'Une page vide ou en panne montre une carte grise, avec une icône rouge.',
+        texte: 'Une page vide ou en panne montre une carte grise, avec une icône rouge. Dans l’administration aussi.',
         but: 'Le message sans carte, avec une icône grise et « Réessayer ».',
         fichiers: 'EmptyState.tsx, pages/Movies.tsx, TVShows.tsx, Anime.tsx',
       },
@@ -351,6 +351,20 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'pages/AppDownloadPage.tsx, ExtensionPage.tsx, SuggestionPage.tsx, SharedListPage.tsx, SharedListsCatalogPage.tsx',
       },
       {
+        titre: 'Taille des titres et marge des pages',
+        ou: 'Site',
+        prepare: true,
+        texte: 'Le titre d’une page va de 24 à 60 px, et la marge de gauche change d’une page à l’autre.',
+        but: '30 px, ou 48 px pour une page de présentation. 20 px de marge au téléphone, 40 px à partir de 768 px.',
+      },
+      {
+        titre: 'Coins des cartes',
+        ou: 'Site',
+        prepare: true,
+        texte: 'Les cartes ont des coins de 8 à 24 px.',
+        but: '12 px. Un petit encadré garde 8 px.',
+      },
+      {
         titre: 'Étoile « À voir »',
         ou: 'Site',
         prepare: true,
@@ -394,12 +408,13 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Appli mobile',
         ou: 'Téléphone',
         prepare: true,
-        texte: 'Du violet dans les paramètres, la mise à jour et les erreurs.',
+        texte: 'Du violet dans les paramètres, la mise à jour et les erreurs. Des boutons sans fond, et les fenêtres du téléphone pour les questions.',
         aujourdhui: <Pic tel n="ap-mobile" alt="Aujourd’hui" />,
         but: (
           <>
             <Tog c={NUANCES['red-600']} />
             <Btn>Mettre à jour</Btn>
+            <span className="text-sm">Et la fenêtre de Movix, avec une croix.</span>
           </>
         ),
       },
@@ -417,7 +432,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         prepare: true,
         texte: 'De l’indigo sur toute la fenêtre.',
         aujourdhui: <Pic tel n="ap-ext" alt="Aujourd’hui" />,
-        but: 'Les mêmes rouges et les mêmes noirs que le site.',
+        but: 'Les mêmes rouges et les mêmes noirs que le site, sans dégradé ni lueur.',
       },
       {
         titre: 'Direct après une pause',
@@ -624,6 +639,14 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         voulu: true,
         texte: '« Passer » et « Voir les détails » sont blancs. Pourquoi : ils sont posés sur la vidéo et doivent rester lisibles sur toutes les images.',
         but: 'Seulement sur la vidéo. Partout ailleurs, le bouton principal est rouge.',
+      },
+      {
+        titre: 'Fenêtres sans croix',
+        ou: 'Site',
+        voulu: true,
+        texte: 'Choisir un nouveau pseudo et accepter l’envoi vers un téléviseur se font dans une fenêtre sans croix. Pourquoi : il faut répondre pour continuer.',
+        but: 'Seulement quand la réponse est obligatoire.',
+        fichiers: 'RequireUsernameChange.tsx, CastRelayDisclosure.tsx',
       },
       {
         titre: 'Couleurs d’une marque ou d’un type',

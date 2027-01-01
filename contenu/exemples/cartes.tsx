@@ -1,4 +1,4 @@
-import { Flame, Film } from 'lucide-react';
+import { Flame, Film, Star, Tv } from 'lucide-react';
 import EmblaCarousel from '@/components/EmblaCarousel';
 import CarouselTitle from '@/components/CarouselTitle';
 import { SearchGridCard, SearchListCard } from '@/components/SearchCard';
@@ -54,6 +54,29 @@ export const Cards = () => (
             onRemoveItem={noop}
             onRemoveAll={noop}
           />
+        </div>
+      </Spec>
+      <Spec
+        t="Chaîne en direct"
+        use="En préparation"
+        p="src/pages/LiveTV.tsx"
+        regles={[
+          ['Carte', '16:9, coins de 12 px. Le logo est entier. Sans logo : une icône pâle et le nom.'],
+          ['Étoile', 'Jaune #facc15 et pleine pour une chaîne favorite, toujours visible. Blanche et vide sinon, au survol sur ordinateur.'],
+        ]}
+      >
+        <div className="grid grid-cols-2 gap-3">
+          {['Exemple Sport', 'Exemple Info'].map((nom, i) => (
+            <div key={nom} className="relative grid aspect-video place-items-center rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+              <span className="absolute right-2 top-2 rounded-full bg-black/60 p-2">
+                <Star className={`h-4 w-4 ${i ? 'text-white' : 'text-yellow-400'}`} fill={i ? 'none' : 'currentColor'} aria-hidden="true" />
+              </span>
+              <div>
+                <Tv className="mx-auto mb-1 h-6 w-6 opacity-10" aria-hidden="true" />
+                <p className="text-xs font-medium text-white/60">{nom}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </Spec>
       <Spec t="Carte de recherche, grille" p="src/components/SearchCard.tsx (SearchGridCard)">

@@ -36,7 +36,7 @@ export const Shapes = () => (
         regles={[
           [
             'Règle',
-            'Boutons 14 px, petits boutons 10 px, bouton liquide compris. Champs 8 px, recherche de l’en-tête comprise. Cartes 12 px, fenêtres 16 px, bandeau 24 px. Étiquettes, boutons d’icône et « Voir tous » ronds.',
+            'Boutons 14 px, petits boutons 10 px, bouton liquide compris. Champs 8 px, recherche de l’en-tête comprise. Cartes 12 px, petit encadré 8 px (12 px d’espace ou moins autour du texte), fenêtres 16 px, bandeau 24 px. Étiquettes, boutons d’icône et « Voir tous » ronds.',
           ],
           ['À la télé', 'Cartes et images 14 px, fenêtres 28 px.'],
         ]}
