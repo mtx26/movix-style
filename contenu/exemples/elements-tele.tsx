@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, ChevronUp, Clapperboard, Clock, Delete, Hourglass, List, Pause, Pencil, Play, Search, Star, ThumbsUp, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, ChevronUp, Clapperboard, Clock, Delete, Hourglass, List, Pause, Pencil, Play, Search, Star, ThumbsDown, ThumbsUp, Users, X } from 'lucide-react';
 import { H, Grid, Note, Spec } from '../../page/morceaux';
 import { POSTERS } from '../films';
 import './tele.css';
@@ -67,6 +67,16 @@ export const TvElements = () => (
           </span>
         </div>
       </Spec>
+      <Spec wide t="Vote d’une fiche" use="Après CinéGraph. En préparation" regles={[['Nombre', 'Choisi, le nom apparaît avant le nombre, qui passe à 65 %. Voté, le pouce est plein.'], ['Rangée', 'Trop longue, elle glisse : le bouton choisi reste entier, à 96 px du bord droit au plus.']]} p={`${LG} (.btn), src/components/LikeDislikeButton.tsx`}>
+        <div className="tv tv-ligne">
+          <span className="tv-bouton vise" style={{ gap: 16, padding: '0 24px' }}>
+            <ThumbsUp fill="currentColor" aria-hidden="true" /> J’aime <span style={{ opacity: 0.65 }}>1249</span>
+          </span>
+          <span className="tv-bouton" style={{ gap: 12, padding: '0 24px' }}>
+            <ThumbsDown aria-label="Je n’aime pas" /> 37
+          </span>
+        </div>
+      </Spec>
       <Spec t="Choix" use="Un seul à la fois" p={`${LG} (.chip)`}>
         <div className="tv tv-ligne">
           <span className="tv-choix pris">VF</span>
@@ -117,10 +127,12 @@ export const TvElements = () => (
           ))}
         </div>
       </Spec>
-      <Spec t="Avatar du profil" use="Dans « Modifier le profil », à gauche du nom. Choisie : anneau rouge, 8 % plus grande" p={`${LG} (.edit)`}>
+      <Spec t="Avatar du profil" use="Dans « Modifier le profil », à gauche du nom. Choisi : crochets rouges, 6 % plus grand. En préparation" p={`${LG} (.edit)`}>
         <div className="tv tv-ligne">
           <div className="tv-edit choisi">
-            <div className="tv-anneau">
+            <div className="tv-anneau tv-carte choisi">
+              <Crochet />
+              <Crochet />
               <div className="tv-rond" style={{ background: COULEURS[0] }}>C</div>
               <span className="tv-crayon"><Pencil size={30} /></span>
             </div>
@@ -144,7 +156,7 @@ export const TvElements = () => (
             <span key={c}>{c}</span>
           ))}
         </div>
-        <Note>Dessous : « Nouveau code dans 9 min 42 ». L’avis d’une nouvelle version a la même page, sans code.</Note>
+        <Note>Dessous : « Nouveau code dans 9 min 42 ». L’avis d’une nouvelle version a la même page, sans code. En attendant le code, une roue tourne à la place du QR code, et « Plus tard » est choisi d’office (en préparation).</Note>
       </Spec>
     </Grid>
   </>
@@ -153,7 +165,7 @@ export const TvCartes = () => (
   <>
     <H id="tele-cartes" t="Cartes et profils">Les mêmes sur Android TV, Apple TV et LG, montrés à moitié taille. En blanc : l’élément choisi à la télécommande.</H>
     <Grid>
-      <Spec regles={[['Choisi', 'Une carte ou un profil choisi se met entre les crochets rouges du logo et grandit de 6 %.']]} wide t="Profils" p={`${LG} (.tile, .agebadge)`}>
+      <Spec regles={[['Choisi', 'Une image choisie se met entre les crochets rouges du logo et grandit de 6 % : carte, profil, avatar, photo ronde d’une personne, épisode du lecteur. Ni bord blanc ni anneau rouge. Pour les avatars, les personnes et les épisodes du lecteur : en préparation.']]} wide t="Profils" p={`${LG} (.tile, .agebadge)`}>
         <div className="tv tv-ligne" style={{ alignItems: 'flex-start', gap: 56 }}>
           <Profil nom="Camille" couleur="#dc2626" actuel />
           <Profil nom="Léa" couleur="#2563eb" age={12} choisi />
@@ -192,7 +204,7 @@ export const TvCartes = () => (
           ))}
         </div>
       </Spec>
-      <Spec t="Film d’une saga" use="Dans la page d’une saga. En préparation" regles={[['À suivre', 'Pastille rouge en haut à droite, à 12 px des bords. Un seul film la porte : le prochain à voir.'], ['Texte', 'Le titre, puis l’année et la durée, puis la note.']]} p={`${LG} (.next, .cs)`}>
+      <Spec t="Film d’une saga" use="Dans la page d’une saga. En préparation" regles={[['À suivre', 'Pastille rouge en haut à droite, à 12 px des bords. Un seul film la porte : le prochain à voir. Dans la saga d’une fiche, le film ouvert porte « Actuel ».'], ['Texte', 'Le titre, puis l’année et la durée, puis la note.']]} p={`${LG} (.next, .cs)`}>
         <div className="tv tv-ligne" style={{ gap: 36, alignItems: 'flex-start' }}>
           {[['La Marée', '1977 · 2 h 01', '★ 8,2'], ['La Marée 2', '1980 · 2 h 04', '★ 8,4']].map(([nom, duree, note], i) => (
             <div key={nom} style={{ width: 184 }}>
@@ -244,7 +256,7 @@ export const TvCartes = () => (
         </div>
         <Note>« Introuvable » a les couleurs de « Trop récent ». Sous une affiche, la même en plus petit. La fenêtre d’une demande et l’historique du site suivent les mêmes couleurs.</Note>
       </Spec>
-      <Spec regles={[['Carte', 'Carte de 296 × 166 px, 44 px entre les cartes. Le logo est entier, sur fond sombre.'], ['Étoile', 'Jaune #facc15 et pleine pour une chaîne favorite, comme sur le site : sur la carte, dans la liste des chaînes et sur le bouton du lecteur.']]} t="Chaîne en direct" use="L’étoile jaune : une chaîne favorite. Télés : en préparation" p={`${LG} (.tvc)`}>
+      <Spec regles={[['Carte', 'Carte de 296 × 166 px, 44 px entre les cartes. Le logo est entier, sur fond sombre.'], ['Étoile', 'Jaune #facc15 et pleine pour une chaîne favorite, comme sur le site : sur la carte, dans la liste des chaînes et sur le bouton du lecteur.'], ['Titres', '« Favoris 1 », puis « Autres chaînes 10 », sans y répéter les favoris. Le nombre est en gris.'], ['Match', 'Sans logo : l’icône du sport, puis le nom de la rencontre en dessous.']]} t="Chaîne en direct" use="L’étoile jaune : une chaîne favorite. Télés : en préparation" p={`${LG} (.tvc)`}>
         <div className="tv tv-ligne" style={{ gap: 44 }}>
           {['Exemple Sport', 'Exemple Info'].map((nom, i) => (
             <div key={nom}>
@@ -346,10 +358,10 @@ export const TvCartes = () => (
         </div>
         <Note>Les deux vignettes reliées par un trait, la raison au milieu, dans la couleur de la rangée.</Note>
       </Spec>
-      <Spec wide t="Chiffres de « Mon année »" use="Un seul grand chiffre rouge, le reste en blanc dans des cases. En préparation" p={`${LG} (.big, .yf)`}>
+      <Spec wide t="Chiffres de « Mon année »" use="Un seul grand chiffre rouge, en 72 px, le reste en blanc dans des cases. Heures et minutes ; les cases passent à la ligne si la place manque. En préparation" p={`${LG} (.big, .yf)`}>
         <div className="tv tv-ligne" style={{ gap: 28 }}>
           <div style={{ marginRight: 40 }}>
-            <div className="tv-grand">73 h</div>
+            <div className="tv-grand">73 h 20</div>
             <div className="tv-petit">regardées en 2026</div>
           </div>
           {CHIFFRES.map(([nombre, nom]) => (
@@ -539,6 +551,7 @@ export const TvLecteur = () => (
             </div>
           </div>
         </div>
+        <Note>Code tapé : le titre du salon s’écrit dessous. Pendant l’entrée, une petite roue tourne dans le bouton ou la carte. En préparation.</Note>
       </Spec>
       <Spec t="Messages du salon" use="Sur la vidéo, en haut à gauche : 96 px et 56 px du bord" p={`${LG} (.pn)`}>
         <div className="tv tv-colonne">
@@ -547,7 +560,7 @@ export const TvLecteur = () => (
           </div>
           <div className="tv-message" style={{ color: '#a1a1a1' }}>Paul a rejoint le salon</div>
         </div>
-        <Note>Un message s’efface après 8 s. « Écrire un message » montre les quatre derniers (en préparation).</Note>
+        <Note>Un message s’efface après 8 s. « Écrire un message » montre les quatre derniers. Chat fermé par l’hôte : la ligne reste, en gris, avec « Le chat est désactivé ». En préparation.</Note>
       </Spec>
       <Spec t="Invitation" use="Sur la vidéo, en haut à droite" p={`${LG} (.inv)`}>
         <div className="tv">

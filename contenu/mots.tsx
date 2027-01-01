@@ -21,6 +21,7 @@ export const Mots = () => (
             ['Profil en cours', 'Il ne se supprime pas : « Le profil en cours d’utilisation ne peut pas être supprimé : passe d’abord sur un autre profil. »'],
           ['Suite d’une liste en panne', 'Les titres déjà là restent, avec « La suite n’a pas pu être chargée. » et « Réessayer ».'],
           ['Limite d’âge', '« Restriction d’âge », « Aucune restriction ». Pour le code : « Changer le code », puis « Retirer le code ».'],
+          ['Nouveau profil', 'Le nom est vide et choisi à l’ouverture. « Créer le profil » et « Enregistrer » restent grisés tant qu’il est vide. En préparation à la télé.'],
           ['Mentions', 'En bas de page ou dans « À propos » : la phrase demandée par TMDB, puis la licence.'],
         ]}
       />
@@ -33,7 +34,7 @@ export const Mots = () => (
           ['Suite d’une fiche', 'Saga, distribution, vidéos, titres similaires.'],
           ['Top 10', '« Top 10 de Movix », ouvert sur « Semaine ».'],
           ['Affiche absente', 'Le titre est écrit dans la case.'],
-          ['Recherche', 'Les sagas, puis les personnes, au-dessus des titres. Une rangée vide ne se montre pas. Une saga avec un film pour adultes ne se montre jamais. Le début d’un mot suffit : « inter » trouve Interstellar. Rien de tapé : les 8 dernières recherches du profil, avec « Tout effacer ».'],
+          ['Recherche', 'Les sagas, puis les personnes, au-dessus des titres. Une rangée vide ne se montre pas. Une saga avec un film pour adultes ne se montre jamais. Le début d’un mot suffit : « inter » trouve Interstellar. Rien de tapé : les 8 dernières recherches du profil, avec « Tout effacer ». En panne : « Réessayer ».'],
           ['Rangées', 'Accueil, Films, Séries et Animés ont les mêmes rangées, les mêmes noms et le même ordre partout. La liste est écrite une seule fois, dans src/data/rows.json. « Reprendre » vient toujours avant. Un titre ne se montre qu’une fois par page, sauf dans un Top 10 ou s’il resterait moins de 8 titres dans la rangée. Une rangée vide ne se montre pas. En préparation.'],
           ['Listes', 'On coche et décoche ; la fenêtre reste ouverte jusqu’à « Terminé ». Pour en créer une : « Nouvelle liste ».'],
           ['Résumé d’une saga', '« 9 films, 1977 – 2019, 20 h 11 au total, ★ 7,3 en moyenne », puis les films vus. Son nom s’écrit sans « - Saga ».'],

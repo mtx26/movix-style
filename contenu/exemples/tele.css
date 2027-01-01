@@ -80,7 +80,7 @@
 .tv-infos { display: flex; flex-wrap: wrap; column-gap: 28px; font-weight: 500; color: var(--muted); }
 .tv-infos span:first-child { color: var(--text); }
 
-.tv-grand { font: 800 110px/116px 'Bricolage télé', sans-serif; letter-spacing: -.02em; color: var(--red); }
+.tv-grand { font: 800 72px/80px 'Bricolage télé', sans-serif; letter-spacing: -.02em; color: var(--red); }
 .tv-chiffre { width: 258px; height: 188px; padding: 24px; border-radius: 14px; background: var(--panel); }
 .tv-chiffre b { display: block; margin-bottom: 8px; font: 700 52px/60px 'Bricolage télé', sans-serif; }
 .tv-chiffre span { font-weight: 500; font-size: 24px; line-height: 30px; color: var(--muted); }
@@ -131,7 +131,9 @@
 .tv-edit { width: 300px; text-align: center; color: var(--muted); }
 .tv-edit.choisi { color: var(--text); }
 .tv-anneau { position: relative; width: 280px; height: 280px; padding: 10px; margin: 16px auto 24px; border: 6px solid var(--line); border-radius: 50%; }
-.tv-edit.choisi .tv-anneau { border-color: var(--red); transform: scale(1.08); }
+.tv-edit { margin-left: 32px; }
+.tv-anneau.tv-carte > svg { top: -24px; bottom: auto; left: -48px; width: 30px; height: 316px; }
+.tv-anneau.tv-carte > svg + svg { left: auto; right: -48px; }
 .tv-anneau .tv-rond { width: 248px; height: 248px; margin: 0; font-size: 104px; }
 .tv-crayon { position: absolute; right: -6px; top: -6px; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #2b2b2b; }
 .tv-edit.choisi .tv-crayon { background: var(--text); color: var(--ink); }

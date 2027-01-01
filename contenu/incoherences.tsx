@@ -456,6 +456,14 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         but: 'Les mêmes sur les trois télés.',
       },
       {
+        titre: 'Image choisie',
+        ou: 'Android TV, LG',
+        prepare: true,
+        texte: 'Une photo de personne et un épisode du lecteur ont un bord blanc, un avatar un anneau rouge. Une affiche a les crochets.',
+        but: 'Les crochets rouges et 6 % de plus partout : un seul signe pour « choisi ».',
+        fichiers: 'app-webos/src/app/ui/style.css (.cast, .avt, .edit, .epc)',
+      },
+      {
         titre: 'Gérer les profils',
         ou: 'Android TV, LG',
         prepare: true,

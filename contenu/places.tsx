@@ -30,7 +30,7 @@ export const PlacesTele = () => (
         ['Image de fond', 'Fiche et carte CinéGraph : en haut à droite, 1280 × 800, fondue vers le noir du côté du texte. Le bandeau l’a sur toute la largeur et 780 px de haut, pour la bande-annonce. « Au hasard » la garde sur tout l’écran.'],
         ['Bandeau de l’accueil', 'Titre sur une ligne. Résumé sur 760 px, deux lignes au plus, en 27 px. La largeur est la même sur les trois télés ; un mot peut quand même passer à la ligne un peu plus tôt, car chaque télé dessine ses lettres.'],
         ['Fiche et saga', 'Texte sur 920 px, trois lignes de résumé au plus. 52 px au-dessus d’un titre de rangée. En attendant la suite, le titre, l’image et le résumé de la carte sont déjà là.'],
-        ['Infos sous le titre', 'Dans cet ordre : année, âge, note, saisons, épisodes sortis, genres, statut. Deux genres au plus, CinéGraph compris. Chacun garde sa majuscule : « Drame, Policier ».'],
+        ['Infos sous le titre', 'Dans cet ordre : année, âge, note, note Movix, durée ou saisons, épisodes sortis, genres, réalisateur d’un film, statut. La note Movix et le réalisateur sont en préparation. Deux genres au plus, CinéGraph compris. Chacun garde sa majuscule : « Drame, Policier ».'],
         ['Sélection à l’ouverture', 'Une page à onglets s’ouvre sur son onglet choisi, comme Top 10 et le calendrier. Les autres, sur leur première carte, avec le titre de la page visible en entier. Pas sur le champ de recherche ni sur le bouton du haut. Sans carte en haut, le bouton principal : « Relancer » pour « Au hasard ». WatchParty s’ouvre sur le code. Une carte CinéGraph s’ouvre sur « Voir la fiche » (en préparation).'],
         ['Mon année', 'La page s’ouvre sur le choix de l’année.'],
         ['Chargement, « Qui regarde ? »', 'Au centre de l’écran.'],
@@ -40,6 +40,7 @@ export const PlacesTele = () => (
     <Groupe nom="Rangées et grilles">
       <Regles liste={[
         ['Rangées de l’accueil', 'Sous le bandeau, à partir de 504 px du haut. 36 px entre les cartes, 36 px entre le titre et ses cartes, 44 px entre le bas des images d’une rangée et le titre de la suivante.'],
+        ['Épisodes d’une fiche', '36 px entre les images. « Maintenir OK pour les options » reste affiché à droite, à hauteur des saisons. En préparation.'],
         ['Grille d’affiches', '7 affiches par ligne, 44 px entre elles. 56 px entre les lignes ; 44 px quand le nom est écrit sous l’affiche.'],
       ]} />
     </Groupe>
@@ -50,6 +51,9 @@ export const PlacesTele = () => (
         ['Mise à jour', 'La version installée, « Rechercher une mise à jour », et « Voir la nouvelle version » quand il y en a une. Une vérification par jour au plus. En préparation sur LG.'],
         ['Choix de la source', 'La qualité est écrite quand elle est connue.'],
         ['CinéGraph', 'Une étiquette dit le type au centre : « Film », « Série » ou « Artiste ». Sa couleur change avec le type sur le site seulement.'],
+        ['Panneaux du lecteur', 'Fond plein #151515, sans transparence. En préparation.'],
+        ['Épisodes du lecteur', 'Le numéro en haut à gauche de chaque image : « É3 ». En préparation.'],
+        ['Aucune source', 'La raison, puis un QR code qui ouvre le titre sur le site. En préparation.'],
         ['Décalage des sous-titres', 'Par pas de 0,5 s ou 3 s, avec « Réinitialiser ».'],
       ]} />
     </Groupe>
