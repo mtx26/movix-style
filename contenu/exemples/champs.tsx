@@ -132,7 +132,7 @@ export const Fields = () => {
               label="Exemple"
               tabs={[
                 { id: 'watchlist', label: 'À voir', count: 12 },
-                { id: 'history', label: 'Historique' },
+                { id: 'history', label: 'En cours', count: 3 },
               ]}
               active={tab}
               onChange={st}

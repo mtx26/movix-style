@@ -405,6 +405,22 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
     'Applis',
     [
       {
+        titre: 'Trois états d’un titre',
+        ou: 'Partout',
+        prepare: true,
+        texte:
+          '« À voir », « Déjà vu » et « Historique » se recoupaient : un titre pouvait être à deux endroits. Les télés n’avaient pas d’endroit pour les titres commencés.',
+        but: '« À voir », « En cours », « Vu » : un seul à la fois, avec les mêmes noms et le même ordre partout.',
+        fichiers: 'Profile.tsx, profile/HistoryTab.tsx, app-webos/…/library.tsx, app-tv/…/ui/library, app-tvos/…/LibraryScreen.swift',
+      },
+      {
+        titre: 'Bouton d’une alerte de film déjà posée',
+        ou: 'Site et télés',
+        texte: 'Le site écrit « Alerte activée », les télés « Ne plus me prévenir ».',
+        but: 'Le même mot partout.',
+        fichiers: 'MovieAlertButton.tsx, app-tv/…/strings_explore.xml, app-tvos/…/MovieAlertButton.swift',
+      },
+      {
         titre: 'Appli mobile',
         ou: 'Téléphone',
         prepare: true,

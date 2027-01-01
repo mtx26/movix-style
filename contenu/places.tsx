@@ -41,6 +41,7 @@ export const PlacesTele = () => (
       <Regles liste={[
         ['Rangées de l’accueil', 'Sous le bandeau, à partir de 504 px du haut. 36 px entre les cartes, 36 px entre le titre et ses cartes, 44 px entre le bas des images d’une rangée et le titre de la suivante.'],
         ['Épisodes d’une fiche', '36 px entre les images. « Maintenir OK pour les options » reste affiché à droite, à hauteur des saisons. En préparation.'],
+        ['Onglet « En cours »', '« Maintenir OK pour les options » à droite, à hauteur du titre. Après « Retirer », la sélection va à l’affiche voisine, ou à l’onglet si la liste est vide. En préparation.'],
         ['Grille d’affiches', '7 affiches par ligne, 44 px entre elles. 56 px entre les lignes ; 44 px quand le nom est écrit sous l’affiche.'],
       ]} />
     </Groupe>

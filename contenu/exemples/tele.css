@@ -152,3 +152,8 @@
 .tv-cote .tv-petit { padding: 12px 24px; }
 .tv-choix { margin-bottom: 8px; padding: 18px 24px; border-radius: 20px; }
 .tv-choix.mal { color: #f87171; }
+.tv-encours { position: relative; width: 184px; border-radius: 14px; overflow: hidden; }
+.tv-encours img { display: block; }
+.tv-encours span { position: absolute; left: 8px; right: 8px; top: 8px; padding: 2px 0; border-radius: 8px; background: rgba(10,10,10,.7); font-weight: 700; font-size: 19px; line-height: 28px; text-align: center; white-space: nowrap; }
+.tv-encours i { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255,255,255,.3); }
+.tv-encours b { display: block; height: 100%; background: var(--red); }

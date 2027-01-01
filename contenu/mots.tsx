@@ -18,6 +18,7 @@ export const Mots = () => (
             ['Source en panne', '« Cette source ne marche pas, essai de la suivante… » Aucune question avant la dernière source. En préparation.'],
             ['Épisode pas encore sorti', 'Aujourd’hui ou demain, avec l’heure : « À venir · aujourd’hui à 21:00 ». En préparation sur les télés.'],
             ['Alertes de sortie', 'Une seule à la fois : la première sortie, puis « Et 2 autres sorties. » En préparation sur le site.'],
+            ['M’alerter pour un film', '« Quelle sortie attends-tu ? » : « Sortie à la maison » ou « Sortie au cinéma », avec la date, ou « Date à venir ». Puis le délai : « Le jour même », « 1 jour avant », « 7 jours avant ». Si la date change, l’alerte suit. En préparation.'],
             ['Profil en cours', 'Il ne se supprime pas : « Le profil en cours d’utilisation ne peut pas être supprimé : passe d’abord sur un autre profil. »'],
           ['Suite d’une liste en panne', 'Les titres déjà là restent, avec « La suite n’a pas pu être chargée. » et « Réessayer ».'],
           ['Limite d’âge', '« Restriction d’âge », « Aucune restriction ». Pour le code : « Changer le code », puis « Retirer le code ».'],
@@ -29,6 +30,9 @@ export const Mots = () => (
     <Groupe id="ordre" nom="Le contenu et son ordre, sur tous les appareils">
       <Regles
         liste={[
+          ['États d’un titre', 'Un seul à la fois. « À voir » : ajouté, pas commencé. « En cours » : commencé, à partir de 5 %. « Vu » : film fini, ou série dont tous les épisodes sortis sont vus. Une nouvelle saison sortie remet la série dans « En cours », avec « Nouvelle saison ». En préparation.'],
+          ['Ma liste et profil', 'À voir, En cours, Vu, puis Favoris, et les listes. Sur le site, « Alertes » vient avant « Listes ». Plus de « Déjà vu » ni d’« Historique ». En préparation.'],
+          ['Retirer d’« En cours »', '« Retirer » enlève le titre d’ici et de « Reprendre », et garde la progression. Il revient à la prochaine lecture. Site : un bouton sur la ligne. Télé : dans le menu d’appui long. En préparation.'],
           ['Boutons d’une fiche', 'Regarder, Bande-annonce, À voir, Favoris, Vu, Listes, CinéGraph, Mode animés. Un bouton absent d’un appareil est sauté.'],
           ['Vote d’une fiche, à la télé', '« J’aime » et « Je n’aime pas », avec leur nombre, après CinéGraph. Choisi : le nom apparaît. Voté : le pouce est plein, sans vert ni rouge. OK encore retire le vote ; un seul vote par compte. Nombres non reçus : les icônes seules, jamais un faux « 0 ». Sans compte : « Connecte-toi pour voter. » Échec : « Ton vote n’est pas passé. Réessaie. » Rangée trop longue : elle glisse. En préparation.'],
           ['Suite d’une fiche', 'Saga, distribution, vidéos, titres similaires.'],

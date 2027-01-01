@@ -118,6 +118,11 @@ export const Buttons = () => {
             <DetailsActionButton icon={Share2} label="Partager" />
           </DetailsActionRow>
           <div className="mt-5">
+            <Row label="Titre commencé ou vu : « À voir » est éteint (en préparation)">
+              <DetailsActionButton icon={Bookmark} label="À voir" disabled className="disabled:pointer-events-none disabled:opacity-50" />
+            </Row>
+          </div>
+          <div className="mt-5">
             <Row label="Rond, dans la barre collée">
               <DetailsBarIconButton icon={Bookmark} label="À voir" active fillWhenActive />
               <DetailsBarIconButton icon={Heart} label="Favoris" />

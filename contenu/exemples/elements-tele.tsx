@@ -219,6 +219,16 @@ export const TvCartes = () => (
           ))}
         </div>
       </Spec>
+      <Spec t="Titre en cours" use="Dans Ma liste, onglet « En cours ». En préparation" regles={[['Avancée', 'Une barre rouge en bas de l’affiche.'], ['Nouvelle saison', 'En haut, sur toute la largeur moins 8 px de chaque côté. Fond noir à 70 %, texte blanc.']]} p={`${LG} (.post .im .n)`}>
+        <div className="tv tv-ligne" style={{ gap: 44 }}>
+          {[40, 0].map((avance, i) => (
+            <div key={avance} className="tv-encours">
+              <img className="tv-affiche" src={POSTERS[i]} alt="" />
+              {avance ? <i><b style={{ width: `${avance}%` }} /></i> : <span>Nouvelle saison</span>}
+            </div>
+          ))}
+        </div>
+      </Spec>
       <Spec t="Affiche absente" regles={[['Titre', 'Au centre de la carte, en demi-gras de 24 px, sur 5 lignes au plus.']]} p={`${LG} (.nt)`}>
         <div className="tv tv-ligne">
           <div className="tv-affiche tv-sans">La Dernière Marée</div>
