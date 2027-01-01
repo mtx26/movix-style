@@ -133,16 +133,16 @@ export const Buttons = () => {
           <Note>Se remplit au survol. Coins de 14 px, 10 px en petit. Idée d’Animate UI, licence à respecter (voir l’en-tête du fichier).</Note>
         </Spec>
         <Spec
-          t="« Voir tous » d’une rangée"
-          use="À côté du titre d’une rangée"
+          t="« Voir tout » d’une rangée"
+          use="À côté du titre d’une rangée. Ouvre tous ses titres, en grille (en préparation)"
           p="src/components/EmblaCarousel.tsx"
-          code="flex items-center gap-1 px-3 py-1 text-xs font-medium text-gray-300 hover:text-white bg-gray-800/50 hover:bg-gray-700/70 rounded-full transition-all duration-200 border border-gray-700/50 hover:border-gray-600"
+          code="flex items-center gap-1 px-3 py-1 text-xs font-medium text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 rounded-full transition-all duration-200 border border-white/10 hover:border-gray-600"
         >
           <button
             type="button"
-            className="flex items-center gap-1 px-3 py-1 text-xs font-medium text-gray-300 hover:text-white bg-gray-800/50 hover:bg-gray-700/70 rounded-full transition-all duration-200 border border-gray-700/50 hover:border-gray-600"
+            className="flex items-center gap-1 px-3 py-1 text-xs font-medium text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 rounded-full transition-all duration-200 border border-white/10 hover:border-gray-600"
           >
-            Voir tous
+            Voir tout
             <ChevronRight className="w-3 h-3" />
           </button>
         </Spec>

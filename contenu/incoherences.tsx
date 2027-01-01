@@ -542,6 +542,15 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'pages/Search.tsx, AddToListMenu.tsx, Footer.tsx, EmblaCarousel.tsx, utils/sourceAutoSelect.ts',
       },
       {
+        titre: 'Détails de l’accueil et des salons',
+        ou: 'Site',
+        prepare: true,
+        texte:
+          '« Reprendre » a une corbeille et ne dit pas le temps qui reste. Le bandeau ne donne ni la durée ni les genres. Une rangée ne montre pas tous ses titres. Une réaction dans un salon ne dit pas qui l’envoie. Se déconnecter demande de garder le bouton appuyé.',
+        but: 'Comme sur les télés : un signe moins et « il reste 33 min », les mêmes informations dans le bandeau, « Voir tout », le nom sous la réaction, et une fenêtre de question pour se déconnecter.',
+        fichiers: 'EmblaCarousel.tsx, HeroSlider.tsx, CatalogRows.tsx, PosterGrid.tsx, FloatingReaction.tsx, ui/hold-button.tsx',
+      },
+      {
         titre: 'Rangées de l’accueil, Films, Séries et Animés',
         ou: 'Partout',
         prepare: true,

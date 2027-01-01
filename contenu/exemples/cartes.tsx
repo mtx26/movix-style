@@ -36,7 +36,12 @@ export const Cards = () => (
           <EmblaCarousel title="Top 10" items={[...ITEMS].reverse()} mediaType="movie" showRanking />
         </div>
       </Spec>
-      <Spec wide t="Reprendre" p="src/components/EmblaCarousel.tsx (isHistory)">
+      <Spec
+        wide
+        t="Reprendre"
+        regles={[['En préparation', 'Un signe moins pour retirer un titre, à la place de la corbeille. En bas de la carte, le temps qui reste : « il reste 33 min ».']]}
+        p="src/components/EmblaCarousel.tsx (isHistory)"
+      >
         <div className="overflow-hidden px-3 py-3 md:px-4">
           <EmblaCarousel
             title="Reprendre"

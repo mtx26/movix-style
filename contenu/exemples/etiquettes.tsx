@@ -18,7 +18,7 @@ export const Labels = () => (
           ))}
         </Row>
       </Spec>
-      <Spec t="Pastille" use="Fiche et bandeau : une information sur le film" p="src/components/details/DetailsPill.tsx">
+      <Spec t="Pastille" use="Fiche et bandeau : une information sur le film. Bandeau : durée ou nombre de saisons, et genres, en préparation" p="src/components/details/DetailsPill.tsx">
         <Row>
           <DetailsPill uppercase icon={<Film />}>
             Film

@@ -10,6 +10,7 @@ export const Places = () => (
       liste={[
         ['Paramètres', 'Menu à gauche, contenu à droite. Au téléphone, le menu passe en bas.'],
         ['Message d’un salon WatchParty', 'Sur la vidéo, en haut au centre, avec ses boutons dedans. Fond noir à 80 %. À la télé, en haut à gauche et sans bouton.'],
+        ['Réaction dans un salon', 'Le nom de la personne est écrit sous l’emoji, sur une étiquette noire. Site : en préparation.'],
         ['Recherche, Top 10', 'Titre et champ au centre.'],
       ]}
     />
