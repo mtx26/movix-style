@@ -615,7 +615,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Site',
         voulu: true,
         texte:
-          'Télécharger, partager, « J’aime », la liste des alertes de sortie, les pages 4K, Suggestions et France TV, publier une liste, proposer et voter dans les demandes, le quiz de « Mon année » et les réglages avancés du lecteur. Pourquoi : le projet les garde au site pour l’instant.',
+          'Télécharger, partager, les commentaires, la liste des alertes de sortie, les pages 4K, Suggestions et France TV, publier une liste, proposer et voter dans les demandes, le quiz de « Mon année » et les réglages avancés du lecteur. Pourquoi : le projet les garde au site pour l’instant.',
         but: 'Leur absence à la télé n’est pas un oubli.',
       },
       {

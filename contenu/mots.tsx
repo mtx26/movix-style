@@ -29,6 +29,7 @@ export const Mots = () => (
       <Regles
         liste={[
           ['Boutons d’une fiche', 'Regarder, Bande-annonce, À voir, Favoris, Vu, Listes, CinéGraph, Mode animés. Un bouton absent d’un appareil est sauté.'],
+          ['Vote d’une fiche, à la télé', '« J’aime » et « Je n’aime pas », avec leur nombre, après CinéGraph. Choisi : le nom apparaît. Voté : le pouce est plein, sans vert ni rouge. OK encore retire le vote ; un seul vote par compte. Nombres non reçus : les icônes seules, jamais un faux « 0 ». Sans compte : « Connecte-toi pour voter. » Échec : « Ton vote n’est pas passé. Réessaie. » Rangée trop longue : elle glisse. En préparation.'],
           ['Suite d’une fiche', 'Saga, distribution, vidéos, titres similaires.'],
           ['Top 10', '« Top 10 de Movix », ouvert sur « Semaine ».'],
           ['Affiche absente', 'Le titre est écrit dans la case.'],
