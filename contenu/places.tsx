@@ -29,7 +29,7 @@ export const PlacesTele = () => (
     <Groupe nom="La page">
       <Regles liste={[
         ['Marges', '168 px à gauche, 96 px à droite. Titres, rangées et boutons partent tous de la marge de gauche.'],
-        ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas. OK entre dans la page choisie. Ouvert, ses lignes sont en blanc ; fermé, elles sont en gris #6b6b6b, sauf la page en cours.', { ecarts: [['Menu de gauche', 'Apple TV']] }],
+        ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas. OK entre dans la page choisie. Ouvert, ses lignes sont en blanc ; fermé, elles sont en gris #6b6b6b, sauf la page en cours.', { ecarts: [['Après OK, le menu de gauche garde la sélection', 'Apple TV']] }],
         ['WatchParty dans le menu', 'WatchParty a son icône, sous « TV en direct ».'],
         ['Titre de page', 'À gauche, à 80 px du haut. 28 px avant ce qui suit, 44 px entre des onglets et le contenu. Trop long, il finit par « … » sans changer de taille.'],
         ['Image de fond', 'Fiche et carte CinéGraph : en haut à droite, 1280 × 800, fondue vers le noir du côté du texte. Le bandeau l’a sur toute la largeur et 780 px de haut, pour la bande-annonce. « Au hasard » la garde sur tout l’écran.'],
@@ -39,7 +39,7 @@ export const PlacesTele = () => (
         ['Sélection à l’ouverture', 'Ce que l’on vient faire sur la page : l’onglet ouvert, sinon la première carte, sinon le bouton principal. Jamais le champ de recherche. Le titre de la page reste visible en entier.'],
         ['Mon année', 'La page s’ouvre sur le choix de l’année.'],
         ['Chargement, « Qui regarde ? »', 'Au centre de l’écran.'],
-        ['Page de recherche', 'Une page de recherche a son champ en haut.', { ecarts: [['Recherche et clavier', 'Apple TV']] }],
+        ['Page de recherche', 'Une page de recherche a son champ en haut.', { ecarts: [['Le clavier de la recherche est celui d’Apple', 'Apple TV']] }],
       ]} />
     </Groupe>
     <Groupe nom="Ordre et noms">
@@ -65,10 +65,10 @@ export const PlacesTele = () => (
         ['Ordre des paramètres', 'Compte, Mode enfant, Sous-titres, Accueil, Menu de gauche, Lecture, Clé VIP, Clé TMDB, Langue, Mise à jour, À propos. Un onglet absent d’une télé est sauté.'],
         ['Mise à jour', 'La version installée, « Rechercher une mise à jour », et « Voir la nouvelle version » quand il y en a une. Une vérification par jour au plus. La mise à jour par code QR est la même sur Apple TV et LG.'],
         ['Choix de la source', 'La qualité est écrite quand elle est connue.'],
-        ['Panneaux du lecteur', 'Fond plein #1f1f1f, sans transparence.', { pour: ['Android TV et LG'], prepare: 'la couleur', ecarts: [['Lecteur d’Apple', 'Apple TV']] }],
+        ['Panneaux du lecteur', 'Fond plein #1f1f1f, sans transparence.', { pour: ['Android TV et LG'], prepare: 'la couleur', ecarts: [['Le lecteur est celui d’Apple', 'Apple TV']] }],
         ['Épisodes du lecteur', 'Le numéro en haut à gauche de chaque image : « É3 ».'],
         ['Aucune source', 'La raison, puis un QR code qui ouvre le titre sur le site.'],
-        ['Décalage des sous-titres', 'Par pas de 0,5 s ou 3 s, avec « Réinitialiser ».', { pour: ['Android TV et LG'], ecarts: [['Lecteur d’Apple', 'Apple TV']] }],
+        ['Décalage des sous-titres', 'Par pas de 0,5 s ou 3 s, avec « Remettre à zéro ».', { pour: ['Android TV et LG'], ecarts: [['Le lecteur est celui d’Apple', 'Apple TV']] }],
       ]} />
     </Groupe>
     <Groupe nom="Messages et menus">
@@ -77,7 +77,7 @@ export const PlacesTele = () => (
         ['Panne sous un titre', 'La phrase juste sous le titre ou les onglets, puis « Réessayer », choisi d’office. Les onglets, la liste choisie et la recherche restent. Dans le direct : « Chaînes injoignables ».'],
         ['Message court', 'En haut au centre, 8 secondes, sans bouton : il ne prend pas la télécommande.'],
         ['Fond sur la vidéo', 'Noir à 85 %, pour tout ce qui se pose sur la vidéo. Les panneaux du lecteur ont un fond plein.', { prepare: '85 % partout' }],
-        ['Menu d’appui long', 'Au centre, 800 px : l’image et le nom, puis des lignes de 80 px avec leur icône à gauche. Même fond assombri que pour une question, à 80 %.', { ecarts: [['Appui long sur une carte', 'Apple TV']] }],
+        ['Menu d’appui long', 'Au centre, 800 px : l’image et le nom, puis des lignes de 80 px avec leur icône à gauche. Même fond assombri que pour une question, à 80 %.', { ecarts: [['Le menu d’appui long est celui d’Apple', 'Apple TV']] }],
       ]} />
     </Groupe>
     <p className="mt-3">

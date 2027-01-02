@@ -60,7 +60,7 @@ export const AppleTv = () => (
         [
           'Personnes du salon',
           'Le menu et la fenêtre du système. « Retirer du salon » n’est en rouge que dans la question.',
-          { ecarts: [['Fenêtres du menu du salon', 'Apple TV']] },
+          { ecarts: [['Deux fenêtres de la WatchParty sont celles d’Apple', 'Apple TV']] },
         ],
       ]}
     />

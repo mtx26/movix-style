@@ -133,12 +133,12 @@ export const SOMMAIRE: Page[] = [
     etage: 'voulus',
     nom: 'Écarts voulus',
     titre: 'Les écarts voulus',
-    intro: 'Chaque différence gardée exprès : les appareils concernés, sa raison et sa limite. Une différence absente d’ici et de la page de l’appareil est une erreur.',
+    intro: 'Ce qui change exprès d’un appareil à l’autre, en images, et pourquoi. Une différence absente d’ici et de la page de l’appareil est une erreur.',
     pour: 'Partout',
-    parties: ECARTS.map(([id, nom, liste]) => ({
+    parties: ECARTS.map(([id, nom, liste, petites]) => ({
       id,
       nom,
-      Contenu: () => <EcartsVoulus id={id} nom={nom} liste={liste} />,
+      Contenu: () => <EcartsVoulus id={id} nom={nom} liste={liste} petites={petites} />,
       ancres: liste.map((e) => ancreEcart(e.titre)),
     })),
   },

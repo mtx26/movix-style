@@ -408,7 +408,7 @@ export const TvLecteur = () => (
   <>
     <H id="tele-lecteur" t="Questions, lecteur et salon">Les mêmes sur Android TV, Apple TV et LG, montrés à moitié taille. En blanc : l’élément choisi à la télécommande.</H>
     <Grid>
-      <Spec ecarts={[['Fenêtres du menu du salon', 'Apple TV']]} regles={[['Place', 'Dans la boîte de Movix, pas celle du système : au centre, 1040 px, boutons sous le texte. La réponse sans risque est en premier et choisie d’office. Derrière, la page est assombrie à 80 %.']]} wide t="Question" p={`${LG} (.veil, .ask)`}>
+      <Spec ecarts={[['Deux fenêtres de la WatchParty sont celles d’Apple', 'Apple TV']]} regles={[['Place', 'Dans la boîte de Movix, pas celle du système : au centre, 1040 px, boutons sous le texte. La réponse sans risque est en premier et choisie d’office. Derrière, la page est assombrie à 80 %.']]} wide t="Question" p={`${LG} (.veil, .ask)`}>
         <div className="tv">
           <div className="tv-question">
             <div className="tv-titre">Se déconnecter ?</div>
@@ -442,7 +442,7 @@ export const TvLecteur = () => (
           <span className="tv-roue" role="img" aria-label="Chargement" />
         </div>
       </Spec>
-      <Spec pour={['Android TV et LG']} ecarts={[['Lecteur d’Apple', 'Apple TV']]} wide t="Commandes du direct" use="Au bas de l’écran" regles={[['Revenir au direct', 'Seulement quand on est en retard, par exemple après une pause. À gauche, après « Direct » et la qualité.']]} p={`${LG} (.ctrl, .cb), app-webos/src/app/player/liveScreen.tsx`}>
+      <Spec pour={['Android TV et LG']} ecarts={[['Le lecteur est celui d’Apple', 'Apple TV']]} wide t="Commandes du direct" use="Au bas de l’écran" regles={[['Revenir au direct', 'Seulement quand on est en retard, par exemple après une pause. À gauche, après « Direct » et la qualité.']]} p={`${LG} (.ctrl, .cb), app-webos/src/app/player/liveScreen.tsx`}>
         <div className="tv tv-ligne" style={{ background: '#1b1f19', justifyContent: 'space-between' }}>
           <div className="tv-ligne" style={{ gap: 12 }}>
             <span className="tv-label" style={{ background: 'var(--red)' }}>Direct</span>

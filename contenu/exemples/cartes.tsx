@@ -63,7 +63,7 @@ export const Cards = () => (
       </Spec>
       <Spec
         t="Chaîne en direct"
-        ecarts={[['Chaînes en lignes', 'iPhone']]}
+        ecarts={[['La nouvelle appli iPhone utilise les éléments d’Apple', 'iPhone']]}
         p="src/pages/LiveTV.tsx"
         regles={[
           ['Carte', 'Coins de 12 px. Sans logo : une icône pâle et le nom.'],

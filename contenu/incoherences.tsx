@@ -109,8 +109,9 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Fonctions à ajouter aux télés',
         pour: ['Toutes les télés'],
-        texte: 'Il manque les commentaires, la liste des alertes, les pages 4K, Suggestions et France TV, le quiz de « Mon année », le tri du Top 10 par heures ou par vues et les réglages avancés du lecteur.',
-        but: 'Les ajouter, maquette d’abord. Les commentaires se lisent seulement. France TV vient après un essai de lecture.',
+        prepare: true,
+        texte: 'Il manque les commentaires, la liste des alertes, la page 4K, les Suggestions, le quiz de « Mon année » et le tri du Top 10 par heures ou par vues.',
+        but: 'Les trois télés les ont. Les commentaires se lisent seulement.',
       },
       {
         titre: 'Fin d’un film',
@@ -136,6 +137,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Genres et demandes de l’appli',
         pour: ['iPhone'],
+        prepare: true,
         texte: 'Un genre n’a pas la même couleur que sur le site. Commenter et demander un titre ouvrent le site.',
         but: 'Les couleurs du site, et tout dans l’appli.',
       },

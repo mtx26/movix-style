@@ -12,7 +12,7 @@ const PRINCIPES: Ligne[] = [
     'Action principale',
     'Rouge plein red-600, plus foncé au survol, même pour « Supprimer ». Jamais rouge pâle sur rouge sombre, ni bleu, violet, vert ou jaune. Seule exception : les boutons dorés du VIP et des dons.',
     {
-      ecarts: [['Couleurs d’une marque ou d’un type', 'Site']],
+      ecarts: [['Le VIP est doré et une marque garde sa couleur', 'Site']],
       exemple: (
       <OuiNon
         oui={
@@ -35,7 +35,7 @@ const PRINCIPES: Ligne[] = [
       ),
     },
   ],
-  ['Choix actif', 'Une seule règle partout, pour un onglet, une option ou une ligne de menu : rouge plein red-600, texte blanc, sans contour en plus. Les autres choix restent en gris. Un onglet a seulement un trait rouge, une liste une coche rouge. Jamais un fond rouge pâle ni une autre couleur.', { ecarts: [['Choix en cours', 'Toutes les télés'], ['Choix court', 'iPhone'], ['Barre du bas', 'iPhone']], exemple: <ChoixActif /> }],
+  ['Choix actif', 'Une seule règle partout, pour un onglet, une option ou une ligne de menu : rouge plein red-600, texte blanc, sans contour en plus. Les autres choix restent en gris. Un onglet a seulement un trait rouge, une liste une coche rouge. Jamais un fond rouge pâle ni une autre couleur.', { ecarts: [['Le choix en cours est gris à la télé, rouge sur le site', 'Toutes les télés'], ['La nouvelle appli iPhone utilise les éléments d’Apple', 'iPhone']], exemple: <ChoixActif /> }],
   [
     'Contour clavier',
     'Blanc, avec un petit écart noir.',
@@ -78,7 +78,7 @@ export const Communs = () => (
             ),
           },
         ],
-        ['Chaîne en direct', 'Une carte 16:9, avec le logo entier.', { ecarts: [['Chaînes en lignes', 'iPhone']] }],
+        ['Chaîne en direct', 'Une carte 16:9, avec le logo entier.', { ecarts: [['La nouvelle appli iPhone utilise les éléments d’Apple', 'iPhone']] }],
         ['Étoile d’une chaîne favorite', 'Jaune #facc15 et pleine.'],
         ['Note d’un film', 'Jaune #facc15, avec son étoile.', { prepare: 'à la télé' }],
         ['Âge conseillé', 'Écrit en gris, sans couleur, France TV compris.', { prepare: 'sur France TV' }],
