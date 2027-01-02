@@ -839,7 +839,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         titre: 'Questions et composants d’Apple',
         ou: 'iPhone',
         voulu: true,
-        texte: 'Dans l’appli iPhone native, en préparation, une question comme « Supprimer cette liste ? » s’ouvre dans la fenêtre d’Apple, pas dans celle de Movix. Pourquoi : ses grands boutons sont près du pouce et elle suit les réglages d’accessibilité de l’iPhone.',
+        texte: 'Dans l’appli iPhone native, en préparation, une question comme « Supprimer cette liste ? » s’ouvre dans la fenêtre d’Apple, au centre de l’écran, pas dans celle de Movix. Pourquoi : c’est celle des autres applis, et elle suit les réglages d’accessibilité de l’iPhone.',
         but: 'L’appli prend un composant d’Apple quand il apporte quelque chose. Le reste suit nos règles.',
         fichiers: 'app-ios/MovixPhone/Library/LibraryScreen.swift, Account/ProfileScreen.swift',
       },
