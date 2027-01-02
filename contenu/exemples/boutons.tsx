@@ -110,7 +110,7 @@ export const Buttons = () => {
             </DetailsButton>
           </Row>
         </Spec>
-        <Spec prepare="« À voir » éteint, « M’alerter »" t="Actions des fiches" use="Une icône et son nom, sous le titre" regles={[['Bouton activé', 'Son icône devient rouge : « À voir », Favoris, la cloche d’une alerte.']]} p="src/components/details/DetailsActionButton.tsx">
+        <Spec t="Actions des fiches" use="Une icône et son nom, sous le titre" regles={[['Bouton activé', 'Son icône devient rouge : « À voir », Favoris, la cloche d’une alerte.']]} p="src/components/details/DetailsActionButton.tsx">
           <DetailsActionRow columns={4}>
             <DetailsActionButton icon={Bookmark} label="À voir" active={a} fillWhenActive onClick={() => s(!a)} />
             <DetailsActionButton icon={Heart} label="Favoris" active={f} fillWhenActive onClick={() => sf(!f)} />
@@ -144,7 +144,6 @@ export const Buttons = () => {
         <Spec
           t="« Voir tout » d’une rangée"
           use="À côté du titre d’une rangée. Ouvre tous ses titres, en grille"
-          prepare
           p="src/components/EmblaCarousel.tsx"
           code="flex items-center gap-1 px-3 py-1 text-xs font-medium text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 rounded-full transition-all duration-200 border border-white/10 hover:border-gray-600"
         >

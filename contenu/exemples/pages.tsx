@@ -3,7 +3,7 @@ import { H, Pic, Regles } from '../../page/morceaux';
 export const Pages = () => (
   <>
     <H id="pages" t="Pages">
-      Captures du site avec les corrections en préparation, version du 31 décembre 2026, sans compte et hors thème de Noël. Affiches et textes : TMDB (Movix n’est ni approuvé ni certifié par TMDB).
+      Captures du site avec les changements déjà proposés au projet officiel, version du 31 décembre 2026, sans compte et hors thème de Noël. Affiches et textes : TMDB (Movix n’est ni approuvé ni certifié par TMDB).
     </H>
     <Regles
       liste={[

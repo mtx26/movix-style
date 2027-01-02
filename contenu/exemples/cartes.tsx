@@ -39,7 +39,6 @@ export const Cards = () => (
       <Spec
         wide
         t="Reprendre"
-        prepare="signe moins, temps qui reste"
         regles={[['Carte', 'Un signe moins pour retirer un titre, à la place de la corbeille. En bas de la carte, le temps qui reste : « il reste 33 min ».']]}
         p="src/components/EmblaCarousel.tsx (isHistory)"
       >
@@ -64,7 +63,6 @@ export const Cards = () => (
       </Spec>
       <Spec
         t="Chaîne en direct"
-        prepare
         ecarts={[['Chaînes en lignes', 'iPhone']]}
         p="src/pages/LiveTV.tsx"
         regles={[

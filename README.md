@@ -15,7 +15,7 @@ Ce dépôt ne contient pas Movix. Le projet est ici : [movixstream/MovixOpenSour
 | une règle des télés | `contenu/tele.tsx`, `contenu/places.tsx`, `contenu/exemples/elements-tele.tsx` |
 | une règle de l’Apple TV ou de l’iPhone | `contenu/appareils.tsx` |
 | un écart voulu, avec sa raison | `contenu/ecarts-voulus.tsx` |
-| une erreur à corriger | `contenu/incoherences.tsx` ; ajouter `prepare: true` quand la correction est dans une PR, puis `corrige: true` quand elle est dans Movix |
+| une erreur à corriger | `contenu/incoherences.tsx` ; ajouter `prepare: true` quand la correction est écrite ; retirer la ligne quand elle est dans une PR ouverte et prête du dépôt officiel, ou dans Movix |
 | la valeur d’une couleur | `contenu/nuances.ts` |
 | l’ordre des pages et des parties | `contenu/sommaire.tsx` |
 | une capture d’écran | `images/` |
@@ -58,7 +58,7 @@ npm run reprendre  # reprend tout de suite les composants de Movix
 
 ## Lien avec le code de Movix
 
-La page montre Movix tel qu'il doit être, avec les corrections de style déjà proposées, même si elles ne sont pas encore dans Movix. L'onglet « À corriger » dit où en est chaque correction.
+La page décrit Movix comme si les PR ouvertes et prêtes du [dépôt officiel](https://github.com/movixstream/MovixOpenSource) étaient fusionnées. « En préparation » veut dire : écrit, mais pas encore proposé là-bas. L'onglet « À corriger » dit ce qui ne suit pas encore les règles.
 
 `npm run reprendre` cherche les composants utilisés par la page et les copie depuis la branche écrite dans `SOURCE`, en haut de `scripts/reprendre-movix.mjs`. C'est le seul réglage à changer. Quand les corrections seront dans Movix : `movixstream/MovixOpenSource`, branche `main`. Si le résultat ne se construit plus, l'ancienne page reste en ligne.
 

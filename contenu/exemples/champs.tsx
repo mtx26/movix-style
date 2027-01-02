@@ -59,7 +59,7 @@ export const Fields = () => {
           </div>
           <Note>Le champ n’a pas de style d’erreur à lui : seul le message passe en rouge.</Note>
         </Spec>
-        <Spec t="Code parental" prepare ecarts={[['Code parental', 'Toutes les télés']]} use="Quatre chiffres" p="src/components/ParentalCodeModal.tsx">
+        <Spec t="Code parental" ecarts={[['Code parental', 'Toutes les télés']]} use="Quatre chiffres" p="src/components/ParentalCodeModal.tsx">
           <div className="space-y-5">
             <CodeParental tapes={2} />
             <div>
@@ -77,7 +77,6 @@ export const Fields = () => {
         </Spec>
         <Spec
           t="Liste de choix"
-          prepare="« À venir », une seule liste"
           use="Pour choisir une valeur parmi plusieurs"
           p="src/components/ui/select.tsx"
           code={'<Select value={langue} onChange={choisir} options={langues} placeholder="Langue" searchLabel="Chercher" emptyLabel="Rien" />'}

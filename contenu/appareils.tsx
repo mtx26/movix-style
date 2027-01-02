@@ -56,12 +56,11 @@ export const AppleTv = () => (
         [
           'Boutons du salon dans le lecteur',
           'Ce sont les boutons du lecteur d’Apple, où un texte long défile : le bouton dit seulement « Ne plus attendre », et le prénom est dans une pastille juste au-dessus. Le système choisit le premier bouton d’office.',
-          { prepare: true },
         ],
         [
           'Personnes du salon',
           'Le menu et la fenêtre du système. « Retirer du salon » n’est en rouge que dans la question.',
-          { prepare: true, ecarts: [['Fenêtres du menu du salon', 'Apple TV']] },
+          { ecarts: [['Fenêtres du menu du salon', 'Apple TV']] },
         ],
       ]}
     />

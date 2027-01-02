@@ -30,8 +30,9 @@ type Etage = 'partout' | 'appareils' | 'voulus' | 'corriger';
 type Page = { id: string; etage: Etage; nom: string; titre: string; intro: ReactNode; pour: Pour; parties: Partie[]; ancres?: string[] };
 
 const toutes = INCOHERENCES.flatMap(([, , liste]) => liste);
-const corrigees = toutes.filter((i) => i.corrige).length;
-const preparees = toutes.filter((i) => i.prepare && !i.corrige).length;
+const preparees = toutes.filter((i) => i.prepare).length;
+/** Groupes vidés : leurs liens mènent au groupe voisin. */
+const ANCIENNES: Record<string, string[]> = { site: ['doublons', 'code'] };
 const ecartsDe = (id: string, ...qui: Pour[]): Partie => ({ id, nom: 'Écarts voulus', Contenu: () => <EcartsDe id={id} qui={qui} /> });
 
 /** Les trois étages, puis ce qui reste à corriger, à part. `long` : ajouté quand il y a la place. */
@@ -146,8 +147,8 @@ export const SOMMAIRE: Page[] = [
     etage: 'corriger',
     nom: 'À corriger',
     titre: 'À corriger',
-    intro: `Ce ne sont pas des règles : ce qui ne les suit pas encore dans Movix. ${toutes.length - corrigees} à corriger, dont ${preparees} avec une correction en préparation, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}. État au 2 janvier 2027.`,
+    intro: `Ce ne sont pas des règles : ce qui ne les suit pas encore dans Movix. ${toutes.length} à corriger, dont ${preparees} avec une correction en préparation. La page décrit Movix avec les changements déjà proposés au projet officiel. État au 2 janvier 2027.`,
     pour: 'Partout',
-    parties: INCOHERENCES.map(([id, nom, liste]) => ({ id, nom, Contenu: () => <Groupe id={id} nom={nom} liste={liste} /> })),
+    parties: INCOHERENCES.map(([id, nom, liste]) => ({ id, nom, Contenu: () => <Groupe id={id} nom={nom} liste={liste} />, ancres: ANCIENNES[id] })),
   },
 ];
