@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, ChevronUp, Clapperboard, Clock, Delete, Hourglass, List, Pause, Pencil, Play, Search, Star, ThumbsDown, ThumbsUp, Users, X } from 'lucide-react';
 import { H, Grid, Note, Spec } from '../../page/morceaux';
-import { POSTERS } from '../films';
+import { FILMS, POSTERS } from '../films';
 import './tele.css';
 
 const LG = 'app-webos/src/app/ui/style.css';
@@ -476,6 +476,36 @@ export const TvLecteur = () => (
           </div>
         </div>
         <Note>Dessous, l’aide : « Retour : regarder le générique » ; « Retour : quitter » quand la vidéo est finie.</Note>
+      </Spec>
+      <Spec wide prepare t="Tu pourrais aimer" use="À la fin d’un film" regles={[['Choix', 'Les crochets rouges entourent l’affiche choisie. À droite, ses infos changent avec elle.'], ['Touches', 'OK ouvre la fiche. Retour ferme le lecteur.'], ['Suite d’une saga', 'La carte de l’épisode suivant, avec « La suite de la saga · 1980 » et un bouton blanc « Lancer le film », sans décompte.']]} p="app-webos/src/app/player/panels.tsx (Ideas)">
+        <div className="tv" style={{ background: 'linear-gradient(to top, #000 8%, rgba(0, 0, 0, .88) 60%, rgba(0, 0, 0, .6)), #3f4a3a' }}>
+          <div className="tv-titre" style={{ marginBottom: 40, fontSize: 64, lineHeight: '68px' }}>
+            Tu pourrais aimer
+          </div>
+          <div className="tv-ligne" style={{ gap: 44, alignItems: 'flex-start' }}>
+            <img className="tv-affiche" src={POSTERS[1]} alt="" />
+            <div className="tv-affiche-visee">
+              <img className="tv-affiche" src={POSTERS[2]} alt="" />
+              <Crochet />
+              <Crochet />
+            </div>
+            <img className="tv-affiche" src={POSTERS[3]} alt="" />
+            <div style={{ flex: '1 1 480px', maxWidth: 860 }}>
+              <div className="tv-titre">{FILMS[2].t}</div>
+              <div className="tv-infos" style={{ margin: '12px 0 14px' }}>
+                <span style={{ color: 'inherit' }}>2008</span>
+                <span>Tous publics</span>
+                <span style={{ color: '#facc15' }}>★ 7,0</span>
+                <span>1 h 37</span>
+                <span>Action, Aventure, Drame</span>
+              </div>
+              <div className="tv-texte" style={{ margin: '0 0 24px' }}>
+                La description du film, sur trois lignes au plus.
+              </div>
+              <div className="tv-petit">OK : voir la fiche · Retour : quitter</div>
+            </div>
+          </div>
+        </div>
       </Spec>
       <Spec wide t="Tu regardes toujours ?" use="Retour quitte le lecteur, comme « Arrêter »" p={`${LG} (.ask.page)`}>
         <div className="tv" style={{ background: '#13160f' }}>

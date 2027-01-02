@@ -84,6 +84,7 @@ export const Communs = () => (
         ['Âge conseillé', 'Écrit en gris, sans couleur, France TV compris.', { prepare: 'sur France TV' }],
         ['Message du lecteur', 'En haut à gauche, quelques secondes, sans arrêter la vidéo.'],
         ['« Tu regardes toujours ? »', 'Cette question prend tout l’écran, car la lecture est arrêtée et on doit la lire de loin. La vidéo est assombrie derrière, sans boîte. L’image et le titre de l’épisode suivant sont montrés. « Continuer » est choisi d’office.'],
+        ['Fin d’un film', '« Tu pourrais aimer » propose trois films. Celui qui est choisi montre son titre, son année, son âge, sa note, sa durée, trois genres au plus et sa description. L’ouvrir mène à sa fiche : rien ne démarre tout seul. Pour un film d’une saga, « La suite de la saga » passe avant, sans décompte. Rien ne s’affiche pendant le générique, pour laisser le regarder, ni dans un salon.', { prepare: true }],
         ['Réaction dans un salon', 'Le nom de la personne est écrit sous l’emoji, sur une étiquette noire.'],
         ['CinéGraph', 'Une étiquette grise dit le type au centre : « Film », « Série » ou « Artiste ». Chaque raison a sa couleur, la même partout.', { prepare: 'l’étiquette grise sur le site' }],
       ]}

@@ -30,6 +30,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Étoile de la note Movix',
         pour: ['Site'],
+        prepare: true,
         texte: 'Sur une fiche, l’étoile de la note Movix est rouge. Celle de TMDB est jaune, et les télés passent les deux en jaune.',
         aujourdhui: <Star className="h-5 w-5 text-red-400" fill="currentColor" />,
         but: <Star className="h-5 w-5 text-yellow-400" fill="currentColor" />,
@@ -52,6 +53,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Boutons blancs avant la vidéo',
         pour: ['Site'],
+        prepare: true,
         texte: 'Pendant le chargement, « Lancer maintenant » est blanc. Sur l’écran d’un titre pas encore sorti, le bouton principal aussi.',
         but: 'Rouge plein, comme tout bouton principal : la vidéo n’est pas encore là.',
         fichiers: 'src/components/watch/loading/WatchLoadingScreen.tsx, WatchNotFoundScreen.tsx',
@@ -112,9 +114,10 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       },
       {
         titre: 'Fin d’un film',
-        pour: ['Toutes les télés'],
-        texte: 'Sans suite, la télé ferme le lecteur. Le site propose un film.',
-        but: 'Proposer un film comme le site, sans le lancer tout seul. Maquette d’abord.',
+        pour: ['Site', 'Toutes les télés'],
+        prepare: true,
+        texte: 'À la fin d’un film, la télé ferme le lecteur. Le site propose un seul film.',
+        but: '« Tu pourrais aimer » partout, avec trois films au choix. La suite d’une saga passe avant. Rien ne démarre tout seul.',
       },
       {
         titre: 'Chaînes impossibles à lire',

@@ -56,6 +56,9 @@
 
 .tv-rangee { margin-bottom: 24px; font-size: 30px; line-height: 38px; }
 .tv-affiche { width: 184px; height: 276px; border-radius: 12px; object-fit: cover; }
+.tv-affiche-visee { position: relative; flex: none; transform: scale(1.06); }
+.tv-affiche-visee > svg { position: absolute; top: -12px; left: -24px; width: 28px; height: 300px; }
+.tv-affiche-visee > svg + svg { left: auto; right: -24px; transform: scaleX(-1); }
 .tv-nom { margin-top: 16px; font-size: 24px; line-height: 30px; }
 .tv-detail { font-weight: 400; font-size: 22px; line-height: 30px; color: var(--muted); }
 .tv-personne { width: 224px; text-align: center; }
