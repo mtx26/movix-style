@@ -9,28 +9,35 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
     'Entre le site et les télés',
     [
       {
-        titre: 'Fonctions seulement sur le site',
-        pour: ['Site'],
+        titre: 'Fonctions absentes des télés',
+        pour: ['Toutes les télés'],
         difference:
-          'Télécharger, partager, les commentaires, la liste des alertes de sortie, les pages 4K, Suggestions et France TV, publier une liste, proposer et voter dans les demandes, le quiz de « Mon année » et les réglages avancés du lecteur.',
-        pourquoi: 'Le projet les garde au site pour l’instant.',
-        regle: 'Leur absence à la télé n’est pas un oubli.',
+          'Télécharger, partager, publier une liste, proposer et voter dans les demandes, et la courbe des moments les plus vus.',
+        pourquoi: 'Une télé a peu de place et pas de messagerie, et on y écrit mal. Le vote a un contrôle anti-robot. La courbe n’y est pas utile.',
+        regle: 'Leur absence n’est pas un oubli. Les autres fonctions du site arrivent sur les télés : voir « À corriger ».',
       },
       {
         titre: 'Fin de vidéo',
         pour: ['Site', 'Toutes les télés'],
         difference:
-          'Sans suite, la télé ferme le lecteur. Le site propose un film. L’écran « Tu regardes toujours ? » garde l’image de l’épisode, sans boîte.',
+          'L’écran « Tu regardes toujours ? » garde l’image de l’épisode, sans boîte.',
         pourquoi: 'C’est un choix du projet.',
         regle: '« Continuer » est choisi d’office sur cet écran.',
+      },
+      {
+        titre: 'Choix en cours',
+        pour: ['Toutes les télés'],
+        difference: 'Dans les paramètres et les listes, le choix en cours a un fond gris, pas rouge.',
+        pourquoi: 'L’élément visé par la télécommande est blanc : avec du rouge en plus, on le verrait moins bien.',
+        regle: 'Blanc : où est la télécommande. Gris : ce qui est choisi. Un interrupteur allumé reste rouge.',
       },
       {
         titre: 'TV en direct',
         pour: ['Site', 'Toutes les télés'],
         difference:
-          'La télé montre seulement les chaînes qu’elle peut lire : certaines s’ouvrent dans une page web. L’avertissement et l’encart VIP restent sur le site.',
+          'Certaines chaînes s’ouvrent dans une page web. La télé les montre avec « Seulement sur le site », sans les lancer. L’avertissement et l’encart VIP restent sur le site.',
         pourquoi: 'L’appli de la télé ne sait pas lire ces pages.',
-        regle: 'Ne pas montrer une chaîne qui ne marchera pas.',
+        regle: 'Dire avant d’appuyer qu’une chaîne ne se lance pas ici.',
       },
       {
         titre: 'WatchParty',
@@ -54,7 +61,7 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
         difference:
           'Le site a bien plus de réglages, avec une recherche. La télé peut demander « Qui regarde ? » à chaque lancement ; le site garde le dernier profil.',
         pourquoi: 'Une télécommande se prête mal aux longues listes, et une télé sert à toute la famille, un téléphone à une seule personne.',
-        regle: 'La télé garde les réglages utiles, plus ceux de son menu de gauche.',
+        regle: 'La télé garde les réglages utiles, plus ceux de son menu de gauche. Un QR code ouvre le reste sur le téléphone.',
       },
     ],
   ],
@@ -66,7 +73,7 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
         titre: 'Couleurs d’une marque ou d’un type',
         pour: ['Site'],
         difference:
-          'Le doré du VIP et des dons, les boutons Google, Discord et Telegram, les types du calendrier, les chaînes et les âges de France TV, le bilan « Mon année », avec son choix d’année en bleu clair sur le site. L’orange de Firefox et de VLC reste sur leur icône.',
+          'Le doré du VIP et des dons, les boutons Google, Discord et Telegram, les types du calendrier et le bilan « Mon année ».',
         pourquoi: 'La couleur dit de quoi on parle.',
         regle: 'Jamais pour montrer un choix actif ou un bouton de Movix.',
       },
@@ -74,7 +81,7 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
         titre: 'Genres en couleur',
         pour: ['Site', 'iPhone'],
         difference:
-          'Chaque genre a une tuile de couleur avec ses affiches, sur le site et dans l’appli iPhone native, en préparation. Ces couleurs ne veulent rien dire.',
+          'Chaque genre a une tuile de couleur avec ses affiches, sur le site et dans l’appli iPhone native, en préparation. Ces couleurs ne veulent rien dire, mais un genre a la même partout.',
         pourquoi: 'On repère un genre sans lire.',
         regle: 'Seulement pour les tuiles de genre. Le nom est blanc et reste lisible sur la couleur.',
         fichiers: 'src/components/EmblaCarouselGenres.tsx, src/utils/genreTiles.ts, app-ios/MovixPhone/Search/SearchScreen.swift',
@@ -106,8 +113,8 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
         titre: 'Décor de saison',
         pour: ['Site'],
         difference: 'Noël et Halloween changent le décor du site seulement.',
-        pourquoi: 'C’est un décor, il ne change aucune règle.',
-        regle: 'Les règles valent hors décor.',
+        pourquoi: 'C’est un décor de quelques jours.',
+        regle: 'Le décor passe au-dessus des règles, le temps de la fête.',
       },
     ],
   ],

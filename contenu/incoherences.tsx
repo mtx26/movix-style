@@ -390,6 +390,30 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'pages/Search.tsx',
       },
       {
+        titre: 'Couleurs en trop',
+        pour: ['Site'],
+        texte: 'L’icône de Firefox et de VLC est orange. Sur France TV, chaque chaîne et chaque âge a sa couleur. Dans « Mon année », l’année choisie est en bleu clair. Dans CinéGraph, l’étiquette du type change de couleur.',
+        but: 'Icônes blanches, étiquettes grises, année choisie en rouge plein.',
+      },
+      {
+        titre: 'Genres du bandeau',
+        pour: ['Site'],
+        texte: 'Pour un film, le bandeau de l’accueil montre deux genres. Sa fiche et les télés en montrent trois.',
+        but: 'Trois pour un film, deux pour une série, partout.',
+      },
+      {
+        titre: 'Cloche d’une alerte',
+        pour: ['Site', 'Toutes les télés'],
+        texte: 'Une alerte posée change la cloche sur le site et l’Apple TV, pas sur LG ni Android TV. Dans la barre du haut du site, un film n’a pas de cloche.',
+        but: 'Une cloche blanche qui change partout, et dans la barre du haut d’un film aussi.',
+      },
+      {
+        titre: 'Fond des messages d’un salon',
+        pour: ['Site'],
+        texte: 'Noir à 80 % sur le site, à 85 % à la télé.',
+        but: '85 % partout.',
+      },
+      {
         titre: 'Site ouvert sur une télé',
         pour: ['Site'],
         prepare: true,
@@ -470,6 +494,36 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         prepare: true,
         texte: 'La télé laisse choisir une autre couleur que le rouge, dans « Apparence ».',
         but: 'Un seul rouge partout. Le réglage disparaît, et l’onglet « Apparence » de la télé avec lui.',
+      },
+      {
+        titre: 'Fonctions à ajouter aux télés',
+        pour: ['Toutes les télés'],
+        texte: 'Il manque les commentaires, la liste des alertes, les pages 4K, Suggestions et France TV, le quiz de « Mon année », le tri du Top 10 par heures ou par vues et les réglages avancés du lecteur.',
+        but: 'Les ajouter, maquette d’abord. Les commentaires se lisent seulement. France TV vient après un essai de lecture.',
+      },
+      {
+        titre: 'Fin d’un film',
+        pour: ['Toutes les télés'],
+        texte: 'Sans suite, la télé ferme le lecteur. Le site propose un film.',
+        but: 'Proposer un film comme le site, sans le lancer tout seul. Maquette d’abord.',
+      },
+      {
+        titre: 'Chaînes impossibles à lire',
+        pour: ['Toutes les télés'],
+        texte: 'La télé cache les chaînes qui s’ouvrent dans une page web.',
+        but: 'Les montrer, avec « Seulement sur le site ».',
+      },
+      {
+        titre: 'Noirs, blancs, notes et coins',
+        pour: ['Toutes les télés'],
+        texte: 'Le fond est #0a0a0a, les panneaux #151515 et le texte #f4f4f0. La note d’un film est blanche. Les cartes ont des coins de 14 px.',
+        but: 'Comme le site : noir pur, #1f1f1f, blanc pur, note jaune et 12 px. À essayer sur une vraie télé avant.',
+      },
+      {
+        titre: 'Genres et demandes de l’appli',
+        pour: ['iPhone'],
+        texte: 'Un genre n’a pas la même couleur que sur le site. Commenter et demander un titre ouvrent le site.',
+        but: 'Les couleurs du site, et tout dans l’appli.',
       },
       {
         titre: 'Infos du bandeau',

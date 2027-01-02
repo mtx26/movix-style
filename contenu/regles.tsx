@@ -35,7 +35,7 @@ const PRINCIPES: Ligne[] = [
       ),
     },
   ],
-  ['Choix actif', 'Une seule règle partout, pour un onglet, une option ou une ligne de menu : rouge plein red-600, texte blanc, sans contour en plus. Les autres choix restent en gris. Un onglet a seulement un trait rouge, une liste une coche rouge. Jamais un fond rouge pâle ni une autre couleur.', { ecarts: [['Choix court', 'iPhone'], ['Barre du bas', 'iPhone']], exemple: <ChoixActif /> }],
+  ['Choix actif', 'Une seule règle partout, pour un onglet, une option ou une ligne de menu : rouge plein red-600, texte blanc, sans contour en plus. Les autres choix restent en gris. Un onglet a seulement un trait rouge, une liste une coche rouge. Jamais un fond rouge pâle ni une autre couleur.', { ecarts: [['Choix en cours', 'Toutes les télés'], ['Choix court', 'iPhone'], ['Barre du bas', 'iPhone']], exemple: <ChoixActif /> }],
   [
     'Contour clavier',
     'Blanc, avec un petit écart noir.',
@@ -81,9 +81,12 @@ export const Communs = () => (
         ],
         ['Chaîne en direct', 'Une carte 16:9, avec le logo entier.', { prepare: true, ecarts: [['Chaînes en lignes', 'iPhone']] }],
         ['Étoile d’une chaîne favorite', 'Jaune #facc15 et pleine.', { prepare: true }],
+        ['Note d’un film', 'Jaune #facc15, avec son étoile.', { prepare: 'à la télé' }],
+        ['Alerte posée', 'La cloche change, en blanc. Pas de rouge.', { prepare: true }],
+        ['Âge conseillé', 'Écrit en gris, sans couleur, France TV compris.', { prepare: 'sur France TV' }],
         ['Message du lecteur', 'En haut à gauche, quelques secondes, sans arrêter la vidéo.'],
         ['Réaction dans un salon', 'Le nom de la personne est écrit sous l’emoji, sur une étiquette noire.', { prepare: 'sur le site' }],
-        ['CinéGraph', 'Une étiquette dit le type au centre : « Film », « Série » ou « Artiste ». Chaque raison a sa couleur, la même partout.', { prepare: 'les couleurs, à la télé' }],
+        ['CinéGraph', 'Une étiquette grise dit le type au centre : « Film », « Série » ou « Artiste ». Chaque raison a sa couleur, la même partout.', { prepare: 'les couleurs à la télé, l’étiquette sur le site' }],
       ]}
     />
   </>

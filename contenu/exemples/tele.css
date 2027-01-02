@@ -6,7 +6,7 @@
 @font-face { font-family: 'Instrument télé'; font-weight: 600; src: url('../../polices/InstrumentSans-SemiBold.ttf'); }
 
 .tv + div { margin-top: 56px; }
-.tv { --ink: #0a0a0a; --panel: #151515; --line: #2a2a2a; --text: #f4f4f0; --muted: #a1a1a1; --dim: #6b6b6b; --red: #dc2626; --chip: rgba(255, 255, 255, .12);
+.tv { --ink: #000; --panel: #1f1f1f; --line: #2a2a2a; --text: #fff; --muted: #a1a1a1; --dim: #6b6b6b; --red: #dc2626; --chip: rgba(255, 255, 255, .12);
   zoom: .5; margin: -32px; padding: 48px; border-radius: 22px; background: var(--ink); color: var(--text); font: 600 27px/34px 'Instrument télé', sans-serif; }
 /* Le cadre de la page passe de 16 à 24 px. */
 @media (min-width: 640px) { .tv { margin: -48px; } }
@@ -15,7 +15,7 @@
 .tv-petit { font-weight: 500; font-size: 25px; line-height: 32px; color: var(--muted); }
 
 .tv-bouton { display: flex; align-items: center; height: 72px; padding: 0 32px; border-radius: 40px; background: var(--chip); white-space: nowrap; }
-.tv-bouton.sur-video { background: rgba(10, 10, 10, .85); }
+.tv-bouton.sur-video { background: rgba(0, 0, 0, .85); }
 .tv-onglet { position: relative; width: 360px; max-width: 100%; margin-left: 20px; padding: 18px 28px; border-radius: 20px; color: var(--muted); }
 .tv-onglet.ouvert { background: var(--chip); color: var(--text); }
 .tv-onglet.ouvert::before { content: ''; position: absolute; left: -20px; top: 19px; width: 6px; height: 32px; border-radius: 4px; background: var(--red); }
@@ -55,7 +55,7 @@
 .tv-actuel { margin-top: 2px; color: var(--red); font-size: 22px; line-height: 30px; }
 
 .tv-rangee { margin-bottom: 24px; font-size: 30px; line-height: 38px; }
-.tv-affiche { width: 184px; height: 276px; border-radius: 14px; object-fit: cover; }
+.tv-affiche { width: 184px; height: 276px; border-radius: 12px; object-fit: cover; }
 .tv-nom { margin-top: 16px; font-size: 24px; line-height: 30px; }
 .tv-detail { font-weight: 400; font-size: 22px; line-height: 30px; color: var(--muted); }
 .tv-personne { width: 224px; text-align: center; }
@@ -65,22 +65,22 @@
 .tv-titre { font: 700 44px/54px 'Bricolage télé', sans-serif; }
 .tv-texte { margin: 32px 0 36px; color: #d2d2ce; font-weight: 400; line-height: 42px; }
 
-.tv-suivant { width: 720px; max-width: 100%; padding: 20px; border-radius: 24px; background: rgba(10, 10, 10, .85); }
+.tv-suivant { width: 720px; max-width: 100%; padding: 20px; border-radius: 24px; background: rgba(0, 0, 0, .85); }
 .tv-suivant .tv-ligne { flex-wrap: nowrap; gap: 24px; }
 .tv-suite { flex-wrap: nowrap; gap: 24px; margin-bottom: 44px; }
-.tv-suivant img, .tv-suite img { flex: none; width: 256px; height: 144px; border-radius: 14px; object-fit: cover; }
+.tv-suivant img, .tv-suite img { flex: none; width: 256px; height: 144px; border-radius: 12px; object-fit: cover; }
 .tv-decompte { display: flex; align-items: center; justify-content: center; height: 80px; margin-top: 20px; border-radius: 16px; background: linear-gradient(90deg, var(--text) 20%, #2c2c2c 20%); }
-.tv-message { width: fit-content; padding: 14px 28px; border-radius: 28px; background: rgba(10, 10, 10, .85); font-weight: 500; line-height: 36px; }
+.tv-message { width: fit-content; padding: 14px 28px; border-radius: 28px; background: rgba(0, 0, 0, .85); font-weight: 500; line-height: 36px; }
 .tv-etat { display: flex; align-items: center; gap: 10px; padding: 5px 17px; border: 2px solid; border-radius: 40px; font-size: 24px; line-height: 30px; }
 
 .tv-infos { display: flex; flex-wrap: wrap; column-gap: 28px; font-weight: 500; color: var(--muted); }
 .tv-infos span:first-child { color: var(--text); }
 
 .tv-grand { font: 800 72px/80px 'Bricolage télé', sans-serif; letter-spacing: -.02em; color: var(--red); }
-.tv-chiffre { width: 258px; height: 188px; padding: 24px; border-radius: 14px; background: var(--panel); }
+.tv-chiffre { width: 258px; height: 188px; padding: 24px; border-radius: 12px; background: var(--panel); }
 .tv-chiffre b { display: block; margin-bottom: 8px; font: 700 52px/60px 'Bricolage télé', sans-serif; }
 .tv-chiffre span { font-weight: 500; font-size: 24px; line-height: 30px; color: var(--muted); }
-.tv-annee { display: flex; flex-wrap: wrap; gap: 48px 80px; padding: 28px 36px; border: 4px solid transparent; border-radius: 14px; background: var(--panel); }
+.tv-annee { display: flex; flex-wrap: wrap; gap: 48px 80px; padding: 28px 36px; border: 4px solid transparent; border-radius: 12px; background: var(--panel); }
 .tv-annee.vise-bord { border-color: var(--text); }
 .tv-annee > div { flex: 1 1 420px; min-width: 0; }
 .tv-barres { display: flex; align-items: flex-end; height: 290px; }
@@ -101,25 +101,25 @@
 .tv-carte > svg + svg { left: auto; right: -18px; transform: scaleX(-1); }
 .tv-raison .tv-carte.choisi { margin: 12px 0 12px 12px; }
 .tv-lien { display: flex; align-items: center; margin: 40px 0; text-align: center; }
-.tv-lien > img { width: 150px; height: 225px; border-radius: 14px; object-fit: cover; }
+.tv-lien > img { width: 150px; height: 225px; border-radius: 12px; object-fit: cover; }
 .tv-lien > i { flex: 0 1 110px; height: 6px; margin: 0 28px; border-radius: 3px; background: currentColor; opacity: .6; }
 .tv-lien .tv-photo { width: 110px; height: 110px; margin-bottom: 14px; color: var(--text); }
 .tv-liste { width: 516px; max-width: 100%; margin: 16px 0 28px 16px; }
-.tv-liste > div { display: flex; gap: 4px; overflow: hidden; border-radius: 14px; }
+.tv-liste > div { display: flex; gap: 4px; overflow: hidden; border-radius: 12px; }
 .tv-liste img { flex: 1; min-width: 0; height: 188px; object-fit: cover; }
 .tv-auteur { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 600; font-size: 16px; }
 
 .tv-sans { display: flex; align-items: center; justify-content: center; padding: 14px; background: var(--panel); text-align: center; font-size: 24px; line-height: 30px; }
-.tv-chaine { display: flex; align-items: center; justify-content: center; width: 296px; height: 166px; padding: 20px; border-radius: 14px; background: var(--panel); text-align: center; }
+.tv-chaine { display: flex; align-items: center; justify-content: center; width: 296px; height: 166px; padding: 20px; border-radius: 12px; background: var(--panel); text-align: center; }
 .tv-chaine b { font: 800 36px/40px 'Bricolage télé', sans-serif; }
 .tv-chaine > .lucide { position: absolute; right: 12px; top: 12px; left: auto; bottom: auto; width: 26px; height: 26px; transform: none; }
-.tv-salon { width: 500px; max-width: 100%; padding: 26px 28px; border-radius: 14px; background: var(--panel); }
-.tv-invitation { width: 440px; max-width: 100%; margin: 0 auto; padding: 36px; border-radius: 28px; background: rgba(10, 10, 10, .85); text-align: center; }
+.tv-salon { width: 500px; max-width: 100%; padding: 26px 28px; border-radius: 12px; background: var(--panel); }
+.tv-invitation { width: 440px; max-width: 100%; margin: 0 auto; padding: 36px; border-radius: 28px; background: rgba(0, 0, 0, .85); text-align: center; }
 .tv-qr { display: flex; align-items: center; justify-content: center; width: 300px; height: 300px; margin: 24px auto; border-radius: 24px; background: var(--text); color: var(--ink); }
 .tv-code-salon { margin-bottom: 14px; font: 800 60px/68px 'Bricolage télé', sans-serif; letter-spacing: .08em; }
 
 .tv-pastille { padding: 4px 14px; border-radius: 40px; background: #dc2626; color: #fff; font-size: 22px; line-height: 28px; }
-.tv-tout { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 184px; height: 276px; border: 2px solid var(--line); border-radius: 14px; background: var(--panel); font-size: 24px; }
+.tv-tout { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 184px; height: 276px; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 24px; }
 .tv-tout span { display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; margin-bottom: 20px; border-radius: 50%; background: var(--chip); }
 .tv-tout svg { width: 32px; height: 32px; }
 .tv-code { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -134,7 +134,7 @@
 .tv-crayon { position: absolute; right: -6px; top: -6px; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #2b2b2b; }
 .tv-edit.choisi .tv-crayon { background: var(--text); color: var(--ink); }
 
-.tv-plateforme { display: flex; align-items: center; justify-content: center; width: 140px; height: 140px; border-radius: 14px; }
+.tv-plateforme { display: flex; align-items: center; justify-content: center; width: 140px; height: 140px; border-radius: 12px; }
 .tv-roue { width: 72px; height: 72px; border: 6px solid rgba(255, 255, 255, .2); border-top-color: var(--text); border-radius: 50%; animation: tv-roue .9s linear infinite; }
 @keyframes tv-roue { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .tv-roue { animation: none; } }
@@ -143,12 +143,12 @@
 .tv-commande.grande { width: 96px; height: 96px; }
 .tv-commande svg { width: 40px; height: 40px; }
 
-.tv-cote { width: 640px; padding: 56px 44px; background: #151515; }
+.tv-cote { width: 640px; padding: 56px 44px; background: var(--panel); }
 .tv-cote .tv-titre { margin-bottom: 32px; font-size: 34px; line-height: 42px; }
 .tv-cote .tv-petit { padding: 12px 24px; }
 .tv-choix { margin-bottom: 8px; padding: 18px 24px; border-radius: 20px; }
 .tv-choix.mal { color: #f87171; }
-.tv-encours { position: relative; width: 184px; border-radius: 14px; overflow: hidden; }
+.tv-encours { position: relative; width: 184px; border-radius: 12px; overflow: hidden; }
 .tv-encours img { display: block; }
 .tv-encours span { position: absolute; left: 8px; right: 8px; top: 8px; padding: 2px 0; border-radius: 8px; background: rgba(10,10,10,.7); font-weight: 700; font-size: 19px; line-height: 28px; text-align: center; white-space: nowrap; }
 .tv-encours i { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255,255,255,.3); }

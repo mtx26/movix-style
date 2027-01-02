@@ -9,14 +9,13 @@ export const Places = () => (
     <Regles
       liste={[
         ['Paramètres', 'Menu à gauche, contenu à droite. Au téléphone, le menu passe en bas.'],
-        ['Message d’un salon WatchParty', 'Sur la vidéo, en haut au centre, avec ses boutons dedans. Fond noir à 80 %.'],
+        ['Message d’un salon WatchParty', 'Sur la vidéo, en haut au centre, avec ses boutons dedans. Fond noir à 85 %, comme à la télé.'],
         ['Message du lecteur', 'Sous « Retour » et le titre.'],
         ['Attendre quelqu’un dans un salon', 'Un bouton « Ne plus attendre » par personne.'],
-        ['« M’alerter » sur une fiche', 'Après « Listes ». Dans la barre du haut d’une série, après Favoris.'],
+        ['« M’alerter » sur une fiche', 'Après « Listes ». Dans la barre du haut, après Favoris, pour un film comme pour une série.'],
         ['« Ma liste » et profil', '« Alertes » vient avant « Listes ».', { prepare: true }],
         ['Retirer d’« En cours »', 'Un bouton sur la ligne.', { prepare: true }],
-        ['Étiquette CinéGraph', 'Sa couleur change avec le type.'],
-        ['Recherche, Top 10', 'Titre et champ au centre.'],
+                ['Recherche, Top 10', 'Titre et champ au centre.'],
       ]}
     />
   </>
@@ -29,7 +28,7 @@ export const PlacesTele = () => (
     <Groupe nom="La page">
       <Regles liste={[
         ['Marges', '168 px à gauche, 96 px à droite. Titres, rangées et boutons partent tous de la marge de gauche.'],
-        ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas. OK entre dans la page choisie. Ouvert, ses lignes sont en blanc cassé ; fermé, elles sont en gris #6b6b6b, sauf la page en cours.', { ecarts: [['Menu de gauche', 'Apple TV']] }],
+        ['Menu', 'Collé à gauche, 120 px. Ouvert, il passe par-dessus la page et ne la déplace pas. OK entre dans la page choisie. Ouvert, ses lignes sont en blanc ; fermé, elles sont en gris #6b6b6b, sauf la page en cours.', { ecarts: [['Menu de gauche', 'Apple TV']] }],
         ['WatchParty dans le menu', 'WatchParty a son icône, sous « TV en direct ».', { prepare: true }],
         ['Titre de page', 'À gauche, à 80 px du haut. 28 px avant ce qui suit, 44 px entre des onglets et le contenu. Trop long, il finit par « … » sans changer de taille.'],
         ['Image de fond', 'Fiche et carte CinéGraph : en haut à droite, 1280 × 800, fondue vers le noir du côté du texte. Le bandeau l’a sur toute la largeur et 780 px de haut, pour la bande-annonce. « Au hasard » la garde sur tout l’écran.'],
@@ -61,13 +60,14 @@ export const PlacesTele = () => (
     <Groupe nom="Paramètres et sources">
       <Regles liste={[
         ['Paramètres', 'Onglets à gauche, 360 px. Contenu à 600 px du bord de l’écran, sur 1000 px. Sous le titre : 8 px, une phrase, puis 24 px. Le titre est le nom de l’onglet.'],
+        ['Plus de réglages', 'Un onglet montre un QR code. On règle le reste depuis son téléphone. Son nom n’est pas encore choisi.', { prepare: 'maquette d’abord' }],
         ['Ordre des paramètres', 'Compte, Mode enfant, Sous-titres, Accueil, Menu de gauche, Lecture, Clé VIP, Clé TMDB, Langue, Mise à jour, À propos. Un onglet absent d’une télé est sauté.'],
         ['Mise à jour', 'La version installée, « Rechercher une mise à jour », et « Voir la nouvelle version » quand il y en a une. Une vérification par jour au plus. La mise à jour par code QR est la même sur Apple TV et LG.', { prepare: 'sur LG' }],
         ['Choix de la source', 'La qualité est écrite quand elle est connue.'],
-        ['Panneaux du lecteur', 'Fond plein #151515, sans transparence.', { prepare: true }],
+        ['Panneaux du lecteur', 'Fond plein #1f1f1f, sans transparence.', { pour: ['Android TV et LG'], prepare: true, ecarts: [['Lecteur d’Apple', 'Apple TV']] }],
         ['Épisodes du lecteur', 'Le numéro en haut à gauche de chaque image : « É3 ».', { prepare: true }],
         ['Aucune source', 'La raison, puis un QR code qui ouvre le titre sur le site.', { prepare: true }],
-        ['Décalage des sous-titres', 'Par pas de 0,5 s ou 3 s, avec « Réinitialiser ».'],
+        ['Décalage des sous-titres', 'Par pas de 0,5 s ou 3 s, avec « Réinitialiser ».', { pour: ['Android TV et LG'], ecarts: [['Lecteur d’Apple', 'Apple TV']] }],
       ]} />
     </Groupe>
     <Groupe nom="Messages et menus">

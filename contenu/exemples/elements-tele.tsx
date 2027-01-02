@@ -50,7 +50,7 @@ export const TvElements = () => (
       Les mêmes sur Android TV, Apple TV et LG, montrés à moitié taille. En blanc : l’élément choisi à la télécommande. Sur l’Apple TV, pour les profils d’Android TV et de LG, et pour la question de LG, ce dessin est encore en préparation.
     </H>
     <Grid>
-      <Spec regles={[['Bouton choisi', 'Un bouton ou un menu choisi devient blanc cassé, texte noir.']]} t="Boutons" p={`${LG} (.btn)`}>
+      <Spec regles={[['Bouton choisi', 'Un bouton ou un menu choisi devient blanc, texte noir.']]} t="Boutons" p={`${LG} (.btn)`}>
         <div className="tv tv-ligne">
           <span className="tv-bouton vise">Changer de profil</span>
           <span className="tv-bouton">Gérer les profils</span>
@@ -172,7 +172,7 @@ export const TvCartes = () => (
           </div>
         </div>
       </Spec>
-      <Spec t="Plateforme" use="Première rangée de l’accueil" prepare regles={[['Carte', 'Carré de 140 px, 14 px d’arrondi, 36 px entre les cartes. Le logo de la plateforme la remplit, sans nom dessous.']]} p={`${LG} (.prov)`}>
+      <Spec t="Plateforme" use="Première rangée de l’accueil" prepare regles={[['Carte', 'Carré de 140 px, 12 px d’arrondi, 36 px entre les cartes. Le logo de la plateforme la remplit, sans nom dessous.']]} p={`${LG} (.prov)`}>
         <div className="tv tv-ligne" style={{ gap: 36 }}>
           {['#1d4ed8', '#7f1d1d', '#14532d'].map((fond, i) => (
             <div key={fond} className={`tv-carte ${i ? '' : 'choisi'}`}>
@@ -204,7 +204,7 @@ export const TvCartes = () => (
               </div>
               <div className="tv-nom">{nom}</div>
               <div className="tv-detail">{duree}</div>
-              <div className="tv-detail">{note}</div>
+              <div className="tv-detail" style={{ color: '#facc15' }}>{note}</div>
             </div>
           ))}
         </div>
@@ -238,7 +238,7 @@ export const TvCartes = () => (
         <div className="tv">
           <div className="tv-infos">
             <span>2026</span>
-            <span>★ 7,9</span>
+            <span style={{ color: '#facc15' }}>★ 7,9</span>
             <span>1 saison</span>
             <span>Science-fiction, Action</span>
           </div>
@@ -266,7 +266,7 @@ export const TvCartes = () => (
                 {!i && <Star size={26} fill="#facc15" color="#facc15" aria-hidden="true" />}
                 <b>{nom}</b>
               </div>
-              <div className="tv-nom" style={{ color: i ? undefined : '#f4f4f0' }}>{nom}</div>
+              <div className="tv-nom" style={{ color: i ? undefined : '#fff' }}>{nom}</div>
             </div>
           ))}
         </div>
@@ -442,7 +442,7 @@ export const TvLecteur = () => (
           <span className="tv-roue" role="img" aria-label="Chargement" />
         </div>
       </Spec>
-      <Spec wide t="Commandes du direct" use="Au bas de l’écran" prepare regles={[['Revenir au direct', 'Seulement quand on est en retard, par exemple après une pause. À gauche, après « Direct » et la qualité.']]} p={`${LG} (.ctrl, .cb), app-webos/src/app/player/liveScreen.tsx`}>
+      <Spec pour={['Android TV et LG']} ecarts={[['Lecteur d’Apple', 'Apple TV']]} wide t="Commandes du direct" use="Au bas de l’écran" prepare regles={[['Revenir au direct', 'Seulement quand on est en retard, par exemple après une pause. À gauche, après « Direct » et la qualité.']]} p={`${LG} (.ctrl, .cb), app-webos/src/app/player/liveScreen.tsx`}>
         <div className="tv tv-ligne" style={{ background: '#1b1f19', justifyContent: 'space-between' }}>
           <div className="tv-ligne" style={{ gap: 12 }}>
             <span className="tv-label" style={{ background: 'var(--red)' }}>Direct</span>
