@@ -15,6 +15,8 @@ Ce dépôt ne contient pas Movix. Le projet est ici : [movixstream/MovixOpenSour
 | une règle des télés | `contenu/tele.tsx`, `contenu/places.tsx`, `contenu/exemples/elements-tele.tsx` |
 | une règle de l’Apple TV ou de l’iPhone | `contenu/appareils.tsx` |
 | un écart voulu, avec sa raison | `contenu/ecarts-voulus.tsx` |
+| une capture sous une règle | `images/regles/`, puis `photo` dans la règle |
+| les deux images d’un écart voulu | `images/ecarts/` |
 | une erreur à corriger | `contenu/incoherences.tsx` ; ajouter `prepare: true` quand la correction est écrite ; retirer la ligne quand elle est dans une PR ouverte et prête du dépôt officiel, ou dans Movix |
 | la valeur d’une couleur | `contenu/nuances.ts` |
 | l’ordre des pages et des parties | `contenu/sommaire.tsx` |

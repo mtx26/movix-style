@@ -121,11 +121,25 @@ export const Note = ({ children }: { children: string }) => (
     <Phrases>{children}</Phrases>
   </div>
 );
-export type Ligne = [nom: string, texte: string, options?: Options & { exemple?: React.ReactNode }];
+const photos = import.meta.glob('../images/regles/*.jpg', { eager: true, import: 'default' }) as Record<string, string>;
+/** Une vraie capture sous une règle : images/regles/<nom>.jpg. `traits` : des lignes rouges, en % de la largeur. */
+export type Photo = { nom: string; alt: string; legende: string; traits?: number[] };
+const Capture = ({ nom, alt, legende, traits = [] }: Photo) => (
+  <figure className="mt-4 max-w-xl">
+    <div className="relative w-fit overflow-hidden rounded-xl border border-white/10">
+      <img src={photos[`../images/regles/${nom}.jpg`]} alt={alt} loading="lazy" className="max-h-[320px] w-auto max-w-full" />
+      {traits.map((x) => (
+        <span key={x} className="absolute inset-y-0 w-0.5 bg-red-500" style={{ left: `${x}%` }} aria-hidden="true" />
+      ))}
+    </div>
+    <figcaption className="mt-2 text-sm text-white/75">{legende}</figcaption>
+  </figure>
+);
+export type Ligne = [nom: string, texte: string, options?: Options & { exemple?: React.ReactNode; photo?: Photo }];
 /** Des règles : le nom et pour qui, une idée par ligne, puis l'exemple s'il y en a un. */
 export const Regles = ({ liste }: { liste: Ligne[] }) => (
   <dl className="mt-2 divide-y divide-white/10">
-    {liste.map(([nom, texte, { exemple, ...options } = {}]) => (
+    {liste.map(([nom, texte, { exemple, photo, ...options } = {}]) => (
       <div
         key={nom}
         data-fiche
@@ -137,6 +151,7 @@ export const Regles = ({ liste }: { liste: Ligne[] }) => (
         </dt>
         <dd>
           <Phrases>{texte}</Phrases>
+          {photo && <Capture {...photo} />}
         </dd>
         {exemple && <dd>{exemple}</dd>}
       </div>
