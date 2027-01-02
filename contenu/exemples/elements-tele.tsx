@@ -243,7 +243,7 @@ export const TvCartes = () => (
             <span>Science-fiction, Action</span>
           </div>
         </div>
-        <Note>Le même ordre que sur une fiche, sans l’âge : année, note, durée ou nombre de saisons, puis deux genres au plus, chacun avec sa majuscule.</Note>
+        <Note>Le même ordre que sur une fiche, sans l’âge : année, note, durée ou nombre de saisons, puis les genres, trois au plus pour un film et deux pour une série, chacun avec sa majuscule.</Note>
       </Spec>
       <Spec t="État d’une demande" use="Les couleurs du site. Télés : en préparation" p="src/components/ui/badge.tsx">
         <div className="tv tv-ligne">
