@@ -45,7 +45,7 @@ const PRINCIPES: { nom: string; regle: string; exemple?: React.ReactNode }[] = [
   {
     nom: 'Choix actif',
     regle:
-      'Une seule règle partout : rouge plein red-600, texte blanc, sans contour en plus. Un onglet a un trait rouge, une liste une coche rouge. À la télé, l’élément visé reste clair : la télécommande doit le montrer de loin. Jamais un fond rouge pâle ni une autre couleur. L’exemple est dans « Champs ».',
+      'Une seule règle partout : rouge plein red-600, texte blanc, sans contour en plus. Un onglet a un trait rouge, une liste une coche rouge. À la télé, l’élément visé reste clair : la télécommande doit le montrer de loin. L’appli iPhone native a deux exceptions, dans « Écarts voulus ». Jamais un fond rouge pâle ni une autre couleur. L’exemple est dans « Champs ».',
   },
   {
     nom: 'Contour clavier',
