@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, Bookmark, Check, ChevronRight, Download, Heart, Loader2, Play, Share2 } from 'lucide-react';
+import { Bell, BellRing, Bookmark, Check, ChevronRight, Download, Heart, Loader2, Play, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LiquidButton } from '@/components/ui/liquid-button';
 import DetailsButton from '@/components/details/DetailsButton';
@@ -120,6 +120,10 @@ export const Buttons = () => {
           <div className="mt-5">
             <Row label="Titre commencé ou vu : « À voir » est éteint (en préparation)">
               <DetailsActionButton icon={Bookmark} label="À voir" disabled className="disabled:pointer-events-none disabled:opacity-50" />
+            </Row>
+            <Row label="Alerte d’un film ou d’une série : à poser, puis posée (en préparation)">
+              <DetailsActionButton icon={Bell} label="M’alerter" />
+              <DetailsActionButton icon={BellRing} label="Alerte activée" active />
             </Row>
           </div>
           <div className="mt-5">
