@@ -146,7 +146,7 @@ export const SOMMAIRE: Page[] = [
     etage: 'corriger',
     nom: 'À corriger',
     titre: 'À corriger',
-    intro: `Ce ne sont pas des règles : ce qui ne les suit pas encore dans Movix. ${toutes.length - corrigees} à corriger, dont ${preparees} avec une correction en préparation, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}. État au 31 décembre 2026.`,
+    intro: `Ce ne sont pas des règles : ce qui ne les suit pas encore dans Movix. ${toutes.length - corrigees} à corriger, dont ${preparees} avec une correction en préparation, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}. État au 2 janvier 2027.`,
     pour: 'Partout',
     parties: INCOHERENCES.map(([id, nom, liste]) => ({ id, nom, Contenu: () => <Groupe id={id} nom={nom} liste={liste} /> })),
   },
