@@ -126,7 +126,7 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
         titre: 'Image de fond d’une personne',
         pour: ['Android TV'],
         difference: 'Sur un appareil Android TV à peu de mémoire, la page d’une personne n’a pas d’image de fond.',
-        pourquoi: 'Une grande image de plus pourrait ralentir l’appareil.',
+        pourquoi: 'Avec cette image, défiler devient moins fluide : essai fait sur un émulateur, pas sur une vraie télé.',
         regle: 'Seulement là où la mémoire manque.',
       },
       {
