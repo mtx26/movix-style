@@ -38,7 +38,7 @@ export const Shapes = () => (
             'Règle',
             'Boutons 14 px, petits boutons 10 px, bouton liquide compris. Champs 8 px, recherche de l’en-tête comprise. Cartes 12 px, petit encadré 8 px (12 px d’espace ou moins autour du texte), fenêtres 16 px, bandeau 24 px. Étiquettes, boutons d’icône et « Voir tout » ronds.',
           ],
-          ['À la télé', 'Cartes et images 14 px, fenêtres 28 px.'],
+          ['À la télé', 'Cartes et images 14 px, fenêtres 28 px, menu d’appui long et invitation compris.'],
         ]}
       >
         <div className="grid grid-cols-3 gap-4 sm:grid-cols-7">
@@ -95,7 +95,7 @@ export const Shapes = () => (
         <p className="mb-2 text-xs text-white/50">Cliquer sur une barre pour voir.</p>
         <Ease n="Normal" d="200ms" e="cubic-bezier(0.4,0,0.2,1)" />
         <Ease n="Arrivée douce" d="300ms" e="cubic-bezier(0.23,1,0.32,1)" />
-        <Note>Un bouton pressé se réduit à 95 % sur le site (active:scale-95), boutons de fiche compris. À la télé : 93 %, et 97 % pour une ligne de réglage. Une carte survolée grandit à 105 %. Tout s’arrête si l’appareil demande moins
+        <Note>Un bouton pressé se réduit à 95 %, sur le site (active:scale-95) comme à la télé, boutons de fiche compris. À la télé, 97 % pour une ligne de réglage, et un élément choisi qui grandit prend 6 % de plus. Une carte survolée grandit à 105 %. Tout s’arrête si l’appareil demande moins
           d’animations.</Note>
       </Spec>
       <Spec

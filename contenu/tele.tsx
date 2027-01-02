@@ -4,7 +4,7 @@ import { H, Path, Couleurs, Regles } from '../page/morceaux';
 export const Devices = () => (
   <>
     <H id="tele" t="L’essentiel de la télé">
-      Même rouge et mêmes noirs partout. À la télé, le texte et les polices changent pour se lire de loin.
+      Même rouge partout. Les noirs de la télé sont un peu différents : fond #0a0a0a, panneau #151515. À la télé, le texte et les polices changent pour se lire de loin.
     </H>
     <Couleurs
       liste={[
@@ -13,7 +13,6 @@ export const Devices = () => (
         { role: 'Panneau', classe: 'Panel', valeur: '#151515' },
         { role: 'Texte, élément choisi', classe: 'Text', valeur: '#f4f4f0' },
         { role: 'Texte secondaire', classe: 'Muted', valeur: '#a1a1a1' },
-        { role: 'Erreur écrite, même si une autre couleur est choisie', classe: 'Err', valeur: '#f87171' },
       ]}
     />
     <figure data-fiche className="mt-8 max-w-xl">

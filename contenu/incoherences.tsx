@@ -463,7 +463,35 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Android TV, Apple TV, LG',
         prepare: true,
         texte: 'Un réglage changé sur le site ne change pas sur la télé, langue comprise.',
-        but: 'La même valeur partout avec un compte. Ce qui dépend de la télé y reste : qualité maximale, son 5.1, DNS chiffré.',
+        but: 'La même valeur partout avec un compte. Ce qui dépend de la télé y reste : qualité maximale et son 5.1.',
+      },
+      {
+        titre: 'Couleur au choix',
+        ou: 'Android TV, Apple TV, LG',
+        prepare: true,
+        texte: 'La télé laisse choisir une autre couleur que le rouge, dans « Apparence ».',
+        but: 'Un seul rouge partout. Le réglage disparaît, et l’onglet « Apparence » de la télé avec lui.',
+      },
+      {
+        titre: 'Infos du bandeau',
+        ou: 'Android TV, Apple TV, LG',
+        prepare: true,
+        texte: 'Le bandeau de l’accueil ne suit pas l’ordre de la fiche.',
+        but: 'Le même ordre : année, note, durée ou saisons, genres. Seul l’âge manque.',
+      },
+      {
+        titre: 'Mesures de la télé',
+        ou: 'Android TV, Apple TV, LG',
+        prepare: true,
+        texte: 'Un message plein écran commence à 280 px de la gauche ou à 168 px. Le fond noir sur la vidéo, les coins des fenêtres, l’agrandissement de l’élément choisi et l’appui changent d’un endroit à l’autre.',
+        but: 'Une valeur chacun : 168 px, fond noir à 85 %, coins de 28 px, 6 % de plus, appui à 95 % (97 % pour une ligne de réglage).',
+      },
+      {
+        titre: 'DNS chiffré',
+        ou: 'Apple TV',
+        prepare: true,
+        texte: 'Un réglage permet de le couper. Sur Android TV et LG, il est automatique.',
+        but: 'Automatique partout, sans réglage.',
       },
       {
         titre: 'Entre les télés',
@@ -772,7 +800,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Tous',
         voulu: true,
         texte:
-          'Le site a bien plus de réglages, avec une recherche. Pourquoi : une télécommande se prête mal aux longues listes. La télé peut demander « Qui regarde ? » à chaque lancement ; le site garde le dernier profil.',
+          'Le site a bien plus de réglages, avec une recherche. Pourquoi : une télécommande se prête mal aux longues listes. La télé peut demander « Qui regarde ? » à chaque lancement ; le site garde le dernier profil. Pourquoi : une télé sert à toute la famille, un téléphone à une seule personne.',
         but: 'La télé garde les réglages utiles, plus ceux de son menu de gauche.',
       },
       {
@@ -780,7 +808,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         ou: 'Apple TV',
         voulu: true,
         texte:
-          'La rangée Movix sur l’écran d’accueil et l’écran de veille. Pourquoi : le système d’Apple s’en occupe. Le DNS chiffré peut aussi être coupé. Pourquoi : c’est un réglage propre à l’Apple TV.',
+          'La rangée Movix sur l’écran d’accueil et l’écran de veille. Pourquoi : le système d’Apple s’en occupe.',
         but: 'Les autres télés font sans, ou le font seules. La mise à jour par code QR est la même sur LG.',
       },
       {

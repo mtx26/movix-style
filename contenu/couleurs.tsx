@@ -51,7 +51,7 @@ export const Colors = () => (
         liste={[
           { role: 'Action principale', sert: 'Les boutons principaux, les choix actifs et les barres d’avancement.', classe: 'bg-red-600', valeur: NUANCES['red-600'], usages: 276 },
           { role: 'Survol du rouge', sert: 'Le même bouton, quand la souris est dessus.', classe: 'bg-red-700', valeur: NUANCES['red-700'], usages: 63 },
-                    { role: 'Texte rouge, erreur', sert: 'Une erreur écrite, télé comprise. La couleur au choix ne la change jamais.', classe: 'text-red-400', valeur: NUANCES['red-400'], usages: 224 },
+                    { role: 'Texte rouge, erreur', sert: 'Une erreur écrite, télé comprise.', classe: 'text-red-400', valeur: NUANCES['red-400'], usages: 224 },
         ]}
       />
       <figure data-fiche className="mt-8">

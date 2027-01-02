@@ -16,7 +16,6 @@ const ETATS = [
 const MOIS = [5, 2, 11, 1.5, 0, 3.5, 7, 9, 3, 4, 12, 15];
 const GENRES = [['Science-fiction', 41], ['Drame', 27], ['Animation', 12]] as const;
 const CHIFFRES = [['64', 'Titres'], ['121', 'Jours actifs'], ['9', 'Jours d’affilée']];
-const COULEURS = ['#dc2626', '#2563eb', '#16a34a', '#9333ea', '#ea580c', '#db2777', '#eab308'];
 
 const Crochet = () => (
   <svg viewBox="0 0 22 236" fill="#dc2626" fillRule="evenodd" aria-hidden="true">
@@ -118,22 +117,13 @@ export const TvElements = () => (
           </span>
         </div>
       </Spec>
-      <Spec regles={[['Choix', 'L’utilisateur peut choisir une autre couleur que le rouge dans les paramètres.']]} t="Couleur au choix" p={`${LG} (.sw)`}>
-        <div className="tv tv-ligne">
-          {COULEURS.map((c, i) => (
-            <div key={c} className={`tv-couleur ${i ? '' : 'vise'}`}>
-              <div style={{ background: c }}>{!i && <Check color="#fff" />}</div>
-            </div>
-          ))}
-        </div>
-      </Spec>
       <Spec t="Avatar du profil" use="Dans « Modifier le profil », à gauche du nom. Choisi : crochets rouges, 6 % plus grand. En préparation" p={`${LG} (.edit)`}>
         <div className="tv tv-ligne">
           <div className="tv-edit choisi">
             <div className="tv-anneau tv-carte choisi">
               <Crochet />
               <Crochet />
-              <div className="tv-rond" style={{ background: COULEURS[0] }}>C</div>
+              <div className="tv-rond" style={{ background: '#dc2626' }}>C</div>
               <span className="tv-crayon"><Pencil size={30} /></span>
             </div>
             Changer l’avatar
@@ -247,13 +237,13 @@ export const TvCartes = () => (
       <Spec t="Ligne sous le titre" use="Bandeau d’accueil d’Android TV et de LG. En préparation" p={`${LG} (.meta)`}>
         <div className="tv">
           <div className="tv-infos">
-            <span>★ 7,9</span>
             <span>2026</span>
+            <span>★ 7,9</span>
             <span>1 saison</span>
             <span>Science-fiction, Action</span>
           </div>
         </div>
-        <Note>Note, année, durée ou nombre de saisons, puis deux genres au plus, chacun avec sa majuscule.</Note>
+        <Note>Le même ordre que sur une fiche, sans l’âge : année, note, durée ou nombre de saisons, puis deux genres au plus, chacun avec sa majuscule.</Note>
       </Spec>
       <Spec t="État d’une demande" use="Les couleurs du site. Télés : en préparation" p="src/components/ui/badge.tsx">
         <div className="tv tv-ligne">
