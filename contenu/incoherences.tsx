@@ -392,18 +392,29 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Couleurs en trop',
         pour: ['Site'],
-        texte: 'L’icône de Firefox et de VLC est orange. Sur France TV, chaque chaîne et chaque âge a sa couleur. Dans « Mon année », l’année choisie est en bleu clair. Dans CinéGraph, l’étiquette du type change de couleur.',
-        but: 'Icônes blanches, étiquettes grises, année choisie en rouge plein.',
+        prepare: true,
+        texte: 'L’icône de VLC est orange. Sur France TV, chaque chaîne et chaque âge a sa couleur. Dans « Mon année », l’année choisie est en bleu clair. Dans CinéGraph, l’étiquette du type change de couleur.',
+        but: 'Icône blanche, étiquettes grises, année choisie en rouge plein.',
+      },
+      {
+        titre: 'Étoile de la note Movix',
+        pour: ['Site'],
+        texte: 'Sur une fiche, l’étoile de la note Movix est rouge. Celle de TMDB est jaune, et les télés passent les deux en jaune.',
+        aujourdhui: <Star className="h-5 w-5 text-red-400" fill="currentColor" />,
+        but: <Star className="h-5 w-5 text-yellow-400" fill="currentColor" />,
+        fichiers: 'src/pages/MovieDetails.tsx, TVDetails.tsx',
       },
       {
         titre: 'Genres du bandeau',
         pour: ['Site'],
+        prepare: true,
         texte: 'Pour un film, le bandeau de l’accueil montre deux genres. Sa fiche et les télés en montrent trois.',
         but: 'Trois pour un film, deux pour une série, partout.',
       },
       {
         titre: 'Cloche d’une alerte',
         pour: ['Site', 'Toutes les télés'],
+        prepare: true,
         texte: 'Une alerte posée change la cloche sur le site et l’Apple TV, pas sur LG ni Android TV, où elle reste vide. Dans la barre du haut du site, un film n’a pas de cloche.',
         but: 'Une cloche pleine et blanche sur les trois télés. Elle reste rouge sur le site, et vient aussi dans la barre du haut d’un film.',
       },
@@ -417,6 +428,7 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Fond des messages d’un salon',
         pour: ['Site'],
+        prepare: true,
         texte: 'Noir à 80 % sur le site, à 85 % à la télé.',
         but: '85 % partout.',
       },
@@ -517,14 +529,16 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Chaînes impossibles à lire',
         pour: ['Toutes les télés'],
+        prepare: true,
         texte: 'La télé cache les chaînes qui s’ouvrent dans une page web.',
-        but: 'Les montrer, avec « Seulement sur le site ».',
+        but: 'Les montrer en dernier, grisées, avec « Seulement sur le site ». OK ne lance rien.',
       },
       {
         titre: 'Noirs, blancs, notes et coins',
         pour: ['Toutes les télés'],
+        prepare: true,
         texte: 'Le fond est #0a0a0a, les panneaux #151515 et le texte #f4f4f0. La note d’un film est blanche. Les cartes ont des coins de 14 px.',
-        but: 'Comme le site : noir pur, #1f1f1f, blanc pur, note jaune et 12 px. À essayer sur une vraie télé avant.',
+        but: 'Comme le site : noir pur, #1f1f1f, blanc pur, note jaune et 12 px. À essayer sur une vraie télé : sur le noir pur, un logo à fond noir n’a plus de bord visible.',
       },
       {
         titre: 'Genres et demandes de l’appli',

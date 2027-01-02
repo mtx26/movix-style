@@ -256,7 +256,7 @@ export const TvCartes = () => (
         </div>
         <Note>Sous une affiche, la même en plus petit.</Note>
       </Spec>
-      <Spec regles={[['Carte', '296 × 166 px, 44 px entre les cartes. Le logo est sur fond sombre.'], ['Étoile', 'Sur la carte, dans la liste des chaînes et sur le bouton du lecteur.'], ['Titres', '« Favoris 1 », puis « Autres chaînes 10 », sans y répéter les favoris. Le nombre est en gris.'], ['Match', 'Sans logo : l’icône du sport, puis le nom de la rencontre en dessous.']]} t="Chaîne en direct" prepare p={`${LG} (.tvc)`}>
+      <Spec regles={[['Carte', '296 × 166 px, 44 px entre les cartes. Le logo est sur fond sombre.'], ['Étoile', 'Sur la carte, dans la liste des chaînes et sur le bouton du lecteur.'], ['Titres', '« Favoris 1 », puis « Autres chaînes 10 », sans y répéter les favoris. Le nombre est en gris.'], ['Match', 'Sans logo : l’icône du sport, puis le nom de la rencontre en dessous.'], ['Seulement sur le site', 'Une chaîne que la télé ne sait pas lire vient en dernier, image à 45 %, avec ces mots sous son nom.']]} t="Chaîne en direct" prepare p={`${LG} (.tvc)`}>
         <div className="tv tv-ligne" style={{ gap: 44 }}>
           {['Exemple Sport', 'Exemple Info'].map((nom, i) => (
             <div key={nom}>
