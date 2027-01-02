@@ -15,8 +15,6 @@ type Incoherence = {
   but: React.ReactNode;
   fichiers?: string;
   prepare?: boolean;
-  /** Le choix n'est pas encore fait. */
-  attente?: boolean;
   corrige?: boolean;
   voulu?: boolean;
 };
@@ -416,12 +414,12 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         fichiers: 'Profile.tsx, profile/HistoryTab.tsx, app-webos/…/library.tsx, app-tv/…/ui/library, app-tvos/…/LibraryScreen.swift',
       },
       {
-        titre: 'Bouton d’une alerte de film déjà posée',
+        titre: 'Bouton d’une alerte déjà posée',
         ou: 'Site et télés',
-        attente: true,
-        texte: 'Le site écrit « Alerte activée » : ses boutons disent l’état. Les télés écrivent « Ne plus me prévenir », comme pour un épisode : leurs boutons disent ce que fait OK.',
-        but: 'Pas encore décidé : garder les deux mots, ou le même partout.',
-        fichiers: 'MovieAlertButton.tsx, app-tv/…/strings_explore.xml, app-tvos/…/MovieAlertButton.swift',
+        prepare: true,
+        texte: 'Le site écrivait « Alerte activée », les télés « Ne plus me prévenir ».',
+        but: '« M’alerter », puis « Alerte activée » une fois l’alerte posée. Le même texte partout, pour un film comme pour un épisode.',
+        fichiers: 'MovieAlertButton.tsx, app-tv/…/strings_explore.xml, app-tvos/…/MovieAlertButton.swift, TitleActions.swift',
       },
       {
         titre: 'Appli mobile',
@@ -822,7 +820,7 @@ export const Groupe = ({ id, nom, liste }: { id: string; nom: string; liste: Inc
             <span
               className={`ml-auto rounded-full px-3 py-1 text-xs font-medium ${g.corrige ? 'bg-green-500/15 text-green-400' : g.prepare ? 'bg-yellow-500/15 text-yellow-300' : 'bg-white/10 text-white/80'}`}
             >
-              {g.voulu ? 'Voulu' : g.corrige ? 'Corrigé' : g.prepare ? 'En préparation' : g.attente ? 'À décider' : 'À corriger'}
+              {g.voulu ? 'Voulu' : g.corrige ? 'Corrigé' : g.prepare ? 'En préparation' : 'À corriger'}
             </span>
           </div>
           <div className="mt-2 max-w-2xl">

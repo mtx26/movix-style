@@ -18,7 +18,7 @@ export const Mots = () => (
             ['Source en panne', '« Cette source ne marche pas, essai de la suivante… » Aucune question avant la dernière source. En préparation.'],
             ['Épisode pas encore sorti', 'Aujourd’hui ou demain, avec l’heure : « À venir · aujourd’hui à 21:00 ». En préparation sur les télés.'],
             ['Alertes de sortie', 'Une seule à la fois : la première sortie, puis « Et 2 autres sorties. » En préparation sur le site.'],
-            ['M’alerter pour un film', '« Quelle sortie attends-tu ? » : « Sortie à la maison » ou « Sortie au cinéma », avec la date, ou « Date à venir ». Puis le délai : « Le jour même », « 1 jour avant », « 7 jours avant ». Si la date change, l’alerte suit. En préparation.'],
+            ['M’alerter pour un film', '« Quelle sortie attends-tu ? » : « Sortie à la maison » ou « Sortie au cinéma », avec la date, ou « Date à venir ». Puis le délai : « Le jour même », « 1 jour avant », « 7 jours avant ». Ensuite, le bouton dit « Alerte activée », comme pour un épisode. Si la date change, l’alerte suit. En préparation.'],
             ['Profil en cours', 'Il ne se supprime pas : « Le profil en cours d’utilisation ne peut pas être supprimé : passe d’abord sur un autre profil. »'],
           ['Suite d’une liste en panne', 'Les titres déjà là restent, avec « La suite n’a pas pu être chargée. » et « Réessayer ».'],
           ['Limite d’âge', '« Restriction d’âge », « Aucune restriction ». Pour le code : « Changer le code », puis « Retirer le code ».'],
