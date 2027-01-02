@@ -70,6 +70,7 @@ export const Waiting = () => (
       </Spec>
         <Spec
           t="Message bref"
+          prepare="les boutons"
           tech="sonner, 52 fichiers"
           regles={[['Place', 'En bas à droite.']]}
           p="src/components/ui/sonner.tsx, src/App.tsx (en bas à droite)"
@@ -86,7 +87,7 @@ export const Waiting = () => (
               Neutre
             </Button>
           </Row>
-          <Row label="Avec des boutons, en préparation">
+          <Row label="Avec des boutons">
             <Button variant="outline" onClick={sortie}>
               Sortie d’un épisode
             </Button>

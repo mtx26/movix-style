@@ -1,4 +1,4 @@
-const simple = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase();
+export const simple = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase();
 
 /** Ne laisse voir que les fiches qui contiennent tous les mots ; rend leur nombre. */
 export const filtrer = (racine: HTMLElement, demande: string) => {

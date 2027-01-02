@@ -110,7 +110,7 @@ export const Buttons = () => {
             </DetailsButton>
           </Row>
         </Spec>
-        <Spec t="Actions des fiches" use="Une icône et son nom, sous le titre" p="src/components/details/DetailsActionButton.tsx">
+        <Spec prepare="« À voir » éteint, « M’alerter »" t="Actions des fiches" use="Une icône et son nom, sous le titre" p="src/components/details/DetailsActionButton.tsx">
           <DetailsActionRow columns={4}>
             <DetailsActionButton icon={Bookmark} label="À voir" active={a} fillWhenActive onClick={() => s(!a)} />
             <DetailsActionButton icon={Heart} label="Favoris" active={f} fillWhenActive onClick={() => sf(!f)} />
@@ -118,10 +118,10 @@ export const Buttons = () => {
             <DetailsActionButton icon={Share2} label="Partager" />
           </DetailsActionRow>
           <div className="mt-5">
-            <Row label="Titre commencé ou vu : « À voir » est éteint (en préparation)">
+            <Row label="Titre commencé ou vu : « À voir » est éteint">
               <DetailsActionButton icon={Bookmark} label="À voir" disabled className="disabled:pointer-events-none disabled:opacity-50" />
             </Row>
-            <Row label="Alerte d’un film ou d’une série : à poser, puis posée (en préparation)">
+            <Row label="Alerte d’un film ou d’une série : à poser, puis posée">
               <DetailsActionButton icon={Bell} label="M’alerter" />
               <DetailsActionButton icon={BellRing} label="Alerte activée" active />
             </Row>
@@ -143,7 +143,8 @@ export const Buttons = () => {
         </Spec>
         <Spec
           t="« Voir tout » d’une rangée"
-          use="À côté du titre d’une rangée. Ouvre tous ses titres, en grille (en préparation)"
+          use="À côté du titre d’une rangée. Ouvre tous ses titres, en grille"
+          prepare
           p="src/components/EmblaCarousel.tsx"
           code="flex items-center gap-1 px-3 py-1 text-xs font-medium text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 rounded-full transition-all duration-200 border border-white/10 hover:border-gray-600"
         >

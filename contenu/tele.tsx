@@ -28,6 +28,9 @@ export const Devices = () => (
       liste={[
         ['Polices', 'Bricolage Grotesque pour les titres, Instrument Sans pour le reste.'],
         ['Écran', 'Écran dessiné en 1920 × 1080.'],
+        ['Élément visé', 'Il reste clair : la télécommande doit le montrer de loin.'],
+        ['Arrondis', 'Cartes et images 14 px, fenêtres 28 px, menu d’appui long et invitation compris.'],
+        ['Mouvements', 'Une ligne de réglage pressée se réduit à 97 %. Un élément choisi qui grandit prend 6 % de plus.'],
       ]}
     />
     <p className="mt-4">

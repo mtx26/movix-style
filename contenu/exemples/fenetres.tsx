@@ -14,9 +14,9 @@ export const Windows = () => {
       <Grid>
         <Spec
           regles={[
-            ['Fermer une fenêtre', 'Croix, clic à côté et touche Échap. Échap ferme seulement celle du dessus. Pas de croix si la réponse est obligatoire.'],
+            ['Fermer une fenêtre', 'Croix, clic à côté et touche Échap. Échap ferme seulement celle du dessus.', { ecarts: [['Fenêtres sans croix', 'Site']] }],
             ['Place', 'Au centre. Titre à gauche, croix en haut à droite, 24 px autour du contenu. Trait white/10.'],
-            ['Boutons d’une question', 'En bas à droite, 8 px entre eux. L’action est la dernière, « Annuler » juste avant. Dans l’appli iPhone native : la fenêtre d’Apple.'],
+            ['Boutons d’une question', 'En bas à droite, 8 px entre eux. L’action est la dernière, « Annuler » juste avant.', { ecarts: [['Questions et composants d’Apple', 'iPhone']] }],
           ]}
           t="Fenêtre et question" use="Question : quand il faut confirmer" p="src/components/ui/reusable-modal.tsx, confirm-dialog.tsx">
           <Row>

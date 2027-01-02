@@ -44,7 +44,7 @@ export const Colors = () => (
   <>
     <H id="couleurs" t="Couleurs">
       Fond noir, un seul rouge pour agir, et du blanc plus ou moins transparent pour tout le reste. Chaque couleur est rangée selon ce
-      qu’elle sert à faire.
+      qu’elle sert à faire. Les fonds, les textes et les traits ont leurs valeurs dans la page de chaque appareil.
     </H>
     <Groupe nom="Rouge Movix">
       <Couleurs
@@ -66,6 +66,27 @@ export const Colors = () => (
         </div>
       </figure>
     </Groupe>
+    <Groupe nom="Autres couleurs">
+      <Regles
+        liste={[
+          ['Quand les prendre', 'Seulement pour dire quelque chose : jaune pour une note ou l’étoile d’une chaîne favorite, vert pour réussi, comme « Ajouté », mais pas pour un compteur, ambre pour attention ou VIP.', { ecarts: [['Genres en couleur', 'Site']] }],
+        ]}
+      />
+      <Couleurs
+        liste={[
+          { role: 'Note, étoile', classe: 'text-yellow-400', valeur: '#facc15', usages: 74 },
+          { role: 'Réussi, disponible', classe: 'text-green-400', valeur: '#4ade80', usages: 125 },
+          { role: 'Attention, VIP', classe: 'text-amber-400', valeur: '#fbbf24', usages: 80 },
+        ]}
+      />
+    </Groupe>
+  </>
+);
+export const CouleursSite = () => (
+  <>
+    <H id="couleurs-site" t="Fonds, textes et traits">
+      Le rouge et les autres couleurs sont les mêmes partout.
+    </H>
     <Groupe nom="Fonds">
       <div data-fiche className="mt-4 grid gap-6 md:grid-cols-[minmax(0,1fr)_260px]">
         <Phrases>
@@ -129,20 +150,6 @@ export const Colors = () => (
           <div className="rounded-xl border border-white/20 p-3 text-sm">Survol</div>
         </Deux>
       </Paire>
-    </Groupe>
-    <Groupe nom="Autres couleurs">
-      <Regles
-        liste={[
-          ['Quand les prendre', 'Seulement pour dire quelque chose : jaune pour une note ou l’étoile d’une chaîne favorite, vert pour réussi, comme « Ajouté », mais pas pour un compteur, ambre pour attention ou VIP. Exception : les tuiles de genre, chacune avec sa couleur, pour repérer un genre sans lire.'],
-        ]}
-      />
-      <Couleurs
-        liste={[
-          { role: 'Note, étoile', classe: 'text-yellow-400', valeur: '#facc15', usages: 74 },
-          { role: 'Réussi, disponible', classe: 'text-green-400', valeur: '#4ade80', usages: 125 },
-          { role: 'Attention, VIP', classe: 'text-amber-400', valeur: '#fbbf24', usages: 80 },
-        ]}
-      />
     </Groupe>
     <details className="mt-10 max-w-2xl text-sm leading-relaxed text-white/60">
       <summary className="cursor-pointer text-xs">Pour le code</summary>

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { FILMS } from '../contenu/films';
+import { simple } from './chercher';
 
 export const noop = () => {};
 const images = import.meta.glob('../images/*.jpg', { eager: true, import: 'default' }) as Record<string, string>;
@@ -15,6 +16,52 @@ export const ITEMS = FILMS.map((f, i) => ({
   media_type: (i % 3 === 1 ? 'tv' : 'movie') as 'movie' | 'tv',
   name: f.t,
 }));
+
+/** Pour qui vaut une règle : toujours un de ces noms, jamais un autre. */
+export type Pour =
+  | 'Partout'
+  | 'Site'
+  | 'Site au téléphone'
+  | 'Toutes les télés'
+  | 'Android TV et LG'
+  | 'Android TV'
+  | 'Apple TV'
+  | 'iPhone'
+  | 'Appli mobile'
+  | 'Extension';
+/** L'étiquette des règles d'une page. Une règle peut dire la sienne avec `pour`. */
+export const PourQui = createContext<Pour>('Partout');
+export type Options = {
+  pour?: Pour[];
+  /** true, ou ce qui est en préparation : « sur le site ». */
+  prepare?: true | string;
+  /** Les écarts voulus liés à cette règle : leur titre, puis l'appareil. */
+  ecarts?: [titre: string, qui: Pour][];
+};
+export const ancreEcart = (titre: string) => `ecart-${simple(titre).replace(/[^a-z0-9]+/g, '-')}`;
+const PUCE = 'rounded-full px-2.5 py-0.5 text-xs font-medium';
+export const Etiquettes = ({ pour, prepare, ecarts }: Options) => {
+  const page = useContext(PourQui);
+  return (
+    <span className="flex flex-wrap items-center gap-1.5">
+      {(pour ?? [page]).map((p) => (
+        <span key={p} className={`${PUCE} bg-white/10 text-white/80`}>
+          {p}
+        </span>
+      ))}
+      {prepare && <span className={`${PUCE} bg-yellow-500/15 text-yellow-300`}>En préparation{prepare !== true && ` : ${prepare}`}</span>}
+      {ecarts?.map(([titre, qui]) => (
+        <a
+          key={titre}
+          href={`#${ancreEcart(titre)}`}
+          className={`rounded-lg px-2.5 py-0.5 text-xs font-medium border border-white/25 text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`}
+        >
+          Écart voulu, {qui} : {titre}
+        </a>
+      ))}
+    </span>
+  );
+};
 
 export const H = ({ id, t, children }: { id: string; t: string; children?: React.ReactNode }) => (
   <header id={id} className="scroll-mt-32 pt-14 lg:scroll-mt-16">
@@ -74,16 +121,24 @@ export const Note = ({ children }: { children: string }) => (
     <Phrases>{children}</Phrases>
   </div>
 );
-export type Ligne = [nom: string, texte: string];
-/** Des règles sans exemple à côté : le nom, puis une idée par ligne. */
+export type Ligne = [nom: string, texte: string, options?: Options & { exemple?: React.ReactNode }];
+/** Des règles : le nom et pour qui, une idée par ligne, puis l'exemple s'il y en a un. */
 export const Regles = ({ liste }: { liste: Ligne[] }) => (
   <dl className="mt-2 divide-y divide-white/10">
-    {liste.map(([nom, texte]) => (
-      <div key={nom} data-fiche className="grid gap-2 py-5 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8">
-        <dt className="text-base font-semibold">{nom}</dt>
+    {liste.map(([nom, texte, { exemple, ...options } = {}]) => (
+      <div
+        key={nom}
+        data-fiche
+        className={`grid gap-3 py-5 md:gap-8 ${exemple ? 'md:grid-cols-[220px_minmax(0,1fr)_260px]' : 'md:grid-cols-[220px_minmax(0,1fr)]'}`}
+      >
+        <dt className="space-y-2 text-base font-semibold">
+          <p>{nom}</p>
+          <Etiquettes {...options} />
+        </dt>
         <dd>
           <Phrases>{texte}</Phrases>
         </dd>
+        {exemple && <dd>{exemple}</dd>}
       </div>
     ))}
   </dl>
@@ -118,7 +173,8 @@ export function Spec({
   code,
   children,
   wide,
-}: {
+  ...options
+}: Options & {
   t: string;
   p: string;
   /** Mesures et nombres d'usages : repliés avec le code. */
@@ -134,10 +190,16 @@ export function Spec({
     <section data-fiche className={`ds-spec min-w-0 ${wide ? 'lg:col-span-2' : ''}`}>
       <h3 className="text-base font-semibold text-white">{t}</h3>
       {use && <p className="mt-0.5 text-sm text-white/60">{use}</p>}
+      <div className="mt-2">
+        <Etiquettes {...options} />
+      </div>
       <div className="mt-3 rounded-xl border border-white/10 bg-black p-4 sm:p-6">{children}</div>
-      {regles?.map(([nom, texte]) => (
+      {regles?.map(([nom, texte, { exemple: _, ...options } = {}]) => (
         <div key={nom} className="mt-4">
-          <p className="mb-1 text-sm font-semibold">{nom}</p>
+          <div className="mb-1 flex flex-wrap items-center gap-2">
+            <p className="text-sm font-semibold">{nom}</p>
+            {Object.keys(options).length > 0 && <Etiquettes {...options} pour={options.pour ?? []} />}
+          </div>
           <Phrases>{texte}</Phrases>
         </div>
       ))}
@@ -152,6 +214,14 @@ export const Row = ({ children, label }: { children: React.ReactNode; label?: st
   <div className="mb-5 last:mb-0">
     {label && <p className="mb-2 text-xs text-white/50">{label}</p>}
     <div className="flex flex-wrap items-center gap-3">{children}</div>
+  </div>
+);
+
+/** Un cadre avec son petit titre, dans une fiche d'écart. */
+export const Side = ({ n, children }: { n: string; children: React.ReactNode }) => (
+  <div className="min-w-0 rounded-xl border border-white/10 p-4">
+    <p className="mb-3 text-xs text-white/55">{n}</p>
+    <div className="flex flex-wrap items-center gap-3 text-[15px] text-white/80">{children}</div>
   </div>
 );
 

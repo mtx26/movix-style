@@ -39,7 +39,8 @@ export const Cards = () => (
       <Spec
         wide
         t="Reprendre"
-        regles={[['En préparation', 'Un signe moins pour retirer un titre, à la place de la corbeille. En bas de la carte, le temps qui reste : « il reste 33 min ».']]}
+        prepare="signe moins, temps qui reste"
+        regles={[['Carte', 'Un signe moins pour retirer un titre, à la place de la corbeille. En bas de la carte, le temps qui reste : « il reste 33 min ».']]}
         p="src/components/EmblaCarousel.tsx (isHistory)"
       >
         <div className="overflow-hidden px-3 py-3 md:px-4">
@@ -63,11 +64,12 @@ export const Cards = () => (
       </Spec>
       <Spec
         t="Chaîne en direct"
-        use="En préparation"
+        prepare
+        ecarts={[['Chaînes en lignes', 'iPhone']]}
         p="src/pages/LiveTV.tsx"
         regles={[
-          ['Carte', '16:9, coins de 12 px. Le logo est entier. Sans logo : une icône pâle et le nom. Dans l’appli iPhone native : une ligne par chaîne.'],
-          ['Étoile', 'Jaune #facc15 et pleine pour une chaîne favorite, toujours visible. Blanche et vide sinon, au survol sur ordinateur.'],
+          ['Carte', 'Coins de 12 px. Sans logo : une icône pâle et le nom.'],
+          ['Étoile', 'Favorite : toujours visible. Sinon : blanche et vide, au survol sur ordinateur.'],
         ]}
       >
         <div className="grid grid-cols-2 gap-3">

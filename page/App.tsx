@@ -6,14 +6,20 @@ import { Toaster } from '@/components/ui/sonner';
 import { MovixWordmark } from '@/components/brand/MovixWordmark';
 import origine from '@/origine.json';
 import { Search, X } from 'lucide-react';
-import { SOMMAIRE } from '../contenu/sommaire';
+import { ETAGES, SOMMAIRE } from '../contenu/sommaire';
+import { PourQui } from './morceaux';
 import { filtrer } from './chercher';
 
 // L'adresse garde la page ou la partie : #incoherences, #boutons…
 const place = (): [(typeof SOMMAIRE)[number], string] => {
   const h = decodeURIComponent(location.hash.slice(1));
-  const onglet = SOMMAIRE.find((o) => o.id === h || o.parties.some((p) => p.id === h)) ?? SOMMAIRE[0];
-  return [onglet, h === onglet.id ? '' : h];
+  for (const o of SOMMAIRE) {
+    if (o.id === h) return [o, ''];
+    const p = o.parties.find((p) => p.id === h || p.ancres?.includes(h));
+    // `ecrans` était une page : elle n'a plus son titre, on va à la partie.
+    if (p) return [o, h === 'ecrans' ? p.id : h];
+  }
+  return [SOMMAIRE[0], ''];
 };
 const LINK = 'flex-none rounded-lg px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-white';
 export function App() {
@@ -36,8 +42,23 @@ export function App() {
   }, []);
   React.useLayoutEffect(() => {
     const e = part && document.getElementById(part);
-    if (e) e.scrollIntoView();
-    else scrollTo(0, 0);
+    if (!e) {
+      scrollTo(0, 0);
+      return;
+    }
+    e.scrollIntoView();
+    // Les images arrivent après et poussent la partie : on y revient, sauf si la personne a déjà bougé.
+    const suivre = new ResizeObserver(() => e.scrollIntoView());
+    suivre.observe(document.body);
+    const fin = () => suivre.disconnect();
+    const gestes = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    gestes.forEach((g) => addEventListener(g, fin, { once: true, passive: true }));
+    const delai = setTimeout(fin, 3000);
+    return () => {
+      fin();
+      clearTimeout(delai);
+      gestes.forEach((g) => removeEventListener(g, fin));
+    };
   }, [page, part]);
   // Un second clic sur la même partie y retourne aussi.
   const again = (id: string) => () => {
@@ -52,18 +73,23 @@ export function App() {
             <header className="sticky top-0 z-[900] -mx-4 border-b border-white/10 bg-black px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
               <div className="flex items-center gap-6 py-2">
                 <MovixWordmark className="hidden h-7 w-auto text-[#f4f4f0] sm:block" />
-                <nav aria-label="Pages" className="flex gap-0.5 sm:gap-1">
-                  {SOMMAIRE.map(({ id, nom: n }) => (
+                <nav aria-label="Étages" className="flex gap-0.5 sm:gap-1">
+                  {ETAGES.map(({ id: etage, nom: n, long }) => {
+                    const { id } = SOMMAIRE.find((o) => o.etage === etage)!;
+                    const ici = page.etage === etage;
+                    return (
                     <a
                       key={id}
                       href={`#${id}`}
                       onClick={again(id)}
-                      aria-current={page.id === id ? 'page' : undefined}
-                      className={`${LINK} !px-2 font-semibold sm:!px-3 ${!cherche && page.id === id ? 'bg-red-600 text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}
+                      aria-current={ici ? 'page' : undefined}
+                      className={`${LINK} !px-2 font-semibold sm:!px-3 ${etage === 'corriger' ? 'ml-1 sm:ml-4' : ''} ${!cherche && ici ? 'bg-red-600 text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}
                     >
                       {n}
+                      {long && <span className="hidden sm:inline"> {long}</span>}
                     </a>
-                  ))}
+                    );
+                  })}
                 </nav>
                 <button
                   type="button"
@@ -124,7 +150,9 @@ export function App() {
                       o.parties.map(({ id, nom, Contenu }) => (
                         <section key={id} data-partie={nom}>
                           <p className="-mb-10 mt-10 text-sm text-white/50">{o.nom}</p>
-                          <Contenu />
+                          <PourQui.Provider value={o.pour}>
+                            <Contenu />
+                          </PourQui.Provider>
                         </section>
                       )),
                     )}
@@ -133,9 +161,26 @@ export function App() {
                   <div key={page.id}>
                     <h1 className="mt-8 text-3xl font-bold sm:text-5xl">{page.titre}</h1>
                     <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">{page.intro}</p>
-                    {page.parties.map(({ id, Contenu }) => (
-                      <Contenu key={id} />
-                    ))}
+                    {page.etage === 'appareils' && (
+                      <nav aria-label="Appareils" className="mt-6 flex flex-wrap gap-2">
+                        {SOMMAIRE.filter((o) => o.etage === 'appareils').map(({ id, nom }) => (
+                          <a
+                            key={id}
+                            href={`#${id}`}
+                            onClick={again(id)}
+                            aria-current={page.id === id ? 'page' : undefined}
+                            className={`rounded-[10px] px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${page.id === id ? 'bg-red-600 text-white' : 'bg-white/10 text-white/80 hover:bg-white/20'}`}
+                          >
+                            {nom}
+                          </a>
+                        ))}
+                      </nav>
+                    )}
+                    <PourQui.Provider value={page.pour}>
+                      {page.parties.map(({ id, Contenu }) => (
+                        <Contenu key={id} />
+                      ))}
+                    </PourQui.Provider>
                   </div>
                 )}
                 <p className="mt-20 text-sm text-white/50">

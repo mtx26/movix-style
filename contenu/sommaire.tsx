@@ -1,11 +1,13 @@
 import type { ComponentType, ReactNode } from 'react';
-import { Rules } from './regles';
-import { Colors } from './couleurs';
+import type { Pour } from '../page/morceaux';
+import { Communs, Rules } from './regles';
+import { Colors, CouleursSite } from './couleurs';
 import { TextS } from './textes';
 import { Shapes } from './formes';
 import { Places, PlacesTele } from './places';
 import { Mots } from './mots';
 import { Devices } from './tele';
+import { AppleTv, IPhone, Lecture } from './appareils';
 import { Buttons } from './exemples/boutons';
 import { Fields } from './exemples/champs';
 import { Cards } from './exemples/cartes';
@@ -17,38 +19,67 @@ import { Pages } from './exemples/pages';
 import { TvCartes, TvElements, TvLecteur } from './exemples/elements-tele';
 import { DeviceShots } from './exemples/televiseurs';
 import { Logos } from './exemples/logos';
+import { ancreEcart } from '../page/morceaux';
+import { ECARTS, EcartsDe, EcartsVoulus } from './ecarts-voulus';
 import { Groupe, INCOHERENCES } from './incoherences';
 
-type Partie = { id: string; nom: string; Contenu: ComponentType };
-type Onglet = { id: string; nom: string; titre: string; intro: ReactNode; parties: Partie[] };
+/** `ancres` : les autres adresses qui mènent à cette partie. */
+type Partie = { id: string; nom: string; Contenu: ComponentType; ancres?: string[] };
+type Etage = 'partout' | 'appareils' | 'voulus' | 'corriger';
+/** `pour` : l'étiquette de toutes les règles de la page, sauf celles qui disent la leur. */
+type Page = { id: string; etage: Etage; nom: string; titre: string; intro: ReactNode; pour: Pour; parties: Partie[]; ancres?: string[] };
 
 const toutes = INCOHERENCES.flatMap(([, , liste]) => liste);
-const preparees = toutes.filter((i) => i.prepare && !i.corrige).length;
-const voulues = toutes.filter((i) => i.voulu).length;
 const corrigees = toutes.filter((i) => i.corrige).length;
+const preparees = toutes.filter((i) => i.prepare && !i.corrige).length;
+const ecartsDe = (id: string, ...qui: Pour[]): Partie => ({ id, nom: 'Écarts voulus', Contenu: () => <EcartsDe id={id} qui={qui} /> });
 
-// Les onglets et leurs parties, dans l'ordre de la page.
-// L'id d'une partie est aussi celui de son titre (<H id="…">) : il sert de lien, comme #boutons.
-export const SOMMAIRE: Onglet[] = [
+/** Les trois étages, puis ce qui reste à corriger, à part. `long` : ajouté quand il y a la place. */
+export const ETAGES: { id: Etage; nom: string; long?: string }[] = [
+  { id: 'partout', nom: 'Partout' },
+  { id: 'appareils', nom: 'Appareils' },
+  { id: 'voulus', nom: 'Écarts', long: 'voulus' },
+  { id: 'corriger', nom: 'À corriger' },
+];
+
+// Les pages et leurs parties, dans l'ordre. Le premier étage où une règle est vraie est le bon : elle n'est écrite que là.
+// L'id d'une partie est aussi celui de son titre (<H id="…">) : il sert de lien, comme #boutons. Ne pas changer un id.
+export const SOMMAIRE: Page[] = [
   {
     id: 'regles',
-    nom: 'Bases',
-    titre: 'Les bases',
-    intro: 'Ce qu’il faut suivre pour tout nouvel écran, sur tous les appareils.',
+    etage: 'partout',
+    nom: 'Partout',
+    titre: 'Partout',
+    intro: 'Ce qui est vrai sur tous les appareils. À lire en premier, pour tout nouvel écran.',
+    pour: 'Partout',
     parties: [
       { id: 'principes', nom: 'Principes', Contenu: Rules },
       { id: 'couleurs', nom: 'Couleurs', Contenu: Colors },
-      { id: 'textes', nom: 'Textes', Contenu: TextS },
-      { id: 'formes', nom: 'Formes', Contenu: Shapes },
+      { id: 'mots', nom: 'Mots et ordre', Contenu: Mots, ancres: ['mots-communs', 'ordre', 'ecrans'] },
+      { id: 'communs', nom: 'Éléments communs', Contenu: Communs },
       { id: 'logos', nom: 'Logos', Contenu: Logos },
     ],
   },
   {
+    id: 'appareils',
+    etage: 'appareils',
+    nom: 'Vue d’ensemble',
+    titre: 'Par appareil',
+    intro: 'Seulement ce qui s’ajoute ou change. Le reste est dans « Partout ».',
+    pour: 'Partout',
+    parties: [{ id: 'lecture', nom: 'Quoi lire', Contenu: Lecture }],
+  },
+  {
     id: 'exemples',
-    nom: 'Éléments',
-    titre: 'Les éléments',
-    intro: 'Les vrais composants du site, déjà corrigés ici selon les règles. Chaque élément est montré, puis ses règles sont dessous.',
+    etage: 'appareils',
+    nom: 'Site',
+    titre: 'Le site',
+    intro: 'Sur ordinateur et au téléphone. Les vrais composants, déjà corrigés ici selon les règles. Chaque élément est montré, puis ses règles sont dessous.',
+    pour: 'Site',
     parties: [
+      { id: 'couleurs-site', nom: 'Fonds et textes', Contenu: CouleursSite },
+      { id: 'textes', nom: 'Tailles de texte', Contenu: TextS },
+      { id: 'formes', nom: 'Formes', Contenu: Shapes },
       { id: 'boutons', nom: 'Boutons', Contenu: Buttons },
       { id: 'champs', nom: 'Champs', Contenu: Fields },
       { id: 'cartes', nom: 'Cartes', Contenu: Cards },
@@ -56,43 +87,67 @@ export const SOMMAIRE: Onglet[] = [
       { id: 'fenetres', nom: 'Fenêtres', Contenu: Windows },
       { id: 'attente', nom: 'Messages', Contenu: Waiting },
       { id: 'lecteur', nom: 'Lecteur', Contenu: Player },
-    ],
-  },
-  {
-    id: 'ecrans',
-    nom: 'Écrans',
-    titre: 'Les écrans',
-    intro: 'Où mettre chaque chose, avec quels mots et dans quel ordre.',
-    parties: [
-      { id: 'mots', nom: 'Mots et ordre', Contenu: Mots },
-      { id: 'places', nom: 'Places', Contenu: Places },
+      { id: 'places', nom: 'Places et ordre', Contenu: Places },
       { id: 'pages', nom: 'Pages', Contenu: Pages },
+      ecartsDe('voulus-site', 'Site'),
     ],
   },
   {
     id: 'teles',
-    nom: 'Télé',
-    titre: 'La télé',
-    intro: 'Ce qui est propre à Android TV, Apple TV et LG. Les bases, les mots et leur ordre sont les mêmes que sur le site.',
+    etage: 'appareils',
+    nom: 'Toutes les télés',
+    titre: 'Toutes les télés',
+    intro: 'Ce qui vaut pour Android TV, Apple TV et LG à la fois.',
+    pour: 'Toutes les télés',
     parties: [
       { id: 'tele', nom: 'L’essentiel', Contenu: Devices },
-      { id: 'place-tele', nom: 'Places', Contenu: PlacesTele },
+      { id: 'place-tele', nom: 'Places et ordre', Contenu: PlacesTele },
       { id: 'elements-tele', nom: 'Boutons', Contenu: TvElements },
       { id: 'tele-cartes', nom: 'Cartes', Contenu: TvCartes },
       { id: 'tele-lecteur', nom: 'Lecteur', Contenu: TvLecteur },
       { id: 'televiseurs', nom: 'Photos', Contenu: DeviceShots },
+      ecartsDe('voulus-teles', 'Toutes les télés'),
     ],
   },
   {
+    id: 'apple-tv',
+    etage: 'appareils',
+    nom: 'Apple TV',
+    titre: 'Apple TV',
+    intro: 'Ce qui s’ajoute à « Partout » et à « Toutes les télés ».',
+    pour: 'Apple TV',
+    parties: [{ id: 'apple-tv-salon', nom: 'Salon', Contenu: AppleTv }, ecartsDe('voulus-apple-tv', 'Apple TV')],
+  },
+  {
+    id: 'iphone',
+    etage: 'appareils',
+    nom: 'iPhone',
+    titre: 'iPhone',
+    intro: 'L’appli iPhone native, en préparation. Ce qui s’ajoute à « Partout ».',
+    pour: 'iPhone',
+    parties: [{ id: 'iphone-bases', nom: 'Couleurs et formes', Contenu: IPhone }, ecartsDe('voulus-iphone', 'iPhone')],
+  },
+  {
+    id: 'voulus',
+    etage: 'voulus',
+    nom: 'Écarts voulus',
+    titre: 'Les écarts voulus',
+    intro: 'Chaque différence gardée exprès : les appareils concernés, sa raison et sa limite. Une différence absente d’ici et de la page de l’appareil est une erreur.',
+    pour: 'Partout',
+    parties: ECARTS.map(([id, nom, liste]) => ({
+      id,
+      nom,
+      Contenu: () => <EcartsVoulus id={id} nom={nom} liste={liste} />,
+      ancres: liste.map((e) => ancreEcart(e.titre)),
+    })),
+  },
+  {
     id: 'incoherences',
-    nom: 'Écarts',
-    titre: 'Les écarts',
-    intro: (
-      <>
-        {`Ce qui ne suit pas encore les règles dans Movix : ${toutes.length - corrigees - voulues} à corriger, dont ${preparees} avec une correction en préparation, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}, `}
-        {voulues} voulues. État au 31 décembre 2026.
-      </>
-    ),
+    etage: 'corriger',
+    nom: 'À corriger',
+    titre: 'À corriger',
+    intro: `Ce ne sont pas des règles : ce qui ne les suit pas encore dans Movix. ${toutes.length - corrigees} à corriger, dont ${preparees} avec une correction en préparation, ${corrigees} corrigée${corrigees > 1 ? 's' : ''}. État au 31 décembre 2026.`,
+    pour: 'Partout',
     parties: INCOHERENCES.map(([id, nom, liste]) => ({ id, nom, Contenu: () => <Groupe id={id} nom={nom} liste={liste} /> })),
   },
 ];

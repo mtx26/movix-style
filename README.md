@@ -1,6 +1,6 @@
 # Le style de Movix
 
-La page de référence du style de Movix : les **règles** à suivre, les **exemples** faits avec les vrais composants du site, et les **incohérences** qui restent à corriger.
+La page de référence du style de Movix : les **règles** à suivre, les **exemples** faits avec les vrais composants du site, les **écarts voulus** et ce qui reste **à corriger**.
 
 **Voir la page : https://mtx26.github.io/movix-style/**
 
@@ -10,13 +10,24 @@ Ce dépôt ne contient pas Movix. Le projet est ici : [movixstream/MovixOpenSour
 
 | Pour changer… | Fichier |
 | --- | --- |
-| une couleur | `contenu/nuances.ts` (partout sur la page), `contenu/couleurs.tsx` (son rôle), `contenu/tele.tsx` (télé) |
-| une règle | `contenu/regles.tsx` |
-| les textes, les formes, la télé | `contenu/textes.tsx`, `contenu/formes.tsx`, `contenu/tele.tsx` |
-| un exemple | `contenu/exemples/`, un fichier par partie |
-| une incohérence | `contenu/incoherences.tsx` ; ajouter `prepare: true` quand la correction est dans une PR, puis `corrige: true` quand elle est dans Movix, ou `voulu: true` si l’écart est gardé exprès |
-| l'ordre des onglets et des parties | `contenu/sommaire.tsx` |
-| une capture d'écran | `images/` |
+| une règle vraie partout | `contenu/regles.tsx` (principes, éléments communs), `contenu/couleurs.tsx`, `contenu/mots.tsx` |
+| une règle du site | `contenu/textes.tsx`, `contenu/formes.tsx`, `contenu/places.tsx`, ou à côté de son exemple dans `contenu/exemples/` |
+| une règle des télés | `contenu/tele.tsx`, `contenu/places.tsx`, `contenu/exemples/elements-tele.tsx` |
+| une règle de l’Apple TV ou de l’iPhone | `contenu/appareils.tsx` |
+| un écart voulu, avec sa raison | `contenu/ecarts-voulus.tsx` |
+| une erreur à corriger | `contenu/incoherences.tsx` ; ajouter `prepare: true` quand la correction est dans une PR, puis `corrige: true` quand elle est dans Movix |
+| la valeur d’une couleur | `contenu/nuances.ts` |
+| l’ordre des pages et des parties | `contenu/sommaire.tsx` |
+| une capture d’écran | `images/` |
+
+### Où ranger une règle
+
+1. Vraie sur tous les appareils : dans « Partout ».
+2. Sinon, dans la page du plus grand groupe d’appareils où elle est vraie. Ne pas la répéter ailleurs.
+3. Une différence gardée exprès : dans « Écarts voulus », avec sa raison en une phrase. Depuis la règle, `ecarts` y renvoie.
+4. Une différence sans raison : dans « À corriger ».
+
+L’étiquette (« Partout », « Site »…) vient de la page ; `pour` la change, et `prepare` ajoute « En préparation ».
 
 `page/` contient l'affichage de la page elle-même.
 
@@ -47,7 +58,7 @@ npm run reprendre  # reprend tout de suite les composants de Movix
 
 ## Lien avec le code de Movix
 
-La page montre Movix tel qu'il doit être, avec les corrections de style déjà proposées, même si elles ne sont pas encore dans Movix. L'onglet « Écarts » dit où en est chaque correction.
+La page montre Movix tel qu'il doit être, avec les corrections de style déjà proposées, même si elles ne sont pas encore dans Movix. L'onglet « À corriger » dit où en est chaque correction.
 
 `npm run reprendre` cherche les composants utilisés par la page et les copie depuis la branche écrite dans `SOURCE`, en haut de `scripts/reprendre-movix.mjs`. C'est le seul réglage à changer. Quand les corrections seront dans Movix : `movixstream/MovixOpenSource`, branche `main`. Si le résultat ne se construit plus, l'ancienne page reste en ligne.
 

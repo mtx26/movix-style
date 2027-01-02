@@ -5,7 +5,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
 import { SmoothRange } from '@/components/ui/SmoothRange';
-import { Tabs } from '@/components/ui/Tabs';
 import { Select } from '@/components/ui/select';
 import DetailsModeToggle from '@/components/details/DetailsModeToggle';
 import { noop, H, Spec, Grid, Row, Note } from '../../page/morceaux';
@@ -42,9 +41,6 @@ export const Fields = () => {
   const [w, sw] = useState([true, false]);
   const [c, sc] = useState([true, false]);
   const [v, sv] = useState(60);
-  const [tab, st] = useState<'watchlist' | 'history'>('watchlist');
-  const [option, setOption] = useState('Auto');
-  const [ligne, setLigne] = useState('Compte');
   const [m, sm] = useState<'simple' | 'advanced'>('simple');
   return (
     <>
@@ -63,7 +59,7 @@ export const Fields = () => {
           </div>
           <Note>Le champ n’a pas de style d’erreur à lui : seul le message passe en rouge.</Note>
         </Spec>
-        <Spec t="Code parental" use="Quatre chiffres. En préparation" p="src/components/ParentalCodeModal.tsx">
+        <Spec t="Code parental" prepare ecarts={[['Code parental', 'Toutes les télés']]} use="Quatre chiffres" p="src/components/ParentalCodeModal.tsx">
           <div className="space-y-5">
             <CodeParental tapes={2} />
             <div>
@@ -81,6 +77,7 @@ export const Fields = () => {
         </Spec>
         <Spec
           t="Liste de choix"
+          prepare="« À venir », une seule liste"
           use="Pour choisir une valeur parmi plusieurs"
           p="src/components/ui/select.tsx"
           code={'<Select value={langue} onChange={choisir} options={langues} placeholder="Langue" searchLabel="Chercher" emptyLabel="Rien" />'}
@@ -102,7 +99,7 @@ export const Fields = () => {
           <Row label="Saisons, dans une fiche">
             <Select fit value={s} onChange={ss} options={SAISONS} placeholder="Saison" searchLabel="Chercher" emptyLabel="Rien" />
           </Row>
-          <Note>Flèches, Entrée et Échap marchent au clavier. « À venir » devant le nombre d’épisodes d’une saison pas commencée : en préparation. Une seule liste dans tout le site, à la taille des champs (40 px, coins de 8 px) : en préparation aussi.</Note>
+          <Note>Flèches, Entrée et Échap marchent au clavier. « À venir » devant le nombre d’épisodes d’une saison pas commencée. Une seule liste dans tout le site, à la taille des champs (40 px, coins de 8 px).</Note>
         </Spec>
         <Spec t="Curseur" use="Pour régler une valeur en glissant" p="src/components/ui/SmoothRange.tsx">
           <SmoothRange label="Volume" min={0} max={100} step={1} keyboardStep={5} value={v} onPreview={sv} />
@@ -119,52 +116,6 @@ export const Fields = () => {
             <Checkbox aria-label="1" checked={c[0]} onCheckedChange={(x) => sc([x, c[1]])} />
             <Checkbox aria-label="2" checked={c[1]} onCheckedChange={(x) => sc([c[0], x])} />
             <Checkbox aria-label="3" disabled checked onCheckedChange={noop} />
-          </Row>
-        </Spec>
-        <Spec
-          t="Choix actif"
-          use="Le même partout : onglet, option, ligne de menu"
-          p="src/components/ui/Tabs.tsx"
-          regles={[['Rouge plein', 'Fond red-600 et texte blanc. Les autres choix restent en gris. Un onglet a seulement un trait rouge.']]}
-        >
-          <Row label="Onglets : changer le contenu de la page">
-            <Tabs
-              label="Exemple"
-              tabs={[
-                { id: 'watchlist', label: 'À voir', count: 12 },
-                { id: 'history', label: 'En cours', count: 3 },
-              ]}
-              active={tab}
-              onChange={st}
-            />
-          </Row>
-          <Row label="Options : choisir un réglage">
-            {['Auto', 'Meilleure qualité'].map((o) => (
-              <button
-                key={o}
-                type="button"
-                aria-pressed={o === option}
-                onClick={() => setOption(o)}
-                className={`rounded-xl border px-4 py-3 text-sm font-medium ${o === option ? 'border-red-600 bg-red-600 text-white' : 'border-white/10 bg-white/5 text-white/70 hover:bg-white/10'}`}
-              >
-                {o}
-              </button>
-            ))}
-          </Row>
-          <Row label="Ligne de menu : la page où l’on est">
-            <div className="w-56 space-y-1">
-              {['Compte', 'Apparence'].map((o) => (
-                <button
-                  key={o}
-                  type="button"
-                  aria-pressed={o === ligne}
-                  onClick={() => setLigne(o)}
-                  className={`block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium ${o === ligne ? 'bg-red-600 text-white' : 'text-white/60 hover:bg-white/5'}`}
-                >
-                  {o}
-                </button>
-              ))}
-            </div>
           </Row>
         </Spec>
         <Spec t="Choix à deux positions" use="Pour changer l’affichage, sans changer de page" p="src/components/details/DetailsModeToggle.tsx">
