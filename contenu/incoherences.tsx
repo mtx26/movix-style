@@ -789,7 +789,31 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
         voulu: true,
         texte:
           'L’appli montre le site. Elle ajoute ses propres réglages de navigateur et sa mise à jour. Pourquoi : une page web ne peut pas régler ni mettre à jour l’appli.',
-        but: 'Tout le reste est le site.',
+        but: 'Tout le reste est le site. L’appli iPhone native, en préparation, a ses propres écrans.',
+      },
+      {
+        titre: 'Chaînes en lignes',
+        ou: 'iPhone',
+        voulu: true,
+        texte: 'Dans l’appli iPhone native, en préparation, la TV en direct montre une ligne par chaîne au lieu des cartes 16:9. Pourquoi : le nom entier et le genre se lisent, et l’étoile est plus loin du bouton de lecture.',
+        but: 'Seulement dans cette appli. Ailleurs, la carte 16:9. L’étoile garde ses couleurs.',
+        fichiers: 'app-ios/MovixPhone/Live/LiveScreen.swift',
+      },
+      {
+        titre: 'Genres en couleur',
+        ou: 'Site, iPhone',
+        voulu: true,
+        texte: 'Chaque genre a une tuile de couleur avec ses affiches, sur le site et dans l’appli iPhone native, en préparation. Ces couleurs ne veulent rien dire. Pourquoi : on repère un genre sans lire.',
+        but: 'Seulement pour les tuiles de genre. Le nom est blanc et reste lisible sur la couleur.',
+        fichiers: 'src/components/EmblaCarouselGenres.tsx, src/utils/genreTiles.ts, app-ios/MovixPhone/Search/SearchScreen.swift',
+      },
+      {
+        titre: 'Questions et composants d’Apple',
+        ou: 'iPhone',
+        voulu: true,
+        texte: 'Dans l’appli iPhone native, en préparation, une question comme « Supprimer cette liste ? » s’ouvre dans la fenêtre d’Apple, pas dans celle de Movix. Pourquoi : ses grands boutons sont près du pouce et elle suit les réglages d’accessibilité de l’iPhone.',
+        but: 'L’appli prend un composant d’Apple quand il apporte quelque chose. Le reste suit nos règles.',
+        fichiers: 'app-ios/MovixPhone/Library/LibraryScreen.swift, Account/ProfileScreen.swift',
       },
       {
         titre: 'Décor de saison',

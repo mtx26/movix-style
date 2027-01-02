@@ -66,7 +66,7 @@ export const Cards = () => (
         use="En préparation"
         p="src/pages/LiveTV.tsx"
         regles={[
-          ['Carte', '16:9, coins de 12 px. Le logo est entier. Sans logo : une icône pâle et le nom.'],
+          ['Carte', '16:9, coins de 12 px. Le logo est entier. Sans logo : une icône pâle et le nom. Dans l’appli iPhone native : une ligne par chaîne.'],
           ['Étoile', 'Jaune #facc15 et pleine pour une chaîne favorite, toujours visible. Blanche et vide sinon, au survol sur ordinateur.'],
         ]}
       >
