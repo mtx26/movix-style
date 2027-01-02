@@ -56,7 +56,7 @@ export const SOMMAIRE: Page[] = [
       { id: 'principes', nom: 'Principes', Contenu: Rules },
       { id: 'couleurs', nom: 'Couleurs', Contenu: Colors },
       { id: 'mots', nom: 'Mots et ordre', Contenu: Mots, ancres: ['mots-communs', 'ordre', 'ecrans'] },
-      { id: 'communs', nom: 'Éléments communs', Contenu: Communs },
+      { id: 'communs', nom: 'Éléments communs', Contenu: Communs, ancres: ['ecart-fin-de-video'] },
       { id: 'logos', nom: 'Logos', Contenu: Logos },
     ],
   },

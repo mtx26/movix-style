@@ -404,8 +404,15 @@ export const INCOHERENCES: [string, string, Incoherence[]][] = [
       {
         titre: 'Cloche d’une alerte',
         pour: ['Site', 'Toutes les télés'],
-        texte: 'Une alerte posée change la cloche sur le site et l’Apple TV, pas sur LG ni Android TV. Dans la barre du haut du site, un film n’a pas de cloche.',
-        but: 'Une cloche blanche qui change partout, et dans la barre du haut d’un film aussi.',
+        texte: 'Une alerte posée change la cloche sur le site et l’Apple TV, pas sur LG ni Android TV, où elle reste vide. Dans la barre du haut du site, un film n’a pas de cloche.',
+        but: 'Une cloche pleine et blanche sur les trois télés. Elle reste rouge sur le site, et vient aussi dans la barre du haut d’un film.',
+      },
+      {
+        titre: 'Boutons blancs avant la vidéo',
+        pour: ['Site'],
+        texte: 'Pendant le chargement, « Lancer maintenant » est blanc. Sur l’écran d’un titre pas encore sorti, le bouton principal aussi.',
+        but: 'Rouge plein, comme tout bouton principal : la vidéo n’est pas encore là.',
+        fichiers: 'src/components/watch/loading/WatchLoadingScreen.tsx, WatchNotFoundScreen.tsx',
       },
       {
         titre: 'Fond des messages d’un salon',

@@ -17,14 +17,6 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
         regle: 'Leur absence n’est pas un oubli. Les autres fonctions du site arrivent sur les télés : voir « À corriger ».',
       },
       {
-        titre: 'Fin de vidéo',
-        pour: ['Site', 'Toutes les télés'],
-        difference:
-          'L’écran « Tu regardes toujours ? » garde l’image de l’épisode, sans boîte.',
-        pourquoi: 'C’est un choix du projet.',
-        regle: '« Continuer » est choisi d’office sur cet écran.',
-      },
-      {
         titre: 'Choix en cours',
         pour: ['Toutes les télés'],
         difference: 'Dans les paramètres et les listes, le choix en cours a un fond gris, pas rouge.',
@@ -61,7 +53,7 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
         difference:
           'Le site a bien plus de réglages, avec une recherche. La télé peut demander « Qui regarde ? » à chaque lancement ; le site garde le dernier profil.',
         pourquoi: 'Une télécommande se prête mal aux longues listes, et une télé sert à toute la famille, un téléphone à une seule personne.',
-        regle: 'La télé garde les réglages utiles, plus ceux de son menu de gauche. Un QR code ouvre le reste sur le téléphone.',
+        regle: 'La télé garde les réglages utiles, plus ceux de son menu de gauche. En préparation : un QR code ouvre le reste sur le téléphone.',
       },
     ],
   ],
@@ -89,9 +81,10 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
       {
         titre: 'Boutons blancs du lecteur',
         pour: ['Site'],
-        difference: '« Passer » et « Voir les détails » sont blancs.',
-        pourquoi: 'Ils sont posés sur la vidéo et doivent rester lisibles sur toutes les images.',
+        difference: '« Passer », pour sauter un générique, est blanc.',
+        pourquoi: 'Il est posé sur la vidéo et doit rester lisible sur toutes les images.',
         regle: 'Seulement sur la vidéo. Partout ailleurs, le bouton principal est rouge.',
+        fichiers: 'src/components/SkipSegmentPrompt.tsx',
       },
       {
         titre: 'Fenêtres sans croix',
@@ -105,7 +98,7 @@ export const ECARTS: [id: string, nom: string, liste: Ecart[]][] = [
         titre: 'Anciennes fiches',
         pour: ['Site'],
         difference: 'L’ancien dessin des fiches, à choisir dans les Paramètres, garde ses propres boutons, onglets et couleurs.',
-        pourquoi: 'Chacun peut garder l’ancien dessin, c’est un choix du projet.',
+        pourquoi: 'Des gens l’ont choisi : le retirer leur enlèverait ce choix.',
         regle: 'Ne pas y toucher. Un nouvel écran ne reprend rien de ce dessin.',
         fichiers: 'legacy/MovieDetailsLegacy.tsx, legacy/TVDetailsLegacy.tsx',
       },

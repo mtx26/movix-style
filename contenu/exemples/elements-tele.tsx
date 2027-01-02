@@ -56,7 +56,7 @@ export const TvElements = () => (
           <span className="tv-bouton">Gérer les profils</span>
         </div>
       </Spec>
-      <Spec t="Bouton rond" use="Une icône seule ; choisi, il s’élargit et montre son nom" p={`${LG} (.btn.round)`}>
+      <Spec t="Bouton rond" use="Une icône seule ; choisi, il s’élargit et montre son nom" prepare="la cloche, sur Android TV et LG" regles={[['Bouton activé', 'Son icône est pleine et blanche, comme le cœur des favoris ou la cloche d’une alerte. Sur un bouton choisi, elle est noire.']]} p={`${LG} (.btn.round)`}>
         <div className="tv tv-ligne">
           <span className="tv-bouton vise" style={{ gap: 16, padding: '0 32px 0 24px' }}>
             <Check /> Vu
@@ -477,7 +477,7 @@ export const TvLecteur = () => (
         </div>
         <Note>Dessous, l’aide : « Retour : regarder le générique » ; « Retour : quitter » quand la vidéo est finie.</Note>
       </Spec>
-      <Spec wide t="Tu regardes toujours ?" use="Sur tout l’écran, la vidéo assombrie derrière." prepare="image et titre, sur LG" p={`${LG} (.ask.page)`}>
+      <Spec wide t="Tu regardes toujours ?" use="Retour quitte le lecteur, comme « Arrêter »" prepare="image et titre, sur LG" p={`${LG} (.ask.page)`}>
         <div className="tv" style={{ background: '#13160f' }}>
           <div className="tv-titre" style={{ fontSize: 80, lineHeight: '84px', fontWeight: 800 }}>
             Tu regardes toujours ?

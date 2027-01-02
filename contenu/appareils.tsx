@@ -70,6 +70,6 @@ export const AppleTv = () => (
 export const IPhone = () => (
   <>
     <H id="iphone-bases" t="Couleurs et formes" />
-    <Regles liste={[['Mêmes valeurs que le site', 'Les fonds, les traits et les arrondis sont ceux du site.', { prepare: true }]]} />
+    <Regles liste={[['Mêmes valeurs que le site', 'Les fonds, les traits, les arrondis et le rouge d’un bouton activé sont ceux du site.', { prepare: true }]]} />
   </>
 );

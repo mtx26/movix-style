@@ -82,9 +82,9 @@ export const Communs = () => (
         ['Chaîne en direct', 'Une carte 16:9, avec le logo entier.', { prepare: true, ecarts: [['Chaînes en lignes', 'iPhone']] }],
         ['Étoile d’une chaîne favorite', 'Jaune #facc15 et pleine.', { prepare: true }],
         ['Note d’un film', 'Jaune #facc15, avec son étoile.', { prepare: 'à la télé' }],
-        ['Alerte posée', 'La cloche change, en blanc. Pas de rouge.', { prepare: true }],
         ['Âge conseillé', 'Écrit en gris, sans couleur, France TV compris.', { prepare: 'sur France TV' }],
         ['Message du lecteur', 'En haut à gauche, quelques secondes, sans arrêter la vidéo.'],
+        ['« Tu regardes toujours ? »', 'Cette question prend tout l’écran, car la lecture est arrêtée et on doit la lire de loin. La vidéo est assombrie derrière, sans boîte. L’image et le titre de l’épisode suivant sont montrés. « Continuer » est choisi d’office.', { prepare: 'sur le site, et l’image et le titre sur LG' }],
         ['Réaction dans un salon', 'Le nom de la personne est écrit sous l’emoji, sur une étiquette noire.', { prepare: 'sur le site' }],
         ['CinéGraph', 'Une étiquette grise dit le type au centre : « Film », « Série » ou « Artiste ». Chaque raison a sa couleur, la même partout.', { prepare: 'les couleurs à la télé, l’étiquette sur le site' }],
       ]}

@@ -11,6 +11,7 @@ export const Places = () => (
         ['Paramètres', 'Menu à gauche, contenu à droite. Au téléphone, le menu passe en bas.'],
         ['Message d’un salon WatchParty', 'Sur la vidéo, en haut au centre, avec ses boutons dedans. Fond noir à 85 %, comme à la télé.'],
         ['Message du lecteur', 'Sous « Retour » et le titre.'],
+        ['« Tu regardes toujours ? »', 'Échap ferme la question et laisse la vidéo en pause.', { prepare: true }],
         ['Attendre quelqu’un dans un salon', 'Un bouton « Ne plus attendre » par personne.'],
         ['« M’alerter » sur une fiche', 'Après « Listes ». Dans la barre du haut, après Favoris, pour un film comme pour une série.'],
         ['« Ma liste » et profil', '« Alertes » vient avant « Listes ».', { prepare: true }],
@@ -60,7 +61,7 @@ export const PlacesTele = () => (
     <Groupe nom="Paramètres et sources">
       <Regles liste={[
         ['Paramètres', 'Onglets à gauche, 360 px. Contenu à 600 px du bord de l’écran, sur 1000 px. Sous le titre : 8 px, une phrase, puis 24 px. Le titre est le nom de l’onglet.'],
-        ['Plus de réglages', 'Un onglet montre un QR code. On règle le reste depuis son téléphone. Son nom n’est pas encore choisi.', { prepare: 'maquette d’abord' }],
+        ['Plus de réglages', 'Un onglet montre un QR code. On règle le reste depuis son téléphone.', { prepare: 'maquette d’abord' }],
         ['Ordre des paramètres', 'Compte, Mode enfant, Sous-titres, Accueil, Menu de gauche, Lecture, Clé VIP, Clé TMDB, Langue, Mise à jour, À propos. Un onglet absent d’une télé est sauté.'],
         ['Mise à jour', 'La version installée, « Rechercher une mise à jour », et « Voir la nouvelle version » quand il y en a une. Une vérification par jour au plus. La mise à jour par code QR est la même sur Apple TV et LG.', { prepare: 'sur LG' }],
         ['Choix de la source', 'La qualité est écrite quand elle est connue.'],

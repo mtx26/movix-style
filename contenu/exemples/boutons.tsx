@@ -110,7 +110,7 @@ export const Buttons = () => {
             </DetailsButton>
           </Row>
         </Spec>
-        <Spec prepare="« À voir » éteint, « M’alerter »" t="Actions des fiches" use="Une icône et son nom, sous le titre" p="src/components/details/DetailsActionButton.tsx">
+        <Spec prepare="« À voir » éteint, « M’alerter »" t="Actions des fiches" use="Une icône et son nom, sous le titre" regles={[['Bouton activé', 'Son icône devient rouge : « À voir », Favoris, la cloche d’une alerte.']]} p="src/components/details/DetailsActionButton.tsx">
           <DetailsActionRow columns={4}>
             <DetailsActionButton icon={Bookmark} label="À voir" active={a} fillWhenActive onClick={() => s(!a)} />
             <DetailsActionButton icon={Heart} label="Favoris" active={f} fillWhenActive onClick={() => sf(!f)} />
